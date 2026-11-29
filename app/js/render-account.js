@@ -1,8 +1,9 @@
 /* BIG BALLIN: account pop-up: sign in by email (link or 6-digit code), pick a name,
    create or join a league. One <dialog id="modal">, content depends on S.modal.kind. */
-import { S } from './state.js?v=b389d92';
-import { $, esc } from './util.js?v=b389d92';
-import { AVATARS, avatar } from './avatars.js?v=b389d92';
+import { S } from './state.js?v=8cd9b0e';
+import { $, esc } from './util.js?v=8cd9b0e';
+import { avatar } from './avatars.js?v=8cd9b0e';
+import { PRESETS, withFreeAura } from './avatar-parts.js?v=8cd9b0e';
 
 /* Opened from an iPhone/Android home-screen icon: its storage is separate from the browser's, so the
    email's sign-in link (which opens the browser) can't sign it in. The 6-digit code can. */
@@ -40,18 +41,19 @@ export function renderModal() {
     </form>
     <p class="muted">Nothing there? Check spam, or <button class="linkish" data-act="modal" data-k="signin">try again</button>.</p>`;
   else if (m.kind === 'name') {
-    // Remember the choice in S.modal so a re-render (busy, error) keeps it. New players start on a random one.
-    if (m.avatar == null) m.avatar = S.profile ? S.profile.avatar || 0 : Math.floor(Math.random() * AVATARS.length);
-    const cur = m.avatar;
+    // New players pick a starting avatar from the presets (kept in S.modal so a re-render keeps it; starts
+    // on a random one). They can build their own later in the Locker Room. Existing players only rename here.
+    const keys = Object.keys(PRESETS);
+    if (!S.profile && m.preset == null) m.preset = keys[Math.floor(Math.random() * keys.length)];
     body = `
     <h2>${S.profile ? 'Your player' : 'Pick your player'}</h2>
     <p class="muted">Your name and look on every leaderboard. Names are 2–20 characters.</p>
     <form data-form="name" class="m-form">
       <label for="mName">Display name</label>
       <input class="search" id="mName" name="name" minlength="2" maxlength="20" required autocomplete="nickname" value="${esc(m.name != null ? m.name : S.profile ? S.profile.display_name : '')}">
-      <fieldset class="ava-pick"><legend>Avatar</legend>
-        ${AVATARS.map((a, i) => `<label class="ava-opt" title="${esc(a.name)}"><input type="radio" name="avatar" value="${i}" ${i === cur ? 'checked' : ''}>${avatar(i, 48, true, S.user && S.user.id)}</label>`).join('')}
-      </fieldset>
+      ${S.profile ? '<p class="muted">To change your avatar: LOCKER ROOM ▸ EDIT AVATAR.</p>' : `<fieldset class="ava-pick"><legend>Starting avatar (build your own later in the Locker Room)</legend>
+        ${keys.map((k) => `<label class="ava-opt" title="${esc(PRESETS[k].name)}"><input type="radio" name="preset" value="${k}" ${k === m.preset ? 'checked' : ''}>${avatar(0, 40, true, withFreeAura(PRESETS[k].look), { animate: false, titles: false })}</label>`).join('')}
+      </fieldset>`}
       <button class="btn btn-primary" ${busy}>SAVE</button>
     </form>`;
   }
@@ -75,7 +77,8 @@ export function renderModal() {
     <div class="m-who">${S.profile ? avatar(S.profile.avatar, 60, false, S.user.id) : ''}<h2>${esc(S.profile ? S.profile.display_name : 'Account')}</h2></div>
     <p class="muted">Signed in as ${esc(S.user ? S.user.email : '')}. Your lineup saves to your account.</p>
     <div class="m-actions">
-      <button class="btn btn-plain" data-act="modal" data-k="name">CHANGE NAME OR AVATAR</button>
+      <button class="btn btn-primary" data-act="aeopen">✏️ EDIT AVATAR</button>
+      <button class="btn btn-plain" data-act="modal" data-k="name">CHANGE NAME</button>
       <button class="btn btn-cut" data-act="signout">SIGN OUT</button>
     </div>`;
   $('#modal').innerHTML = `<div class="m-box">${body}${msg}<button class="m-close" data-act="closemodal" aria-label="Close">✕</button></div>`;

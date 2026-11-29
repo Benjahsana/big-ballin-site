@@ -1,9 +1,9 @@
 /* BIG BALLIN: Supabase: accounts, saved lineups, leagues, leaderboards, live points.
    Everything here is optional: with no project set in cloud-config.js (or if Supabase
    can't be reached) the app plays locally exactly as before. */
-import { S } from './state.js?v=b389d92';
-import { POS } from './util.js?v=b389d92';
-import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js?v=b389d92';
+import { S } from './state.js?v=8cd9b0e';
+import { POS } from './util.js?v=8cd9b0e';
+import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js?v=8cd9b0e';
 
 export const CLOUD = !!(SUPABASE_URL && SUPABASE_KEY);
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/+esm';
@@ -67,7 +67,7 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function loadProfile() {
   const uid = S.user.id;
   for (let i = 0; i < 3; i++) {
-    let q = sb.from('profiles').select('display_name,avatar').eq('id', uid);
+    let q = sb.from('profiles').select('display_name,avatar,look').eq('id', uid);
     if (window.AbortSignal && AbortSignal.timeout) q = q.abortSignal(AbortSignal.timeout(6000));   // a stalled connection gives up
     const { data, error } = await q.maybeSingle();
     if (!error) {
@@ -82,11 +82,13 @@ export async function loadProfile() {
   S.profile = kept || null;
   S.profileUnknown = !kept;
 }
-export async function saveProfile(name, avatar) {
-  const row = { id: S.user.id, display_name: name.trim(), avatar: Number(avatar) || 0 };
+/* look: a new player's starting avatar (a preset); null keeps the one they have. */
+export async function saveProfile(name, look) {
+  const row = { id: S.user.id, display_name: name.trim() };
+  if (look) row.look = look;
   const { error } = await sb.from('profiles').upsert(row);
   if (error) throw error;
-  S.profile = { display_name: row.display_name, avatar: row.avatar };
+  S.profile = { ...(S.profile || { avatar: 0 }), display_name: row.display_name, ...(look ? { look } : {}) };
   S.profileUnknown = false;
   try { localStorage.setItem(profKey(row.id), JSON.stringify(S.profile)); } catch (e) { /* private mode */ }
 }
@@ -258,7 +260,7 @@ export async function chatLatest() {
   return data || [];
 }
 export async function profileOf(id) {
-  const { data } = await sb.from('profiles').select('display_name,avatar').eq('id', id).maybeSingle();
+  const { data } = await sb.from('profiles').select('display_name,avatar,look').eq('id', id).maybeSingle();
   return data || null;
 }
 /* One Realtime channel for every league I'm in (the database's read rules filter what arrives).
@@ -300,31 +302,33 @@ export const setCoOwner = (lg, user, on) => rpc('set_co_owner', { p_league: lg, 
 export const handOffLeague = (lg, user) => rpc('hand_off_league', { p_league: lg, p_user: user });
 export const deleteLeague = (lg) => rpc('delete_league', { p_league: lg });
 
-/* ---------- Swag (Nov 19): avatar gear, titles, trophy case ---------- */
+/* ---------- Avatars (Nov 29): everyone's look, titles held, my earned auras, trophy case ---------- */
 export async function swagAll() {
-  const [w, n, c] = await Promise.all([sb.from('swag_worn').select('user_id,hair,neck,face,fit'),
-    sb.from('swag_now').select('user_id,item,since,detail'),
-    sb.from('swag_unlocks').select('user_id,n').eq('item', 'neck_gold')]);
-  if (w.error) throw w.error;
+  const [l, n] = await Promise.all([sb.from('profiles').select('id,look').not('look', 'is', null),
+    sb.from('swag_now').select('user_id,item,since,detail')]);
+  if (l.error) throw l.error;
   if (n.error) throw n.error;
-  return { worn: w.data || [], now: n.data || [], chains: c.data || [] };
+  return { looks: l.data || [], now: n.data || [] };
 }
-export async function mySwag(uid) {
-  const { data, error } = await sb.from('swag_unlocks').select('item,n,earned_on').eq('user_id', uid);
+/* My earned auras (the database only shows each player their own). */
+export async function myAuras() {
+  const { data, error } = await sb.from('user_unlocks').select('aura_id,unlocked_at,source');
   if (error) throw error;
   return data || [];
 }
-export async function setGear(g) {
-  const { error } = await sb.rpc('set_gear', { p_hair: g.hair || null, p_neck: g.neck || null, p_face: g.face || null, p_fit: g.fit || null });
+/* Save my avatar. The database checks every part and that the aura was earned (BAD AVATAR / LOCKED AURA). */
+export async function saveLook(look) {
+  const { error } = await sb.from('profiles').update({ look }).eq('id', S.user.id);
   if (error) throw error;
+  S.profile = { ...S.profile, look };
+  try { localStorage.setItem(profKey(S.user.id), JSON.stringify(S.profile)); } catch (e) { /* private mode */ }
 }
-/* Someone's locker room: their trophies (every badge), achievements and unlocks. */
+/* Someone's locker room: their trophies (every badge) and achievements. */
 export async function lockerOf(uid) {
-  const [p, b, a, u] = await Promise.all([
-    sb.from('profiles').select('display_name,avatar').eq('id', uid).maybeSingle(),
+  const [p, b, a] = await Promise.all([
+    sb.from('profiles').select('display_name,avatar,look').eq('id', uid).maybeSingle(),
     sb.from('badges').select('kind,period,score,league_id').eq('user_id', uid).order('period', { ascending: false }),
-    sb.from('achievements').select('id,kind,slate_date,value,detail').eq('user_id', uid).order('id'),
-    mySwag(uid)]);
+    sb.from('achievements').select('id,kind,slate_date,value,detail').eq('user_id', uid).order('id')]);
   if (b.error) throw b.error;
-  return { profile: p.data, badges: b.data || [], ach: a.data || [], unlocks: u };
+  return { profile: p.data, badges: b.data || [], ach: a.data || [] };
 }

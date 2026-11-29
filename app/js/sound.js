@@ -6,8 +6,8 @@
    Rules: nothing plays before the first tap on the page; one sound at a time; after a
    reward/alert sound, others wait SOUND.cooldownMs (quick taps don't start that wait, and
    are simply skipped if something is playing). On/off and volume are remembered per device. */
-import { S } from './state.js?v=b389d92';
-import { SOUND } from './app-config.js?v=b389d92';
+import { S } from './state.js?v=8cd9b0e';
+import { SOUND } from './app-config.js?v=8cd9b0e';
 
 let ctx = null;
 let noiseBuf = null;
@@ -127,6 +127,14 @@ export const SOUNDS = {
       notes(o, t, 'triangle', [[131, 0.3], [175, 0.42], [262, 0.6]], 0.8);
       noise(o, t + 0.3, { dur: 1.4, freq: 1100, q: 0.6, vol: 0.28, swell: 0.6 });
       return 1.7;
+    }],
+  aura: ['New aura unlocked', false,
+    (o, t) => notes(o, t, 'square', [[880, 0.07], [1319, 0.16]], 0.5),
+    (o, t) => {   // a soft two-note chime with a little shimmer (quieter than the fanfare)
+      tone(o, t, { type: 'sine', f: 988, dur: 0.14, vol: 0.55 });
+      tone(o, t + 0.12, { type: 'sine', f: 1480, dur: 0.32, vol: 0.5, vib: 8 });
+      [2637, 3136].forEach((f, i) => tone(o, t + 0.2 + i * 0.07, { type: 'sine', f, dur: 0.1, vol: 0.18 }));
+      return 0.5;
     }],
 };
 

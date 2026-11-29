@@ -2,16 +2,16 @@
    look at any league: the ALL LEAGUES list, then a league's page (name → leaderboard →
    winners → invite). Shared board pieces (rows, badges, periods) are also used by the
    World Rankings tab (render-world.js). */
-import { S } from './state.js?v=b389d92';
-import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=b389d92';
-import { avatar } from './avatars.js?v=b389d92';
-import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=b389d92';
-import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=b389d92';
-import { L, asLast, lastDate, loadLast } from './night.js?v=b389d92';
-import { benchOn } from './lineup.js?v=b389d92';
-import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=b389d92';
-import { chatShell, renderChatList, loadChat, chatLoaded, unread } from './render-chat.js?v=b389d92';
-import { manageBox } from './render-manage.js?v=b389d92';
+import { S } from './state.js?v=8cd9b0e';
+import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=8cd9b0e';
+import { avatar } from './avatars.js?v=8cd9b0e';
+import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=8cd9b0e';
+import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=8cd9b0e';
+import { L, asLast, lastDate, loadLast } from './night.js?v=8cd9b0e';
+import { benchOn } from './lineup.js?v=8cd9b0e';
+import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=8cd9b0e';
+import { chatShell, renderChatList, loadChat, chatLoaded, unread } from './render-chat.js?v=8cd9b0e';
+import { manageBox } from './render-manage.js?v=8cd9b0e';
 
 export const PERIODS = [['last', 'LAST NIGHT'], ['night', 'TONIGHT'], ['week', 'THIS WEEK'], ['month', 'THIS MONTH'], ['season', 'SEASON']];
 export const BADGE = {
@@ -142,7 +142,7 @@ export function boardList(rows, period, night, opts) {
       : `<span class="muted">${r.nights} night${r.nights === 1 ? '' : 's'} played</span>`;
     return `<li class="lb-row${r.user_id === me ? ' me' : ''}">
       <span class="lb-rank">${r.rank}</span>
-      <div class="lb-who"><div class="lb-name"><button class="ava-btn" data-act="locker" data-u="${r.user_id}" aria-label="${esc(r.display_name)}'s locker room">${avatar(r.avatar, 36, false, r.user_id)}</button><span class="pname">${esc(r.display_name)}</span>${streakChips(r.user_id)}</div>
+      <div class="lb-who"><div class="lb-name"><button class="ava-btn" data-act="locker" data-u="${r.user_id}" aria-label="${esc(r.display_name)}'s locker room">${avatar(r.avatar, 40, false, r.user_id, r.rank <= 3 ? { animate: true } : {})}</button><span class="pname">${esc(r.display_name)}</span>${streakChips(r.user_id)}</div>
         <div class="bdgs">${badges(r.badges)}</div>${period === 'night' && n && o.lineups ? '' : detail}</div>
       <div class="lb-score"><b class="yel">${Number(r.total).toFixed(1)}</b>${r.unofficial ? '<span class="live-tag">LIVE</span>' : ''}
         ${period === 'night' && n && n.bonus ? `<span class="muted">${Number(n.raw).toFixed(1)} FP × ${Number(n.bonus).toFixed(2)}</span>` : ''}</div>
@@ -188,7 +188,7 @@ function tonightTable(rows, night, o) {
     const key = (o.last ? 'L' : '') + r.user_id;
     const open = !!S.lbOpen[key];
     const team = `<th class="lt-team" scope="row"><button class="lt-tb" data-act="ltopen" data-v="${esc(key)}" aria-expanded="${open}">
-        <span class="lt-rank">${r.rank}</span>${avatar(r.avatar, 30, false, r.user_id)}
+        <span class="lt-rank">${r.rank}</span>${avatar(r.avatar, 40, false, r.user_id, r.rank <= 3 ? { animate: true } : {})}
         <span class="lt-who"><span class="lt-name">${esc(r.display_name)}${streakChips(r.user_id)}</span>${(() => { const wb = winBadges(r.user_id, o.winners, o.kinds); return wb ? `<span class="lt-bdgs">${wb}</span>` : ''; })()}<span class="lt-open">${open ? '▲ CLOSE' : '▼ BOX SCORE'}</span></span></button></th>`;
     const t = teamNums(n, o.last);
     const live = `<td class="lt-num lt-live"><b>${Number(r.total).toFixed(1)}</b>${n && n.bonus ? `<i>${Number(n.raw).toFixed(1)} × ${Number(n.bonus).toFixed(2)}</i>` : ''}</td>`;

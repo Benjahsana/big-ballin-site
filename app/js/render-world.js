@@ -1,11 +1,11 @@
 /* BIG BALLIN: World Rankings tab. Every signed-in player who played in the stretch is ranked
    automatically, by final score (FP × cap bonus); a skipped night counts as 0; ties share a rank. */
-import { S } from './state.js?v=b389d92';
-import { loadStreaks } from './render-awards.js?v=b389d92';
-import { $, esc, LABELS, WORLD_ROWS } from './util.js?v=b389d92';
-import { avatar } from './avatars.js?v=b389d92';
-import { CLOUD, signedIn, latestWinners, friendly } from './cloud.js?v=b389d92';
-import { boardList, periodSegs, winBadges, WORLD_KINDS, boardQuery, nightTable, remember, recallBoard, recordsStrip } from './render-leagues.js?v=b389d92';
+import { S } from './state.js?v=8cd9b0e';
+import { loadStreaks } from './render-awards.js?v=8cd9b0e';
+import { $, esc, LABELS, WORLD_ROWS } from './util.js?v=8cd9b0e';
+import { avatar } from './avatars.js?v=8cd9b0e';
+import { CLOUD, signedIn, latestWinners, friendly } from './cloud.js?v=8cd9b0e';
+import { boardList, periodSegs, winBadges, WORLD_KINDS, boardQuery, nightTable, remember, recallBoard, recordsStrip } from './render-leagues.js?v=8cd9b0e';
 
 export async function loadWorld() {
   if (!CLOUD || !S.cloudOk) return;

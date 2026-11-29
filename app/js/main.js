@@ -1,25 +1,27 @@
 /* BIG BALLIN: startup, header, events, loading. */
-import { S, ui } from './state.js?v=b389d92';
-import { $, POS, BN, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches, fitNames } from './util.js?v=b389d92';
-import { allFinal, isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, bonusMaxed, targetSlot, costAfter, signState, saveLineup, sign, cut, subSlot } from './lineup.js?v=b389d92';
-import { renderSlots, renderPool, setupPoolControls } from './render-build.js?v=b389d92';
-import { defaultDir } from './filters.js?v=b389d92';
-import { renderStats } from './render-stats.js?v=b389d92';
-import { renderScore, loadTonightRanks, loadLastRanks, scoreView } from './render-score.js?v=b389d92';
-import { L, asLast, loadLast, lastIsCurrent, lastDate, anyStarted, resetLastLineup } from './night.js?v=b389d92';
-import { CLOUD, signedIn, initCloud, sendLink, verifyCode, signOut, saveProfile, loadProfile, loadLineup, createLeague, joinLeague, leaveLeague, liveFeed, myWorldRank, myBadges, friendly } from './cloud.js?v=b389d92';
-import { openModal, closeModal, renderModal } from './render-account.js?v=b389d92';
-import { renderLeagues, loadBoards, inviteLink, playerPop, showKeptBoard } from './render-leagues.js?v=b389d92';
-import { manageAct } from './render-manage.js?v=b389d92';
-import { renderLocker, loadLocker, openLocker, wear, checkSwag } from './render-locker.js?v=b389d92';
-import { loadSwag } from './swag.js?v=b389d92';
-import { renderWorld, loadWorld, rankText, showKeptWorld } from './render-world.js?v=b389d92';
-import { avatar } from './avatars.js?v=b389d92';
-import { checkAchievements, loadStreaks } from './render-awards.js?v=b389d92';
-import { startChat, chatCatchUp, send as chatSend, remove as chatRemove, toggleReact, togglePicker, updateCount, anyUnread } from './render-chat.js?v=b389d92';
-import { play, SOUNDS, styleFor } from './sound.js?v=b389d92';
-import { SOUND, LIVE_REFRESH_MS, HOT_LEVELS } from './app-config.js?v=b389d92';
-import { LABELS } from './util.js?v=b389d92';
+import { S, ui } from './state.js?v=8cd9b0e';
+import { $, POS, BN, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches, fitNames } from './util.js?v=8cd9b0e';
+import { allFinal, isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, bonusMaxed, targetSlot, costAfter, signState, saveLineup, sign, cut, subSlot } from './lineup.js?v=8cd9b0e';
+import { renderSlots, renderPool, setupPoolControls } from './render-build.js?v=8cd9b0e';
+import { defaultDir } from './filters.js?v=8cd9b0e';
+import { renderStats } from './render-stats.js?v=8cd9b0e';
+import { renderScore, loadTonightRanks, loadLastRanks, scoreView } from './render-score.js?v=8cd9b0e';
+import { L, asLast, loadLast, lastIsCurrent, lastDate, anyStarted, resetLastLineup } from './night.js?v=8cd9b0e';
+import { CLOUD, signedIn, initCloud, sendLink, verifyCode, signOut, saveProfile, loadProfile, loadLineup, createLeague, joinLeague, leaveLeague, liveFeed, myWorldRank, myBadges, friendly } from './cloud.js?v=8cd9b0e';
+import { openModal, closeModal, renderModal } from './render-account.js?v=8cd9b0e';
+import { renderLeagues, loadBoards, inviteLink, playerPop, showKeptBoard } from './render-leagues.js?v=8cd9b0e';
+import { manageAct } from './render-manage.js?v=8cd9b0e';
+import { renderLocker, loadLocker, openLocker, wearAura, checkSwag } from './render-locker.js?v=8cd9b0e';
+import { openEditor, editorAct, editorNumber } from './render-avatar-editor.js?v=8cd9b0e';
+import { loadSwag } from './swag.js?v=8cd9b0e';
+import { PRESETS, withFreeAura } from './avatar-parts.js?v=8cd9b0e';
+import { renderWorld, loadWorld, rankText, showKeptWorld } from './render-world.js?v=8cd9b0e';
+import { avatar } from './avatars.js?v=8cd9b0e';
+import { checkAchievements, loadStreaks } from './render-awards.js?v=8cd9b0e';
+import { startChat, chatCatchUp, send as chatSend, remove as chatRemove, toggleReact, togglePicker, updateCount, anyUnread } from './render-chat.js?v=8cd9b0e';
+import { play, SOUNDS, styleFor } from './sound.js?v=8cd9b0e';
+import { SOUND, LIVE_REFRESH_MS, HOT_LEVELS } from './app-config.js?v=8cd9b0e';
+import { LABELS } from './util.js?v=8cd9b0e';
 
 function renderHeader() {
   const cap = S.slate.cap, s = spent(), left = cap - s;
@@ -186,7 +188,9 @@ document.addEventListener('click', (e) => {
     case 'react': toggleReact(b.dataset.lg, b.dataset.t, b.dataset.e).then(renderAll); break;
     case 'rxpick': togglePicker(b.dataset.t); renderAll(); break;
     case 'locker': openLocker(b.dataset.u || null); break;
-    case 'wear': wear(b.dataset.slot, b.dataset.v || null); break;
+    case 'wearaura': wearAura(b.dataset.v); break;
+    case 'aeopen': if (S.modal) closeModal(); openEditor(); break;
+    case 'aepart': case 'aepreset': case 'aerandom': case 'aesave': case 'aecancel': editorAct(b); break;
     case 'invitetoggle': S.inviteOpen = !S.inviteOpen; renderLeagues(); break;
     case 'mgopen': case 'mgrename': case 'mgcode': case 'mgkick': case 'mgco': case 'mghand': case 'mgdelete': manageAct(b.dataset.act, b); break;
     case 'copyinvite': case 'shareinvite': {
@@ -266,13 +270,13 @@ document.addEventListener('input', (e) => {
   $('#soundPanel').dataset.vol = Math.round(S.volume * 100);
 });
 document.addEventListener('change', (e) => { if (e.target.id === 'volRange') play('sign', { force: true }); });   // hear the new level
-document.addEventListener('input', (e) => { if (e.target.id === 'chatInput') updateCount(); });
+document.addEventListener('input', (e) => { if (e.target.id === 'chatInput') updateCount(); if (e.target.id === 'aeNo') editorNumber(e.target); });
 document.addEventListener('submit', (e) => { if (e.target.id === 'chatForm') { e.preventDefault(); chatSend(e.target.dataset.league).then(renderAll); } });
 $('#statsSearch').addEventListener('input', (e) => { S.statsQuery = e.target.value; renderStats(); });
 
 /* ---------- Account pop-up forms ---------- */
 $('#modal').addEventListener('close', () => { S.modal = null; });
-$('#modal').addEventListener('change', (e) => { if (e.target.name === 'avatar' && S.modal) S.modal.avatar = Number(e.target.value); });
+$('#modal').addEventListener('change', (e) => { if (e.target.name === 'preset' && S.modal) S.modal.preset = e.target.value; });
 $('#modal').addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target, kind = form.dataset.form, fd = new FormData(form), m = S.modal || {};
@@ -287,7 +291,8 @@ $('#modal').addEventListener('submit', async (e) => {
     if (kind === 'code') { await verifyCode(m.email, String(fd.get('code')).trim()); closeModal(); return; }   // sign-in finishes in afterAuth()
     if (kind === 'name') {
       S.modal.name = String(fd.get('name'));   // kept if the save fails
-      await saveProfile(String(fd.get('name')), Number(fd.get('avatar')));
+      const pre = !S.profile && PRESETS[fd.get('preset')];
+      await saveProfile(String(fd.get('name')), pre ? withFreeAura(pre.look) : null);
       closeModal(); flash('WELCOME, ' + S.profile.display_name.toUpperCase() + '!', '#FFD23F', '#FF4A3D');
       await afterAuth(); return;
     }
