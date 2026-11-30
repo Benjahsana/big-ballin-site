@@ -4,9 +4,9 @@
    posts, that is the slate already loaded, so nothing extra is fetched.
    Rendering code reads S.slate / S.byId / S.games / S.results / S.live / S.lineup, so asLast()
    swaps last night's copies in for one synchronous render, then puts today's back. */
-import { S } from './state.js?v=8cd9b0e';
-import { POS, BN, recall, store } from './util.js?v=8cd9b0e';
-import { CLOUD, signedIn, loadLineup, liveFeed, prevSlateDate } from './cloud.js?v=8cd9b0e';
+import { S } from './state.js?v=d5ab208';
+import { POS, BN, recall, store } from './util.js?v=d5ab208';
+import { CLOUD, signedIn, loadLineup, liveFeed, prevSlateDate } from './cloud.js?v=d5ab208';
 
 const LOOKBACK_DAYS = 10;      // without the database: how far back to look for a slate file
 
