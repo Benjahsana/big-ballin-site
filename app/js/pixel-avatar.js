@@ -8,7 +8,7 @@
    pixelated, so pixels stay crisp. bg = the navy card background (boards, chat, header).
    Animation: 12 frames at 6 a second, only for looks that move, only while on screen, the tab is visible
    and the device doesn't ask for reduced motion (then everyone shows frame 0, a still). */
-import { INK, PALETTE, SKINS, HAIR_COLORS, SPECIES, EYES, MOUTHS, SPECIES_MOUTH, FACES, HAIRS, OUTFITS, BACKS, NECKS, HANDS, AURAS, TITLE_ART, cleanLook } from './avatar-parts.js?v=d5ab208';
+import { INK, PALETTE, SKINS, HAIR_COLORS, SPECIES, EYES, MOUTHS, SPECIES_MOUTH, FACES, HAIRS, OUTFITS, BACKS, NECKS, HANDS, AURAS, TITLE_ART, cleanLook } from './avatar-parts.js?v=a60fd35';
 
 export const GW = 40, GH = 44, FRAMES = 12, FPS = 6;
 const OX = 4, OY = 4, OUTLINE = '#0B0810';
@@ -31,7 +31,9 @@ const smooth = (x, y, size) => { const X = x / size, Y = y / size, x0 = Math.flo
   return a + (b - a) * e(tx) + (c - a) * e(ty) + (a - b - c + d) * e(tx) * e(ty); };
 
 /* ---------- Drawing one frame into pixel grids ---------- */
-function build(look, frame, titles) {
+/* P (optional) = a generic NBA player sprite (player-sprite.js): exact colors, its own hair/face parts
+   (not in the avatar editor) and a body build. Without P this draws a user avatar exactly as before. */
+function build(look, frame, titles, P = null) {
   const L0 = cleanLook(look);
   const sp = SPECIES[L0.sp], fem = L0.bd === 'f';
   const main = new Array(GW * GH).fill(null), fx = [];
@@ -54,20 +56,22 @@ function build(look, frame, titles) {
     fx(x, y, c, a) { const i = at(Math.round(x) + OX, Math.round(y) + OY); if (i >= 0) fx.push([i, c, a]); },
   };
   const skin = sp.skin || SKINS[L0.sk].c;
-  d.L = { skin, hair: HAIR_COLORS[L0.hc], c1: PALETTE[L0.c1], c2: PALETTE[L0.c2], no: L0.no, fem, sp: L0.sp };
+  d.L = { skin, hair: (P && P.hairColor) || HAIR_COLORS[L0.hc], c1: (P && P.c1) || PALETTE[L0.c1], c2: (P && P.c2) || PALETTE[L0.c2], no: L0.no, fem, sp: L0.sp, band: P && P.band };
   const widths = sp.widths(fem);
   d.H = { top: sp.top, bottom: sp.top + widths.length - 1, rows: widths.map((w, i) => [sp.top + i, 16 - w / 2, 15 + w / 2]) };
   d.ey = sp.ey; d.my = sp.my;
   d.mc = fem ? '#C8325A' : INK;
   // shoulders and chest, cut by the bottom edge (female: 1 pixel narrower each side)
-  const tw = fem ? [14, 20] : [16, 22];
+  const tw = (P && P.build) || (fem ? [14, 20] : [16, 22]);
   d.T = Array.from({ length: 15 }, (_, i) => { const w = tw[Math.min(i, 1)]; return [25 + i, 16 - w / 2, 15 + w / 2]; });
-  d.A = fem ? { L: [3, 5], R: [26, 28] } : { L: [2, 4], R: [27, 29] };
+  const ax = 16 - tw[1] / 2; // arms sit just outside the chest
+  d.A = { L: [ax - 3, ax - 1], R: [32 - ax, 34 - ax] };
   d.hand = { x: d.A.R[0] - 1, y: 35 };
 
   // 1–2 back gear, back hair
   BACKS[L0.bk].draw(d);
-  if (HAIRS[L0.hr].back) HAIRS[L0.hr].back(d);
+  const HR = (P && P.hair) || HAIRS[L0.hr], FC = (P && P.face) || FACES[L0.fc];
+  if (HR.back) HR.back(d);
   // 3 body: neck, bare arms and hands (sleeves cover them), then the outfit
   d.rect(12, d.H.bottom - 1, 19, 24, skin); d.rect(18, 23, 19, 24, dk(skin, 0.22));
   d.rect(d.A.L[0], 27, d.A.L[1], 39, skin); d.rect(d.A.R[0], 27, d.A.R[1], 39, dk(skin, 0.15));
@@ -79,18 +83,21 @@ function build(look, frame, titles) {
   d.rows(d.H.rows, skin, true);
   if (sp.ears) sp.ears(d);
   if (sp.extra) sp.extra(d);
+  if (P && P.head) P.head(d); // player sprite: skin shading, nose…
   // 6 face extras (+ blush on female)
-  FACES[L0.fc].draw(d);
+  FC.draw(d);
   if (fem && L0.sp !== 'robot' && L0.sp !== 'skeleton') { const b = mix(skin, '#FF6F8F', 0.45); [6, 7, 24, 25].forEach((x) => d.px(x, d.ey + 4, b)); }
   // 7 eyes (skeletons get sockets first)
   if (sp.sockets) { [[7, 12], [19, 24]].forEach(([a, b]) => { d.rect(a, d.ey - 1, b, d.ey + 3, INK); [[a, d.ey - 1], [b, d.ey - 1], [a, d.ey + 3], [b, d.ey + 3]].forEach(([x, y]) => d.px(x, y, skin)); }); }
   if (sp.sockets && (L0.ey === 'normal' || L0.ey === 'angry')) { d.rect(9, d.ey + 1, 10, d.ey + 1, '#FFFFFF'); d.rect(21, d.ey + 1, 22, d.ey + 1, '#FFFFFF'); }
+  else if (P && P.eyes) P.eyes(d);
   else EYES[L0.ey].draw(d);
   if (fem && EYES[L0.ey].lashes && !sp.sockets) { d.px(7, d.ey, INK); d.px(7, d.ey - 1, INK); d.px(8, d.ey - 1, INK); d.px(24, d.ey, INK); d.px(24, d.ey - 1, INK); d.px(23, d.ey - 1, INK); }
   // 8 mouth
-  if (sp.mouth) SPECIES_MOUTH[sp.mouth](d); else MOUTHS[L0.mo].draw(d);
+  if (sp.mouth) SPECIES_MOUTH[sp.mouth](d); else if (P && P.mouth) P.mouth(d, L0.mo); else MOUTHS[L0.mo].draw(d);
   // 9 front hair / headwear, then titles held
-  HAIRS[L0.hr].front(d);
+  HR.front(d);
+  if (P && P.after) P.after(d); // player sprite: hair highlights…
   if (titles) {
     if (titles.laurel || titles.record) TITLE_ART.laurel(d);
     if (titles.clown) TITLE_ART.clown(d);
@@ -104,7 +111,7 @@ function build(look, frame, titles) {
 
 /* ---------- Outline, aura, compose ---------- */
 function compose(look, frame, opts) {
-  const { main, fx, L0, sp } = build(look, frame, opts.titles);
+  const { main, fx, L0, sp } = build(look, frame, opts.titles, opts.sprite);
   const N = GW * GH, out = new Array(N).fill(null);
   const isFig = (i) => main[i] !== null;
   const outline = [];
@@ -156,7 +163,7 @@ function background(blend) { for (let i = 0; i < GW * GH; i++) blend(i, '#14142B
 
 /* ---------- Images (kept per look + frame) ---------- */
 const CACHE = new Map();
-const keyOf = (look, opts) => JSON.stringify([cleanLook(look), opts.bg ? 1 : 0, opts.aura === undefined ? '' : opts.aura, opts.titles ? Object.keys(opts.titles).filter((k) => opts.titles[k]).sort().join() : '']);
+const keyOf = (look, opts) => JSON.stringify([cleanLook(look), opts.bg ? 1 : 0, opts.aura === undefined ? '' : opts.aura, opts.titles ? Object.keys(opts.titles).filter((k) => opts.titles[k]).sort().join() : '', opts.sprite ? opts.sprite.key : '']);
 let canvas = null;
 export function frameURL(look, frame = 0, opts = {}) {
   const key = keyOf(look, opts) + '|' + frame;
@@ -213,4 +220,24 @@ function tick() {
     const a = ANIM.get(el.dataset.pa); if (!a) return;
     el.src = frameURL(a.look, globalFrame, a.opts);
   });
+}
+
+/* A square still (the top GW rows: the bottom 4 cut) on a solid background color, as a PNG data URL.
+   Used for the NBA player pictures (player-sprite.js), which sit in square frames. */
+export function squareURL(look, opts = {}, bgColor = '#14142B') {
+  const key = keyOf(look, opts) + '|sq|' + bgColor;
+  if (CACHE.has(key)) return CACHE.get(key);
+  const px = compose(look, 0, opts), [br, bgc, bb] = rgb(bgColor);
+  if (!canvas) canvas = document.createElement('canvas');
+  canvas.width = GW; canvas.height = GW;
+  const ctx = canvas.getContext('2d'), img = ctx.createImageData(GW, GW);
+  for (let i = 0; i < GW * GW; i++) {
+    const k = i * 4, a = px[k + 3];
+    img.data[k] = px[k] * a + br * (1 - a); img.data[k + 1] = px[k + 1] * a + bgc * (1 - a); img.data[k + 2] = px[k + 2] * a + bb * (1 - a); img.data[k + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const url = canvas.toDataURL('image/png');
+  if (CACHE.size > 3000) CACHE.clear();
+  CACHE.set(key, url);
+  return url;
 }

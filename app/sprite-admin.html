@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Player Looks Admin</title>
+<!-- BIG BALLIN: hidden admin page for the generic pixel players (not linked from the app).
+     Lists players who still have the default look (new players, "new": true in the slate) first, and lets
+     you pick anyone's skin, hair, hair color, facial hair and headband color with a live preview.
+     The picks become lines for pipeline/sprite_parts.json: COPY and send them to Claude (or paste them in
+     that file). Nothing here saves anywhere by itself. -->
+<style>
+  :root { --bg: #0E0E1F; --card: #1A1A33; --ink: #EEEDF2; --muted: #A9A7C2; --yel: #FFD23F; --blue: #3D8BFF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 16px 60px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 20px; letter-spacing: .06em; margin: 0 0 4px; }
+  h2 { font-size: 15px; letter-spacing: .06em; margin: 24px 0 10px; color: var(--yel); }
+  p.sub { color: var(--muted); margin: 0 0 16px; max-width: 760px; }
+  input[type=search] { width: 100%; max-width: 420px; padding: 10px 12px; border-radius: 8px; border: 1px solid #3A3A5C; background: #12122A; color: var(--ink); font-size: 15px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border-radius: 10px; padding: 10px; display: flex; gap: 12px; }
+  .card.new { outline: 2px solid var(--yel); }
+  .card.changed { outline: 2px solid var(--blue); }
+  .art img { display: block; width: 120px; height: 120px; image-rendering: pixelated; border-radius: 6px; }
+  .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .name { font-weight: 700; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .meta a { color: var(--blue); }
+  select { width: 100%; padding: 4px; border-radius: 6px; background: #12122A; color: var(--ink); border: 1px solid #3A3A5C; font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  label { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
+  .out { position: sticky; bottom: 0; background: #0B0B1A; border-top: 1px solid #3A3A5C; padding: 10px 0; margin-top: 20px; }
+  textarea { width: 100%; height: 110px; background: #12122A; color: var(--ink); border: 1px solid #3A3A5C; border-radius: 8px; font: 12px ui-monospace, monospace; padding: 8px; }
+  button { padding: 8px 14px; border-radius: 8px; border: 0; background: var(--yel); color: #111; font-weight: 700; cursor: pointer; }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>PLAYER LOOKS · ADMIN</h1>
+<p class="sub">Pick a player's parts by looking at his photo (the NBA.COM link). Faces stay generic: only skin tone, hair, hair color, facial hair and a headband color are matched. Changed players get a blue outline and a line in the box at the bottom: COPY it and send it to Claude, who adds it to <code>pipeline/sprite_parts.json</code>. The new look shows up after the next slate run.</p>
+<input type="search" id="q" placeholder="Search any player or team (e.g. Curry, BOS)" aria-label="Search players">
+<h2 id="newHead">NEW PLAYERS (default look, need picking)</h2>
+<div class="list" id="newList"></div>
+<h2>SEARCH RESULTS</h2>
+<div class="list" id="found"><p class="empty">Type a name or team above.</p></div>
+<div class="out">
+  <textarea id="out" readonly aria-label="Lines for sprite_parts.json"></textarea>
+  <button id="copy">COPY</button> <span class="meta" id="note"></span>
+</div>
+<script type="module">
+  import { playerPic } from './js/player-sprite.js?v=a60fd35';
+  import { SKINS, HAIRS, HAIR_COLORS, FACES } from './js/avatar-parts.js?v=a60fd35';
+  import { SPRITE_HAIRS, SPRITE_FACES } from './js/player-sprite.js?v=a60fd35';
+
+  const OPTS = {
+    sk: Object.fromEntries(['s1', 's2', 's3', 's4', 's5', 's6'].map((k) => [k, SKINS[k].name])),
+    hr: Object.fromEntries(['bald', 'buzz', 'fade', 'short', 'curly', 'afro', 'locs', 'braids', 'headband', 'long', 'mohawk', 'hightop', 'ponytail']
+      .map((k) => [k, ((SPRITE_HAIRS[k] || HAIRS[k]).name)])),
+    hc: Object.fromEntries(Object.keys(HAIR_COLORS).slice(0, 5).map((k) => [k, k.toUpperCase()])),
+    fc: Object.fromEntries(['none', 'stubble', 'beard', 'goatee', 'mustache'].map((k) => [k, (SPRITE_FACES[k] || FACES[k]).name])),
+    band: { '': 'WHITE', '#1A1A1A': 'BLACK' },
+  };
+  const LABEL = { sk: 'SKIN', hr: 'HAIR', hc: 'HAIR COLOR', fc: 'FACE', band: 'HEADBAND' };
+  const get = async (u) => { try { const r = await fetch(u, { cache: 'no-store' }); return r.ok ? r.json() : null; } catch (e) { return null; } };
+  const [slate, all] = await Promise.all([get('../data/slate-latest.json'), get('../data/players-all.json')]);
+  const players = [...((slate && slate.players) || []), ...((all && all.players) || [])].filter((p) => p.look);
+  const changed = new Map();
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function card(p) {
+    const L = p.look;
+    const sel = (k) => `<label>${LABEL[k]}<select data-id="${p.id}" data-k="${k}">${Object.entries(OPTS[k]).map(([v, n]) =>
+      `<option value="${v}"${(L[k] || '') === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+    return `<div class="card${L.new ? ' new' : ''}${changed.has(p.id) ? ' changed' : ''}" id="c${p.id}">
+      <div class="art"><img src="${playerPic(p)}" alt=""></div>
+      <div class="info"><div class="name">${esc(p.name)}</div>
+        <div class="meta">${esc(p.team)} #${esc(p.num || '?')} · ${esc(L.build)} · <a href="https://www.nba.com/player/${p.id}" target="_blank" rel="noopener">NBA.COM ↗</a></div>
+        <div class="grid2">${sel('sk')}${sel('hr')}${sel('hc')}${sel('fc')}${L.hr === 'headband' ? sel('band') : ''}</div></div></div>`;
+  }
+  const fresh = players.filter((p) => p.look.new);
+  document.getElementById('newList').innerHTML = fresh.length ? fresh.map(card).join('') : '<p class="empty">None: every player has his look.</p>';
+  const q = document.getElementById('q');
+  q.addEventListener('input', () => {
+    const t = q.value.trim().toLowerCase();
+    const hits = t.length < 2 ? [] : players.filter((p) => p.name.toLowerCase().includes(t) || p.team.toLowerCase() === t).slice(0, 40);
+    document.getElementById('found').innerHTML = hits.length ? hits.map(card).join('') : `<p class="empty">${t.length < 2 ? 'Type a name or team above.' : 'No player found.'}</p>`;
+  });
+  document.addEventListener('change', (e) => {
+    const s = e.target.closest('select[data-id]'); if (!s) return;
+    const id = +s.dataset.id;
+    players.filter((p) => p.id === id).forEach((p) => {
+      p.look = { ...p.look, [s.dataset.k]: s.value }; delete p.look.new;
+      if (!p.look.band) delete p.look.band;
+      changed.set(id, p);
+    });
+    document.querySelectorAll(`#c${id}`).forEach((el) => { el.outerHTML = card(players.find((p) => p.id === id)); });
+    const lines = [...changed.values()].map((p) => {
+      const { sk, hr, hc, fc, band } = p.look;
+      return `  "${p.id}": ${JSON.stringify({ name: p.name, sk, hr, hc, fc, ...(hr === 'headband' && band ? { band } : {}) })}`;
+    });
+    document.getElementById('out').value = lines.join(',\n');
+    document.getElementById('note').textContent = `${changed.size} player${changed.size === 1 ? '' : 's'} changed`;
+  });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const box = document.getElementById('out');
+    try { await navigator.clipboard.writeText(box.value); document.getElementById('note').textContent = 'Copied!'; }
+    catch (e) { box.select(); document.getElementById('note').textContent = 'Select all and copy.'; }
+  });
+</script>
+</body>
+</html>

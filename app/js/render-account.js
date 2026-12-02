@@ -1,9 +1,9 @@
 /* BIG BALLIN: account pop-up: sign in by email (link or 6-digit code), pick a name,
    create or join a league. One <dialog id="modal">, content depends on S.modal.kind. */
-import { S } from './state.js?v=d5ab208';
-import { $, esc } from './util.js?v=d5ab208';
-import { avatar } from './avatars.js?v=d5ab208';
-import { PRESETS, withFreeAura } from './avatar-parts.js?v=d5ab208';
+import { S } from './state.js?v=a60fd35';
+import { $, esc } from './util.js?v=a60fd35';
+import { avatar } from './avatars.js?v=a60fd35';
+import { PRESETS, withFreeAura } from './avatar-parts.js?v=a60fd35';
 
 /* Opened from an iPhone/Android home-screen icon: its storage is separate from the browser's, so the
    email's sign-in link (which opens the browser) can't sign it in. The 6-digit code can. */

@@ -1,8 +1,9 @@
 /* BIG BALLIN: constants, formatting, storage, sound, callouts, small render helpers. */
-import { S } from './state.js?v=d5ab208';
+import { S } from './state.js?v=a60fd35';
+import { playerPic } from './player-sprite.js?v=a60fd35';
 
 export const POS = ['PG', 'SG', 'SF', 'PF', 'C'];
-export { LABELS, WORLD_ROWS } from './app-config.js?v=d5ab208';
+export { LABELS, WORLD_ROWS } from './app-config.js?v=a60fd35';
 export const POSNAME = { PG: 'Point guard', SG: 'Shooting guard', SF: 'Small forward', PF: 'Power forward', C: 'Center', BN: '6th man' };
 /* 6th Man (bench insurance) slot key in S.lineup; the DB column is bn. Shown as "6TH". */
 export const BN = 'BN';
@@ -35,9 +36,11 @@ export function flash(text, col, shadow) {
   calloutTimer = setTimeout(() => { el.textContent = ''; el.classList.remove('pop'); }, 1350);
 }
 
-/* 8-bit headshot (data/sprites) on the team color; falls back to the jersey number if the image is missing. */
+/* The player's picture: a generic pixel player (player-sprite.js, from the slate's p.look) on his team color;
+   falls back to the jersey number when there's no look (slates from before Dec 2026). */
 export function jersey(p, size) {
-  const img = p.sprite ? `<img src="../data/${esc(p.sprite)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+  const pic = playerPic(p);
+  const img = pic ? `<img src="${pic}" alt="" decoding="async">` : '';
   return `<div class="jersey ${size || ''}" aria-hidden="true" style="background:${color(p.team)}">${esc(p.num || p.team)}${img}</div>`;
 }
 export function pills(cur, act) {

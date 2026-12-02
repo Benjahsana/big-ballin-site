@@ -25,12 +25,12 @@ export const SOUND = {
   cooldownMs: 3000,      // after a reward/alert sound, others wait this long (quick taps don't start it)
   style: 'classic',      // 'classic' (plain beeps) or 'fun' (slides, swish, echo, crowd) for every sound
   pick: {},              // per-sound override, e.g. { sign: 'fun', fanfare: 'fun' } (hear both at #soundtest)
-  // Sounds that play an audio file instead (both classic and fun). Keep ?v=d5ab208 so phones fetch new versions.
-  files: { cut: 'sounds/cut.mp3?v=d5ab208', point: 'sounds/point.mp3?v=d5ab208', heat: 'sounds/heat.mp3?v=d5ab208',
-    fire: 'sounds/fire.mp3?v=d5ab208', insane: 'sounds/insane.mp3?v=d5ab208', nightwin: 'sounds/nightwin.mp3?v=d5ab208',
+  // Sounds that play an audio file instead (both classic and fun). Keep ?v=a60fd35 so phones fetch new versions.
+  files: { cut: 'sounds/cut.mp3?v=a60fd35', point: 'sounds/point.mp3?v=a60fd35', heat: 'sounds/heat.mp3?v=a60fd35',
+    fire: 'sounds/fire.mp3?v=a60fd35', insane: 'sounds/insane.mp3?v=a60fd35', nightwin: 'sounds/nightwin.mp3?v=a60fd35',
     // Announcer (ElevenLabs voice "BIG BALLIN Announcer"): signing callouts and the full-lineup shout
-    signed: 'sounds/signed.mp3?v=d5ab208', maxcontract: 'sounds/maxcontract.mp3?v=d5ab208',
-    capcrusher: 'sounds/capcrusher.mp3?v=d5ab208', bigballin: 'sounds/bigballin.mp3?v=d5ab208' },
+    signed: 'sounds/signed.mp3?v=a60fd35', maxcontract: 'sounds/maxcontract.mp3?v=a60fd35',
+    capcrusher: 'sounds/capcrusher.mp3?v=a60fd35', bigballin: 'sounds/bigballin.mp3?v=a60fd35' },
   fileGain: 1.5,         // file loudness vs the made-in-browser sounds (raise if the files sound quieter)
 };
 

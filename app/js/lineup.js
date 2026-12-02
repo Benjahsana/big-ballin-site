@@ -1,8 +1,8 @@
 /* BIG BALLIN: lineup rules: locks, cap, cap bonus, sign and cut. */
-import { S, ui } from './state.js?v=d5ab208';
-import { $, POS, BN, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches } from './util.js?v=d5ab208';
-import { play } from './sound.js?v=d5ab208';
-import { signedIn, pushLineup, loadLineup, friendly } from './cloud.js?v=d5ab208';
+import { S, ui } from './state.js?v=a60fd35';
+import { $, POS, BN, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches } from './util.js?v=a60fd35';
+import { play } from './sound.js?v=a60fd35';
+import { signedIn, pushLineup, loadLineup, friendly } from './cloud.js?v=a60fd35';
 
 /* ---------- Live points (S.live, from Supabase) ---------- */
 export const liveOf = (p) => (S.live && S.live.p[String(p.id)]) || null;

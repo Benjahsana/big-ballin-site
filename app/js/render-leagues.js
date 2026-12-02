@@ -2,16 +2,17 @@
    look at any league: the ALL LEAGUES list, then a league's page (name → leaderboard →
    winners → invite). Shared board pieces (rows, badges, periods) are also used by the
    World Rankings tab (render-world.js). */
-import { S } from './state.js?v=d5ab208';
-import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=d5ab208';
-import { avatar } from './avatars.js?v=d5ab208';
-import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=d5ab208';
-import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=d5ab208';
-import { L, asLast, lastDate, loadLast } from './night.js?v=d5ab208';
-import { benchOn } from './lineup.js?v=d5ab208';
-import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=d5ab208';
-import { chatShell, renderChatList, loadChat, chatLoaded, unread } from './render-chat.js?v=d5ab208';
-import { manageBox } from './render-manage.js?v=d5ab208';
+import { S } from './state.js?v=a60fd35';
+import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=a60fd35';
+import { avatar } from './avatars.js?v=a60fd35';
+import { playerPic } from './player-sprite.js?v=a60fd35';
+import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=a60fd35';
+import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=a60fd35';
+import { L, asLast, lastDate, loadLast } from './night.js?v=a60fd35';
+import { benchOn } from './lineup.js?v=a60fd35';
+import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=a60fd35';
+import { chatShell, renderChatList, loadChat, chatLoaded, unread } from './render-chat.js?v=a60fd35';
+import { manageBox } from './render-manage.js?v=a60fd35';
 
 export const PERIODS = [['last', 'LAST NIGHT'], ['night', 'TONIGHT'], ['week', 'THIS WEEK'], ['month', 'THIS MONTH'], ['season', 'SEASON']];
 export const BADGE = {
@@ -248,7 +249,7 @@ export function playerPop(pid) {
   if (!p) return '';
   const d = rowData(p);
   const val = d.fp != null && d.state >= 2 ? ` · ${(d.fp / p.price).toFixed(2)} FP/$M` : '';
-  return `<div class="pp-top">${p.sprite ? `<img src="../data/${esc(p.sprite)}" alt="">` : ''}
+  return `<div class="pp-top">${playerPic(p) ? `<img src="${playerPic(p)}" alt="">` : ''}
       <div><b>${esc(p.name)}</b><span>${esc(`${p.team} ${p.home ? 'vs' : '@'} ${p.opp}`)} · ${esc(d.status)}</span></div></div>
     <div class="pp-num"><b class="${d.hot ? 'red' : 'yel'}">${d.fp != null ? d.fp.toFixed(1) : '–'}</b> FP of ${p.proj.toFixed(1)} proj · ${money(p.price)}${val}</div>
     <div class="pp-line">${statLine(d, p)}</div>`;

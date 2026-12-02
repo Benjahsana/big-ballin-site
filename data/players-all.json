@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
   "season": "2026-27",
-  "generated_at": "2026-12-02T14:02:38+00:00",
+  "generated_at": "2026-12-02T15:02:38+00:00",
   "players": [
     {
       "id": 1642484,
@@ -91,7 +91,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4431941,
-      "sprite": "sprites/1642484.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1627827,
@@ -181,7 +188,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 2578185,
-      "sprite": "sprites/1627827.png"
+      "look": {
+        "sk": "s6",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "stubble",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1631243,
@@ -267,7 +281,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4712863,
-      "sprite": "sprites/1631243.png"
+      "look": {
+        "sk": "s6",
+        "hr": "buzz",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1630592,
@@ -351,7 +372,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4431714,
-      "sprite": "sprites/1630592.png"
+      "look": {
+        "sk": "s4",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1631169,
@@ -441,7 +469,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4687718,
-      "sprite": "sprites/1631169.png"
+      "look": {
+        "sk": "s3",
+        "hr": "short",
+        "hc": "black",
+        "fc": "stubble",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1642962,
@@ -531,7 +566,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5037873,
-      "sprite": "sprites/1642962.png"
+      "look": {
+        "sk": "s6",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1643538,
@@ -617,7 +659,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4870564,
-      "sprite": "sprites/1643538.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1642879,
@@ -704,7 +753,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5242502,
-      "sprite": "sprites/1642879.png"
+      "look": {
+        "sk": "s2",
+        "hr": "short",
+        "hc": "black",
+        "fc": "goatee",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1631199,
@@ -794,7 +850,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4397251,
-      "sprite": "sprites/1631199.png"
+      "look": {
+        "sk": "s3",
+        "hr": "short",
+        "hc": "black",
+        "fc": "mustache",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1643416,
@@ -884,7 +947,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 5142621,
-      "sprite": "sprites/1643416.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1641759,
@@ -970,7 +1040,15 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5106283,
-      "sprite": "sprites/1641759.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean",
+        "new": true
+      }
     },
     {
       "id": 1642873,
@@ -1054,7 +1132,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4702745,
-      "sprite": "sprites/1642873.png"
+      "look": {
+        "sk": "s5",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "big"
+      }
     },
     {
       "id": 1642269,
@@ -1141,7 +1226,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4433188,
-      "sprite": "sprites/1642269.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1642851,
@@ -1229,7 +1321,14 @@
       "pct_started": 25.4,
       "pct_rostered": 76.1,
       "espn_id": 5061575,
-      "sprite": "sprites/1642851.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1641790,
@@ -1315,7 +1414,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4701225,
-      "sprite": "sprites/1641790.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1642862,
@@ -1405,7 +1511,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5239590,
-      "sprite": "sprites/1642862.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "blond",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1642855,
@@ -1495,7 +1608,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 5242496,
-      "sprite": "sprites/1642855.png"
+      "look": {
+        "sk": "s3",
+        "hr": "short",
+        "hc": "black",
+        "fc": "stubble",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1630581,
@@ -1582,10 +1702,17 @@
           "g": 19
         }
       },
-      "pct_started": 51.7,
+      "pct_started": 51.2,
       "pct_rostered": 93.4,
       "espn_id": 4871145,
-      "sprite": "sprites/1630581.png"
+      "look": {
+        "sk": "s1",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1643517,
@@ -1675,7 +1802,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4848625,
-      "sprite": "sprites/1643517.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "stubble",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1627741,
@@ -1762,10 +1896,17 @@
           "g": 18
         }
       },
-      "pct_started": 3.0,
-      "pct_rostered": 11.2,
+      "pct_started": 2.8,
+      "pct_rostered": 11.1,
       "espn_id": 2990984,
-      "sprite": "sprites/1627741.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1643410,
@@ -1854,10 +1995,17 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 26.1,
-      "pct_rostered": 77.0,
+      "pct_started": 26.0,
+      "pct_rostered": 76.9,
       "espn_id": 5095151,
-      "sprite": "sprites/1643410.png"
+      "look": {
+        "sk": "s5",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1629651,
@@ -1943,10 +2091,17 @@
           "g": 10
         }
       },
-      "pct_started": 7.6,
+      "pct_started": 7.5,
       "pct_rostered": 35.9,
       "espn_id": 4278067,
-      "sprite": "sprites/1629651.png"
+      "look": {
+        "sk": "s4",
+        "hr": "braids",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1631159,
@@ -2033,12 +2188,19 @@
           "g": 12
         }
       },
-      "injury": "OUT",
+      "injury": "GTD",
       "injury_src": "espn",
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 5044385,
-      "sprite": "sprites/1631159.png"
+      "look": {
+        "sk": "s5",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "mustache",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1628380,
@@ -2128,7 +2290,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4066650,
-      "sprite": "sprites/1628380.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1641824,
@@ -2215,10 +2384,17 @@
           "g": 20
         }
       },
-      "pct_started": 34.7,
+      "pct_started": 34.3,
       "pct_rostered": 68.7,
       "espn_id": 4711294,
-      "sprite": "sprites/1641824.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1641722,
@@ -2308,7 +2484,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.2,
       "espn_id": 4683750,
-      "sprite": "sprites/1641722.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1643591,
@@ -2397,7 +2580,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5105555,
-      "sprite": "sprites/1643591.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "stubble",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1643637,
@@ -2486,7 +2676,14 @@
       },
       "pct_started": 0.0,
       "pct_rostered": 0.0,
-      "sprite": "sprites/1643637.png"
+      "look": {
+        "sk": "s5",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1626181,
@@ -2575,10 +2772,17 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 32.6,
+      "pct_started": 32.5,
       "pct_rostered": 73.2,
       "espn_id": 2595516,
-      "sprite": "sprites/1626181.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1630188,
@@ -2665,10 +2869,17 @@
           "g": 17
         }
       },
-      "pct_started": 20.1,
+      "pct_started": 19.6,
       "pct_rostered": 52.5,
       "espn_id": 4397189,
-      "sprite": "sprites/1630188.png"
+      "look": {
+        "sk": "s6",
+        "hr": "buzz",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1630200,
@@ -2755,10 +2966,17 @@
           "g": 20
         }
       },
-      "pct_started": 3.1,
+      "pct_started": 3.0,
       "pct_rostered": 12.9,
       "espn_id": 4395626,
-      "sprite": "sprites/1630200.png"
+      "look": {
+        "sk": "s3",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "goatee",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1630171,
@@ -2848,7 +3066,14 @@
       "pct_started": 0.2,
       "pct_rostered": 0.9,
       "espn_id": 4432822,
-      "sprite": "sprites/1630171.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "mustache",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1630172,
@@ -2938,7 +3163,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.5,
       "espn_id": 4431687,
-      "sprite": "sprites/1630172.png"
+      "look": {
+        "sk": "s5",
+        "hr": "bald",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 201935,
@@ -3025,12 +3257,19 @@
           "g": 19
         }
       },
-      "injury": "OUT",
+      "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 64.8,
+      "pct_started": 64.2,
       "pct_rostered": 99.6,
       "espn_id": 3992,
-      "sprite": "sprites/201935.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1628418,
@@ -3120,7 +3359,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 3934723,
-      "sprite": "sprites/1628418.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "stubble",
+        "mo": "grin",
+        "build": "big"
+      }
     },
     {
       "id": 1630596,
@@ -3208,10 +3454,17 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 45.2,
+      "pct_started": 45.0,
       "pct_rostered": 95.3,
       "espn_id": 4432158,
-      "sprite": "sprites/1630596.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1630241,
@@ -3301,7 +3554,14 @@
       "pct_started": 0.2,
       "pct_rostered": 0.6,
       "espn_id": 4066757,
-      "sprite": "sprites/1630241.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1631212,
@@ -3388,10 +3648,17 @@
           "g": 17
         }
       },
-      "pct_started": 12.8,
-      "pct_rostered": 38.1,
+      "pct_started": 12.6,
+      "pct_rostered": 38.0,
       "espn_id": 4576087,
-      "sprite": "sprites/1631212.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1641854,
@@ -3481,7 +3748,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4701233,
-      "sprite": "sprites/1641854.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1643509,
@@ -3568,10 +3842,17 @@
           "g": 18
         }
       },
-      "pct_started": 2.4,
+      "pct_started": 2.3,
       "pct_rostered": 8.2,
       "espn_id": 5041951,
-      "sprite": "sprites/1643509.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642281,
@@ -3661,7 +3942,14 @@
       "pct_started": 0.5,
       "pct_rostered": 1.9,
       "espn_id": 4683747,
-      "sprite": "sprites/1642281.png"
+      "look": {
+        "sk": "s3",
+        "hr": "braids",
+        "hc": "black",
+        "fc": "goatee",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1642878,
@@ -3751,7 +4039,14 @@
       "pct_started": 0.8,
       "pct_rostered": 2.5,
       "espn_id": 5023693,
-      "sprite": "sprites/1642878.png"
+      "look": {
+        "sk": "s3",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "goatee",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1628386,
@@ -3837,10 +4132,17 @@
           "g": 18
         }
       },
-      "pct_started": 52.7,
-      "pct_rostered": 88.8,
+      "pct_started": 52.2,
+      "pct_rostered": 88.7,
       "espn_id": 4066328,
-      "sprite": "sprites/1628386.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1626209,
@@ -3930,7 +4232,14 @@
       "pct_started": 0.3,
       "pct_rostered": 1.1,
       "espn_id": 2995706,
-      "sprite": "sprites/1626209.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "big"
+      }
     },
     {
       "id": 1641772,
@@ -4016,7 +4325,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5106268,
-      "sprite": "sprites/1641772.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1628378,
@@ -4103,10 +4419,17 @@
           "g": 20
         }
       },
-      "pct_started": 75.1,
+      "pct_started": 74.6,
       "pct_rostered": 99.9,
       "espn_id": 3908809,
-      "sprite": "sprites/1628378.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "stubble",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1641807,
@@ -4198,7 +4521,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4702134,
-      "sprite": "sprites/1641807.png"
+      "look": {
+        "sk": "s4",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "big"
+      }
     },
     {
       "id": 1641726,
@@ -4283,7 +4613,14 @@
       "pct_started": 0.7,
       "pct_rostered": 4.2,
       "espn_id": 4683688,
-      "sprite": "sprites/1641726.png"
+      "look": {
+        "sk": "s3",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1641724,
@@ -4373,7 +4710,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5105806,
-      "sprite": "sprites/1641724.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1630619,
@@ -4462,7 +4806,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4701208,
-      "sprite": "sprites/1630619.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1643588,
@@ -4554,7 +4905,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5106040,
-      "sprite": "sprites/1643588.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1641715,
@@ -4642,7 +5000,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.4,
       "espn_id": 5105592,
-      "sprite": "sprites/1641715.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1643813,
@@ -4732,7 +5097,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4065813,
-      "sprite": "sprites/1643813.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1641747,
@@ -4822,7 +5194,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4433607,
-      "sprite": "sprites/1641747.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1630192,
@@ -4911,7 +5290,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4431690,
-      "sprite": "sprites/1630192.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1627752,
@@ -5001,7 +5387,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 2990962,
-      "sprite": "sprites/1627752.png"
+      "look": {
+        "sk": "s6",
+        "hr": "buzz",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1642403,
@@ -5091,7 +5484,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5107818,
-      "sprite": "sprites/1642403.png"
+      "look": {
+        "sk": "s5",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1643536,
@@ -5183,7 +5583,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 5258459,
-      "sprite": "sprites/1643536.png"
+      "look": {
+        "sk": "s5",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642449,
@@ -5273,7 +5680,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4397882,
-      "sprite": "sprites/1642449.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "goatee",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1627780,
@@ -5363,7 +5777,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 3134903,
-      "sprite": "sprites/1627780.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642865,
@@ -5450,10 +5871,17 @@
           "g": 21
         }
       },
-      "pct_started": 55.8,
+      "pct_started": 55.1,
       "pct_rostered": 95.7,
       "espn_id": 5175737,
-      "sprite": "sprites/1642865.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1641764,
@@ -5540,10 +5968,17 @@
           "g": 19
         }
       },
-      "pct_started": 41.1,
+      "pct_started": 40.7,
       "pct_rostered": 76.9,
       "espn_id": 4709138,
-      "sprite": "sprites/1641764.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1642954,
@@ -5633,7 +6068,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.3,
       "espn_id": 4897262,
-      "sprite": "sprites/1642954.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1630541,
@@ -5719,7 +6161,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.3,
       "espn_id": 4432171,
-      "sprite": "sprites/1630541.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 204001,
@@ -5805,7 +6254,14 @@
       "pct_started": 11.6,
       "pct_rostered": 30.2,
       "espn_id": 3102531,
-      "sprite": "sprites/204001.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "stubble",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1629001,
@@ -5892,10 +6348,17 @@
           "g": 21
         }
       },
-      "pct_started": 2.6,
+      "pct_started": 2.5,
       "pct_rostered": 8.3,
       "espn_id": 4066436,
-      "sprite": "sprites/1629001.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "mustache",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 202710,
@@ -5981,7 +6444,14 @@
       "pct_started": 4.2,
       "pct_rostered": 26.9,
       "espn_id": 6430,
-      "sprite": "sprites/202710.png"
+      "look": {
+        "sk": "s5",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1630314,
@@ -6071,7 +6541,14 @@
       "pct_started": 0.2,
       "pct_rostered": 0.8,
       "espn_id": 4397040,
-      "sprite": "sprites/1630314.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1630611,
@@ -6161,7 +6638,14 @@
       "pct_started": 0.3,
       "pct_rostered": 0.8,
       "espn_id": 4997536,
-      "sprite": "sprites/1630611.png"
+      "look": {
+        "sk": "s2",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1643018,
@@ -6251,7 +6735,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4433149,
-      "sprite": "sprites/1643018.png"
+      "look": {
+        "sk": "s4",
+        "hr": "braids",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 201143,
@@ -6340,7 +6831,14 @@
       "pct_started": 0.5,
       "pct_rostered": 1.1,
       "espn_id": 3213,
-      "sprite": "sprites/201143.png"
+      "look": {
+        "sk": "s4",
+        "hr": "bald",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "big"
+      }
     },
     {
       "id": 203110,
@@ -6427,10 +6925,17 @@
           "g": 18
         }
       },
-      "pct_started": 10.0,
+      "pct_started": 9.9,
       "pct_rostered": 21.5,
       "espn_id": 6589,
-      "sprite": "sprites/203110.png"
+      "look": {
+        "sk": "s6",
+        "hr": "buzz",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1629646,
@@ -6517,10 +7022,17 @@
           "g": 19
         }
       },
-      "pct_started": 1.3,
-      "pct_rostered": 5.6,
+      "pct_started": 1.2,
+      "pct_rostered": 5.5,
       "espn_id": 4397886,
-      "sprite": "sprites/1629646.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "blond",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 201939,
@@ -6609,10 +7121,17 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 40.5,
+      "pct_started": 40.4,
       "pct_rostered": 98.6,
       "espn_id": 3975,
-      "sprite": "sprites/201939.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1627777,
@@ -6702,7 +7221,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 2990969,
-      "sprite": "sprites/1627777.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1642502,
@@ -6791,7 +7317,14 @@
       },
       "pct_started": 0.0,
       "pct_rostered": 0.0,
-      "sprite": "sprites/1642502.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1643633,
@@ -6881,7 +7414,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4703396,
-      "sprite": "sprites/1643633.png"
+      "look": {
+        "sk": "s5",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1641708,
@@ -6968,10 +7508,17 @@
           "g": 21
         }
       },
-      "pct_started": 65.1,
+      "pct_started": 64.6,
       "pct_rostered": 99.1,
       "espn_id": 4684740,
-      "sprite": "sprites/1641708.png"
+      "look": {
+        "sk": "s5",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1643570,
@@ -7061,7 +7608,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5105837,
-      "sprite": "sprites/1643570.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "big"
+      }
     },
     {
       "id": 1641763,
@@ -7145,7 +7699,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5105553,
-      "sprite": "sprites/1641763.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1627832,
@@ -7232,12 +7793,19 @@
           "g": 18
         }
       },
-      "injury": "OUT",
+      "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 33.8,
-      "pct_rostered": 74.4,
+      "pct_started": 33.3,
+      "pct_rostered": 74.3,
       "espn_id": 2991230,
-      "sprite": "sprites/1627832.png"
+      "look": {
+        "sk": "s2",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 201142,
@@ -7324,10 +7892,17 @@
           "g": 22
         }
       },
-      "pct_started": 70.3,
+      "pct_started": 69.8,
       "pct_rostered": 99.9,
       "espn_id": 3202,
-      "sprite": "sprites/201142.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1630256,
@@ -7417,7 +7992,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 3136777,
-      "sprite": "sprites/1630256.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1631131,
@@ -7507,7 +8089,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4432827,
-      "sprite": "sprites/1631131.png"
+      "look": {
+        "sk": "s5",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "big"
+      }
     },
     {
       "id": 1631095,
@@ -7594,10 +8183,17 @@
           "g": 22
         }
       },
-      "pct_started": 40.8,
-      "pct_rostered": 85.4,
+      "pct_started": 40.1,
+      "pct_rostered": 85.3,
       "espn_id": 4432639,
-      "sprite": "sprites/1631095.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 203500,
@@ -7686,7 +8282,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.3,
       "espn_id": 2991235,
-      "sprite": "sprites/203500.png"
+      "look": {
+        "sk": "s2",
+        "hr": "bald",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "big"
+      }
     },
     {
       "id": 1642263,
@@ -7773,10 +8376,17 @@
           "g": 19
         }
       },
-      "pct_started": 26.1,
+      "pct_started": 25.9,
       "pct_rostered": 48.9,
       "espn_id": 4711272,
-      "sprite": "sprites/1642263.png"
+      "look": {
+        "sk": "s2",
+        "hr": "curly",
+        "hc": "brown",
+        "fc": "mustache",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1631106,
@@ -7863,10 +8473,17 @@
           "g": 22
         }
       },
-      "pct_started": 5.4,
-      "pct_rostered": 16.7,
+      "pct_started": 5.2,
+      "pct_rostered": 16.6,
       "espn_id": 4433192,
-      "sprite": "sprites/1631106.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1642384,
@@ -7953,12 +8570,19 @@
           "g": 13
         }
       },
-      "injury": "OUT",
+      "injury": "GTD",
       "injury_src": "espn",
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4592857,
-      "sprite": "sprites/1642384.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1630578,
@@ -8044,10 +8668,17 @@
           "g": 20
         }
       },
-      "pct_started": 73.4,
+      "pct_started": 72.9,
       "pct_rostered": 99.7,
       "espn_id": 4871144,
-      "sprite": "sprites/1630578.png"
+      "look": {
+        "sk": "s2",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "big"
+      }
     },
     {
       "id": 203991,
@@ -8136,7 +8767,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.3,
       "espn_id": 3102529,
-      "sprite": "sprites/203991.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "goatee",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 203992,
@@ -8226,7 +8864,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.3,
       "espn_id": 3037789,
-      "sprite": "sprites/203992.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 203935,
@@ -8316,7 +8961,14 @@
       "pct_started": 0.5,
       "pct_rostered": 1.3,
       "espn_id": 2990992,
-      "sprite": "sprites/203935.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1642277,
@@ -8402,7 +9054,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5157066,
-      "sprite": "sprites/1642277.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 203078,
@@ -8488,7 +9147,14 @@
       "pct_started": 0.2,
       "pct_rostered": 1.4,
       "espn_id": 6580,
-      "sprite": "sprites/203078.png"
+      "look": {
+        "sk": "s3",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1643568,
@@ -8578,7 +9244,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5105832,
-      "sprite": "sprites/1643568.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "black",
+        "fc": "stubble",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1642394,
@@ -8668,7 +9341,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5075626,
-      "sprite": "sprites/1642394.png"
+      "look": {
+        "sk": "s3",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1629618,
@@ -8758,7 +9438,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 4398390,
-      "sprite": "sprites/1629618.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "mustache",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1641757,
@@ -8844,7 +9531,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4396818,
-      "sprite": "sprites/1641757.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "goatee",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642353,
@@ -8934,7 +9628,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4845363,
-      "sprite": "sprites/1642353.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1642876,
@@ -9024,7 +9725,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5060631,
-      "sprite": "sprites/1642876.png"
+      "look": {
+        "sk": "s5",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1630702,
@@ -9114,7 +9822,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4868423,
-      "sprite": "sprites/1630702.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642355,
@@ -9204,7 +9919,14 @@
       "pct_started": 1.4,
       "pct_rostered": 2.4,
       "espn_id": 4683774,
-      "sprite": "sprites/1642355.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1643721,
@@ -9292,7 +10014,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5105817,
-      "sprite": "sprites/1643721.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1643024,
@@ -9379,7 +10108,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4702972,
-      "sprite": "sprites/1643024.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1643418,
@@ -9469,7 +10205,14 @@
       "pct_started": 0.2,
       "pct_rostered": 0.4,
       "espn_id": 5113969,
-      "sprite": "sprites/1643418.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1626172,
@@ -9559,7 +10302,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 3155535,
-      "sprite": "sprites/1626172.png"
+      "look": {
+        "sk": "s5",
+        "hr": "buzz",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1643133,
@@ -9648,7 +10398,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4596528,
-      "sprite": "sprites/1643133.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1642942,
@@ -9738,7 +10495,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4683934,
-      "sprite": "sprites/1642942.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "mustache",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1643510,
@@ -9828,7 +10592,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5231919,
-      "sprite": "sprites/1643510.png"
+      "look": {
+        "sk": "s2",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1631323,
@@ -9918,7 +10689,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 3899664,
-      "sprite": "sprites/1631323.png"
+      "look": {
+        "sk": "s3",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1630558,
@@ -10005,10 +10783,17 @@
           "g": 20
         }
       },
-      "pct_started": 46.9,
+      "pct_started": 46.1,
       "pct_rostered": 88.2,
       "espn_id": 4278053,
-      "sprite": "sprites/1630558.png"
+      "look": {
+        "sk": "s5",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1643553,
@@ -10098,7 +10883,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.5,
       "espn_id": 5107157,
-      "sprite": "sprites/1643553.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1631107,
@@ -10188,7 +10980,14 @@
       "pct_started": 0.6,
       "pct_rostered": 1.1,
       "espn_id": 4997528,
-      "sprite": "sprites/1631107.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 203507,
@@ -10275,10 +11074,17 @@
           "g": 19
         }
       },
-      "pct_started": 80.9,
+      "pct_started": 80.5,
       "pct_rostered": 99.9,
       "espn_id": 3032977,
-      "sprite": "sprites/203507.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1630208,
@@ -10367,7 +11173,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4278076,
-      "sprite": "sprites/1630208.png"
+      "look": {
+        "sk": "s4",
+        "hr": "braids",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1641796,
@@ -10457,7 +11270,14 @@
       "pct_started": 1.9,
       "pct_rostered": 7.0,
       "espn_id": 4601025,
-      "sprite": "sprites/1641796.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 203501,
@@ -10547,7 +11367,14 @@
       "pct_started": 1.1,
       "pct_rostered": 2.4,
       "espn_id": 2528210,
-      "sprite": "sprites/203501.png"
+      "look": {
+        "sk": "s5",
+        "hr": "buzz",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 202691,
@@ -10634,10 +11461,17 @@
           "g": 19
         }
       },
-      "pct_started": 16.6,
+      "pct_started": 16.3,
       "pct_rostered": 36.6,
       "espn_id": 6475,
-      "sprite": "sprites/202691.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1630696,
@@ -10727,7 +11561,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4066993,
-      "sprite": "sprites/1630696.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1628389,
@@ -10814,10 +11655,17 @@
           "g": 20
         }
       },
-      "pct_started": 74.5,
+      "pct_started": 73.9,
       "pct_rostered": 99.6,
       "espn_id": 4066261,
-      "sprite": "sprites/1628389.png"
+      "look": {
+        "sk": "s5",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "big"
+      }
     },
     {
       "id": 1642066,
@@ -10907,7 +11755,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4431772,
-      "sprite": "sprites/1642066.png"
+      "look": {
+        "sk": "s5",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1642352,
@@ -10994,7 +11849,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4431786,
-      "sprite": "sprites/1642352.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "goatee",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 203952,
@@ -11081,10 +11943,17 @@
           "g": 20
         }
       },
-      "pct_started": 21.6,
-      "pct_rostered": 42.1,
+      "pct_started": 21.4,
+      "pct_rostered": 42.0,
       "espn_id": 3059319,
-      "sprite": "sprites/203952.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1643621,
@@ -11171,7 +12040,14 @@
       },
       "pct_started": 0.0,
       "pct_rostered": 0.0,
-      "sprite": "sprites/1643621.png"
+      "look": {
+        "sk": "s4",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1642884,
@@ -11254,7 +12130,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4700818,
-      "sprite": "sprites/1642884.png"
+      "look": {
+        "sk": "s3",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1626171,
@@ -11341,10 +12224,17 @@
           "g": 20
         }
       },
-      "pct_started": 3.8,
+      "pct_started": 3.7,
       "pct_rostered": 9.6,
       "espn_id": 3064482,
-      "sprite": "sprites/1626171.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1630579,
@@ -11433,7 +12323,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4277922,
-      "sprite": "sprites/1630579.png"
+      "look": {
+        "sk": "s3",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1627747,
@@ -11523,7 +12420,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 2991043,
-      "sprite": "sprites/1627747.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "goatee",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642880,
@@ -11607,7 +12511,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4697268,
-      "sprite": "sprites/1642880.png"
+      "look": {
+        "sk": "s5",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1642881,
@@ -11695,7 +12606,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5214989,
-      "sprite": "sprites/1642881.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1642504,
@@ -11778,7 +12696,14 @@
       },
       "pct_started": 0.0,
       "pct_rostered": 0.0,
-      "sprite": "sprites/1642504.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1628978,
@@ -11864,7 +12789,14 @@
       "pct_started": 0.4,
       "pct_rostered": 2.3,
       "espn_id": 3934673,
-      "sprite": "sprites/1628978.png"
+      "look": {
+        "sk": "s1",
+        "hr": "bald",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1642262,
@@ -11954,7 +12886,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 4895758,
-      "sprite": "sprites/1642262.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1642389,
@@ -12043,7 +12982,14 @@
       },
       "pct_started": 0.0,
       "pct_rostered": 0.0,
-      "sprite": "sprites/1642389.png"
+      "look": {
+        "sk": "s3",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1641780,
@@ -12129,7 +13075,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4433569,
-      "sprite": "sprites/1641780.png"
+      "look": {
+        "sk": "s2",
+        "hr": "bald",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1642912,
@@ -12219,7 +13172,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 5061585,
-      "sprite": "sprites/1642912.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642911,
@@ -12304,7 +13264,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 5157587,
-      "sprite": "sprites/1642911.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1643738,
@@ -12390,7 +13357,14 @@
       },
       "pct_started": 0.0,
       "pct_rostered": 0.0,
-      "sprite": "sprites/1643738.png"
+      "look": {
+        "sk": "s5",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "big"
+      }
     },
     {
       "id": 1642882,
@@ -12482,7 +13456,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4683742,
-      "sprite": "sprites/1642882.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1642358,
@@ -12572,7 +13553,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5170947,
-      "sprite": "sprites/1642358.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 203903,
@@ -12659,12 +13647,19 @@
           "g": 13
         }
       },
-      "injury": "OUT",
+      "injury": "GTD",
       "injury_src": "espn",
       "pct_started": 0.2,
       "pct_rostered": 0.4,
       "espn_id": 2528426,
-      "sprite": "sprites/203903.png"
+      "look": {
+        "sk": "s3",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1642261,
@@ -12753,7 +13748,14 @@
       "pct_started": 0.2,
       "pct_rostered": 0.4,
       "espn_id": 4897943,
-      "sprite": "sprites/1642261.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1643022,
@@ -12839,7 +13841,15 @@
       },
       "pct_started": 0.0,
       "pct_rostered": 0.0,
-      "sprite": "sprites/1643022.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean",
+        "new": true
+      }
     },
     {
       "id": 1630164,
@@ -12928,7 +13938,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 4432808,
-      "sprite": "sprites/1630164.png"
+      "look": {
+        "sk": "s5",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1642885,
@@ -13018,7 +14035,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 5289900,
-      "sprite": "sprites/1642885.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1643589,
@@ -13105,7 +14129,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4838721,
-      "sprite": "sprites/1643589.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "stubble",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1642964,
@@ -13195,7 +14226,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4684208,
-      "sprite": "sprites/1642964.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "stubble",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1628371,
@@ -13281,7 +14319,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4065654,
-      "sprite": "sprites/1628371.png"
+      "look": {
+        "sk": "s5",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1629645,
@@ -13362,10 +14407,17 @@
           "g": 38
         }
       },
-      "pct_started": 16.9,
+      "pct_started": 17.0,
       "pct_rostered": 37.9,
       "espn_id": 4397140,
-      "sprite": "sprites/1629645.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1630658,
@@ -13453,7 +14505,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4397204,
-      "sprite": "sprites/1630658.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1642869,
@@ -13539,7 +14598,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5214637,
-      "sprite": "sprites/1642869.png"
+      "look": {
+        "sk": "s2",
+        "hr": "short",
+        "hc": "white",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1642889,
@@ -13629,7 +14695,14 @@
       "pct_started": 0.4,
       "pct_rostered": 0.7,
       "espn_id": 4873090,
-      "sprite": "sprites/1642889.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1631126,
@@ -13718,7 +14791,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4433144,
-      "sprite": "sprites/1631126.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1642348,
@@ -13808,7 +14888,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 4711297,
-      "sprite": "sprites/1642348.png"
+      "look": {
+        "sk": "s5",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1641712,
@@ -13897,7 +14984,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 5099752,
-      "sprite": "sprites/1641712.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1630574,
@@ -13982,7 +15076,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4871141,
-      "sprite": "sprites/1630574.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1629605,
@@ -14071,7 +15172,14 @@
       "pct_started": 0.3,
       "pct_rostered": 0.6,
       "espn_id": 3904625,
-      "sprite": "sprites/1629605.png"
+      "look": {
+        "sk": "s6",
+        "hr": "buzz",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "big"
+      }
     },
     {
       "id": 1631166,
@@ -14155,7 +15263,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4431695,
-      "sprite": "sprites/1631166.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1631123,
@@ -14245,7 +15360,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4280245,
-      "sprite": "sprites/1631123.png"
+      "look": {
+        "sk": "s4",
+        "hr": "buzz",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1643520,
@@ -14335,7 +15457,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 5041953,
-      "sprite": "sprites/1643520.png"
+      "look": {
+        "sk": "s3",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1642853,
@@ -14425,7 +15554,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5105977,
-      "sprite": "sprites/1642853.png"
+      "look": {
+        "sk": "s5",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1631109,
@@ -14510,7 +15646,14 @@
       "pct_started": 1.7,
       "pct_rostered": 5.2,
       "espn_id": 4701232,
-      "sprite": "sprites/1631109.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1641871,
@@ -14599,7 +15742,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4066268,
-      "sprite": "sprites/1641871.png"
+      "look": {
+        "sk": "s6",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1630311,
@@ -14688,7 +15838,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4592714,
-      "sprite": "sprites/1630311.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 203081,
@@ -14777,10 +15934,17 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 43.4,
+      "pct_started": 43.0,
       "pct_rostered": 90.9,
       "espn_id": 6606,
-      "sprite": "sprites/203081.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1630703,
@@ -14870,7 +16034,14 @@
       "pct_started": 3.1,
       "pct_rostered": 10.2,
       "espn_id": 4683678,
-      "sprite": "sprites/1630703.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1629630,
@@ -14957,10 +16128,17 @@
           "g": 6
         }
       },
-      "pct_started": 39.5,
+      "pct_started": 39.0,
       "pct_rostered": 86.9,
       "espn_id": 4279888,
-      "sprite": "sprites/1629630.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1642910,
@@ -15050,7 +16228,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4593043,
-      "sprite": "sprites/1642910.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 201950,
@@ -15137,10 +16322,17 @@
           "g": 21
         }
       },
-      "pct_started": 24.6,
-      "pct_rostered": 60.1,
+      "pct_started": 24.0,
+      "pct_rostered": 60.0,
       "espn_id": 3995,
-      "sprite": "sprites/201950.png"
+      "look": {
+        "sk": "s5",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1630166,
@@ -15227,10 +16419,17 @@
           "g": 19
         }
       },
-      "pct_started": 69.6,
+      "pct_started": 69.1,
       "pct_rostered": 98.8,
       "espn_id": 4683021,
-      "sprite": "sprites/1630166.png"
+      "look": {
+        "sk": "s2",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1630695,
@@ -15319,7 +16518,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4066399,
-      "sprite": "sprites/1630695.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "stubble",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1642382,
@@ -15408,7 +16614,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4592435,
-      "sprite": "sprites/1642382.png"
+      "look": {
+        "sk": "s1",
+        "hr": "long",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1642959,
@@ -15500,7 +16713,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 4706557,
-      "sprite": "sprites/1642959.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1642905,
@@ -15586,12 +16806,19 @@
           "g": 11
         }
       },
-      "injury": "OUT",
+      "injury": "GTD",
       "injury_src": "espn",
       "pct_started": 0.1,
       "pct_rostered": 0.3,
       "espn_id": 5217746,
-      "sprite": "sprites/1642905.png"
+      "look": {
+        "sk": "s2",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "big"
+      }
     },
     {
       "id": 1631101,
@@ -15677,7 +16904,14 @@
       "pct_started": 1.4,
       "pct_rostered": 5.8,
       "espn_id": 4914336,
-      "sprite": "sprites/1631101.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1642270,
@@ -15763,10 +16997,17 @@
           "g": 21
         }
       },
-      "pct_started": 54.5,
+      "pct_started": 54.0,
       "pct_rostered": 87.7,
       "espn_id": 5105565,
-      "sprite": "sprites/1642270.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "stubble",
+        "mo": "smirk",
+        "build": "big"
+      }
     },
     {
       "id": 1630249,
@@ -15858,7 +17099,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.4,
       "espn_id": 4578893,
-      "sprite": "sprites/1630249.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1643257,
@@ -15948,7 +17196,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4703889,
-      "sprite": "sprites/1643257.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1641739,
@@ -16035,10 +17290,17 @@
           "g": 21
         }
       },
-      "pct_started": 10.6,
+      "pct_started": 10.4,
       "pct_rostered": 29.0,
       "espn_id": 4431736,
-      "sprite": "sprites/1641739.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1629057,
@@ -16125,12 +17387,19 @@
           "g": 16
         }
       },
-      "injury": "OUT",
+      "injury": "GTD",
       "injury_src": "espn",
       "pct_started": 0.9,
       "pct_rostered": 3.1,
       "espn_id": 4066211,
-      "sprite": "sprites/1629057.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1631321,
@@ -16218,9 +17487,16 @@
         }
       },
       "pct_started": 0.5,
-      "pct_rostered": 2.6,
+      "pct_rostered": 2.5,
       "espn_id": 5081727,
-      "sprite": "sprites/1631321.png"
+      "look": {
+        "sk": "s5",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1642951,
@@ -16303,7 +17579,14 @@
       },
       "pct_started": 0.0,
       "pct_rostered": 0.0,
-      "sprite": "sprites/1642951.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "blond",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642284,
@@ -16393,7 +17676,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4917149,
-      "sprite": "sprites/1642284.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1642875,
@@ -16473,10 +17763,17 @@
           "g": 74
         }
       },
-      "pct_started": 0.8,
+      "pct_started": 0.9,
       "pct_rostered": 2.2,
       "espn_id": 4898371,
-      "sprite": "sprites/1642875.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "big"
+      }
     },
     {
       "id": 203486,
@@ -16563,7 +17860,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 2488653,
-      "sprite": "sprites/203486.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "mustache",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1643542,
@@ -16652,7 +17956,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 5105809,
-      "sprite": "sprites/1643542.png"
+      "look": {
+        "sk": "s5",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "big"
+      }
     },
     {
       "id": 1643576,
@@ -16739,7 +18050,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5105337,
-      "sprite": "sprites/1643576.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1643551,
@@ -16829,7 +18147,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5107968,
-      "sprite": "sprites/1643551.png"
+      "look": {
+        "sk": "s3",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 202699,
@@ -16915,7 +18240,14 @@
       "pct_started": 7.3,
       "pct_rostered": 38.9,
       "espn_id": 6440,
-      "sprite": "sprites/202699.png"
+      "look": {
+        "sk": "s3",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1642357,
@@ -17005,7 +18337,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4713010,
-      "sprite": "sprites/1642357.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1643558,
@@ -17095,7 +18434,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4432737,
-      "sprite": "sprites/1643558.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1641755,
@@ -17179,7 +18525,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4411057,
-      "sprite": "sprites/1641755.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 203937,
@@ -17269,7 +18622,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 2993874,
-      "sprite": "sprites/203937.png"
+      "look": {
+        "sk": "s3",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1641869,
@@ -17357,7 +18717,14 @@
       },
       "pct_started": 0.0,
       "pct_rostered": 0.0,
-      "sprite": "sprites/1641869.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1631218,
@@ -17447,7 +18814,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.2,
       "espn_id": 4431684,
-      "sprite": "sprites/1631218.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1643265,
@@ -17531,7 +18905,14 @@
       },
       "pct_started": 0.0,
       "pct_rostered": 0.0,
-      "sprite": "sprites/1643265.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "mustache",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1631127,
@@ -17617,7 +18998,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4433618,
-      "sprite": "sprites/1631127.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1641723,
@@ -17703,7 +19091,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4683736,
-      "sprite": "sprites/1641723.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1642271,
@@ -17792,7 +19187,14 @@
       "pct_started": 1.3,
       "pct_rostered": 3.1,
       "espn_id": 4684793,
-      "sprite": "sprites/1642271.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "stubble",
+        "mo": "flat",
+        "build": "strong"
+      }
     },
     {
       "id": 1641718,
@@ -17879,10 +19281,17 @@
           "g": 21
         }
       },
-      "pct_started": 54.9,
-      "pct_rostered": 90.1,
+      "pct_started": 54.4,
+      "pct_rostered": 90.0,
       "espn_id": 4433627,
-      "sprite": "sprites/1641718.png"
+      "look": {
+        "sk": "s4",
+        "hr": "braids",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1630182,
@@ -17969,12 +19378,19 @@
           "g": 20
         }
       },
-      "injury": "OUT",
+      "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 0.1,
+      "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4432811,
-      "sprite": "sprites/1630182.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1642268,
@@ -18064,7 +19480,14 @@
       "pct_started": 0.7,
       "pct_rostered": 2.0,
       "espn_id": 4683766,
-      "sprite": "sprites/1642268.png"
+      "look": {
+        "sk": "s4",
+        "hr": "afro",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1629004,
@@ -18151,12 +19574,19 @@
           "g": 20
         }
       },
-      "injury": "OUT",
+      "injury": "GTD",
       "injury_src": "espn",
       "pct_started": 0.1,
       "pct_rostered": 0.6,
       "espn_id": 3133602,
-      "sprite": "sprites/1629004.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1629637,
@@ -18243,10 +19673,17 @@
           "g": 18
         }
       },
-      "pct_started": 2.5,
+      "pct_started": 2.4,
       "pct_rostered": 7.5,
       "espn_id": 4397077,
-      "sprite": "sprites/1629637.png"
+      "look": {
+        "sk": "s3",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642846,
@@ -18333,10 +19770,17 @@
           "g": 22
         }
       },
-      "pct_started": 30.7,
+      "pct_started": 30.2,
       "pct_rostered": 65.1,
       "espn_id": 4873138,
-      "sprite": "sprites/1642846.png"
+      "look": {
+        "sk": "s5",
+        "hr": "buzz",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1628991,
@@ -18427,7 +19871,14 @@
       "pct_started": 15.6,
       "pct_rostered": 54.4,
       "espn_id": 4277961,
-      "sprite": "sprites/1628991.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1629006,
@@ -18517,7 +19968,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4065663,
-      "sprite": "sprites/1629006.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1643408,
@@ -18604,10 +20062,17 @@
           "g": 22
         }
       },
-      "pct_started": 35.4,
+      "pct_started": 34.8,
       "pct_rostered": 77.6,
       "espn_id": 5041955,
-      "sprite": "sprites/1643408.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "mustache",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1628374,
@@ -18699,7 +20164,14 @@
       "pct_started": 28.1,
       "pct_rostered": 71.7,
       "espn_id": 4066336,
-      "sprite": "sprites/1628374.png"
+      "look": {
+        "sk": "s1",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1630560,
@@ -18783,9 +20255,16 @@
         }
       },
       "pct_started": 1.3,
-      "pct_rostered": 7.0,
+      "pct_rostered": 6.9,
       "espn_id": 4432174,
-      "sprite": "sprites/1630560.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "mustache",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1641729,
@@ -18875,7 +20354,14 @@
       "pct_started": 1.2,
       "pct_rostered": 4.2,
       "espn_id": 5105839,
-      "sprite": "sprites/1641729.png"
+      "look": {
+        "sk": "s4",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "mustache",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 203994,
@@ -18959,10 +20445,17 @@
           "g": 3
         }
       },
-      "pct_started": 18.8,
-      "pct_rostered": 44.3,
+      "pct_started": 18.3,
+      "pct_rostered": 44.2,
       "espn_id": 3102530,
-      "sprite": "sprites/203994.png"
+      "look": {
+        "sk": "s2",
+        "hr": "short",
+        "hc": "brown",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "big"
+      }
     },
     {
       "id": 1628964,
@@ -19048,10 +20541,17 @@
           "g": 16
         }
       },
-      "pct_started": 2.6,
-      "pct_rostered": 7.2,
+      "pct_started": 2.5,
+      "pct_rostered": 7.1,
       "espn_id": 4277919,
-      "sprite": "sprites/1628964.png"
+      "look": {
+        "sk": "s6",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "normal"
+      }
     },
     {
       "id": 1641731,
@@ -19141,7 +20641,14 @@
       "pct_started": 1.0,
       "pct_rostered": 3.7,
       "espn_id": 5104155,
-      "sprite": "sprites/1641731.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1641774,
@@ -19227,7 +20734,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4997537,
-      "sprite": "sprites/1641774.png"
+      "look": {
+        "sk": "s2",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1630544,
@@ -19317,7 +20831,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4432819,
-      "sprite": "sprites/1630544.png"
+      "look": {
+        "sk": "s3",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 1629027,
@@ -19404,10 +20925,17 @@
           "g": 21
         }
       },
-      "pct_started": 63.2,
+      "pct_started": 62.9,
       "pct_rostered": 99.0,
       "espn_id": 4277905,
-      "sprite": "sprites/1629027.png"
+      "look": {
+        "sk": "s3",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1643407,
@@ -19494,10 +21022,17 @@
           "g": 17
         }
       },
-      "pct_started": 38.0,
+      "pct_started": 37.8,
       "pct_rostered": 86.5,
       "espn_id": 5142718,
-      "sprite": "sprites/1643407.png"
+      "look": {
+        "sk": "s5",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642364,
@@ -19583,7 +21118,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4606840,
-      "sprite": "sprites/1642364.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 1642267,
@@ -19673,7 +21215,14 @@
       "pct_started": 0.5,
       "pct_rostered": 1.4,
       "espn_id": 4845374,
-      "sprite": "sprites/1642267.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1629028,
@@ -19762,7 +21311,14 @@
       "pct_started": 3.0,
       "pct_rostered": 7.7,
       "espn_id": 4278129,
-      "sprite": "sprites/1629028.png"
+      "look": {
+        "sk": "s5",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "strong"
+      }
     },
     {
       "id": 1630551,
@@ -19853,7 +21409,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.7,
       "espn_id": 4432907,
-      "sprite": "sprites/1630551.png"
+      "look": {
+        "sk": "s3",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1642848,
@@ -19943,7 +21506,14 @@
       "pct_started": 0.3,
       "pct_rostered": 1.1,
       "espn_id": 5238230,
-      "sprite": "sprites/1642848.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1630264,
@@ -20033,7 +21603,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 2581184,
-      "sprite": "sprites/1630264.png"
+      "look": {
+        "sk": "s3",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "smirk",
+        "build": "normal"
+      }
     },
     {
       "id": 1642273,
@@ -20120,10 +21697,17 @@
           "g": 21
         }
       },
-      "pct_started": 32.0,
+      "pct_started": 31.6,
       "pct_rostered": 82.1,
       "espn_id": 5174563,
-      "sprite": "sprites/1642273.png"
+      "look": {
+        "sk": "s3",
+        "hr": "short",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642259,
@@ -20209,10 +21793,17 @@
           "g": 20
         }
       },
-      "pct_started": 36.9,
-      "pct_rostered": 73.8,
+      "pct_started": 36.8,
+      "pct_rostered": 73.7,
       "espn_id": 5160992,
-      "sprite": "sprites/1642259.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "flat",
+        "build": "lean"
+      }
     },
     {
       "id": 203114,
@@ -20302,7 +21893,14 @@
       "pct_started": 0.1,
       "pct_rostered": 0.3,
       "espn_id": 6609,
-      "sprite": "sprites/203114.png"
+      "look": {
+        "sk": "s4",
+        "hr": "bald",
+        "hc": "black",
+        "fc": "none",
+        "mo": "flat",
+        "build": "normal"
+      }
     },
     {
       "id": 203076,
@@ -20389,10 +21987,17 @@
           "g": 18
         }
       },
-      "pct_started": 71.7,
+      "pct_started": 71.5,
       "pct_rostered": 99.7,
       "espn_id": 6583,
-      "sprite": "sprites/203076.png"
+      "look": {
+        "sk": "s4",
+        "hr": "headband",
+        "hc": "black",
+        "fc": "beard",
+        "mo": "grin",
+        "build": "strong"
+      }
     },
     {
       "id": 1641736,
@@ -20478,7 +22083,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4432187,
-      "sprite": "sprites/1641736.png"
+      "look": {
+        "sk": "s4",
+        "hr": "fade",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "lean"
+      }
     },
     {
       "id": 1642860,
@@ -20568,7 +22180,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5144126,
-      "sprite": "sprites/1642860.png"
+      "look": {
+        "sk": "s3",
+        "hr": "curly",
+        "hc": "black",
+        "fc": "none",
+        "mo": "grin",
+        "build": "lean"
+      }
     },
     {
       "id": 1643590,
@@ -20657,7 +22276,14 @@
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 5105841,
-      "sprite": "sprites/1643590.png"
+      "look": {
+        "sk": "s4",
+        "hr": "locs",
+        "hc": "black",
+        "fc": "none",
+        "mo": "smirk",
+        "build": "normal"
+      }
     }
   ]
 }

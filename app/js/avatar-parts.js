@@ -162,6 +162,8 @@ function fade(d) { const t = d.H.top; cap(d, 5, d.L.hair); sides(d, d.dk(d.L.hai
 function longBack(d) { const t = d.H.top, c = d.L.hair; d.rect(1, t + 2, 30, t + 30, c); d.rect(26, t + 2, 30, t + 30, d.dk(c, 0.22)); }
 function longFront(d) { const t = d.H.top, c = d.L.hair; cap(d, 5, c); d.rect(5, t + 5, 13, t + 5, c); d.rect(4, t + 5, 5, t + 17, c); d.rect(26, t + 5, 27, t + 17, d.dk(c, 0.2)); }
 /* Headwear sits on short hair (male) or long hair (female). */
+/* Shared with player-sprite.js (generic NBA player sprites). */
+export { cap, sides, fade };
 const under = { back(d) { if (d.L.fem) longBack(d); }, front(d) { if (d.L.fem) longFront(d); else fade(d); } };
 
 export const HAIRS = {
