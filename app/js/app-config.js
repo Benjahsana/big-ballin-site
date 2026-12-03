@@ -25,12 +25,12 @@ export const SOUND = {
   cooldownMs: 3000,      // after a reward/alert sound, others wait this long (quick taps don't start it)
   style: 'classic',      // 'classic' (plain beeps) or 'fun' (slides, swish, echo, crowd) for every sound
   pick: {},              // per-sound override, e.g. { sign: 'fun', fanfare: 'fun' } (hear both at #soundtest)
-  // Sounds that play an audio file instead (both classic and fun). Keep ?v=a60fd35 so phones fetch new versions.
-  files: { cut: 'sounds/cut.mp3?v=a60fd35', point: 'sounds/point.mp3?v=a60fd35', heat: 'sounds/heat.mp3?v=a60fd35',
-    fire: 'sounds/fire.mp3?v=a60fd35', insane: 'sounds/insane.mp3?v=a60fd35', nightwin: 'sounds/nightwin.mp3?v=a60fd35',
+  // Sounds that play an audio file instead (both classic and fun). Keep ?v=239d30c so phones fetch new versions.
+  files: { cut: 'sounds/cut.mp3?v=239d30c', point: 'sounds/point.mp3?v=239d30c', heat: 'sounds/heat.mp3?v=239d30c',
+    fire: 'sounds/fire.mp3?v=239d30c', insane: 'sounds/insane.mp3?v=239d30c', nightwin: 'sounds/nightwin.mp3?v=239d30c',
     // Announcer (ElevenLabs voice "BIG BALLIN Announcer"): signing callouts and the full-lineup shout
-    signed: 'sounds/signed.mp3?v=a60fd35', maxcontract: 'sounds/maxcontract.mp3?v=a60fd35',
-    capcrusher: 'sounds/capcrusher.mp3?v=a60fd35', bigballin: 'sounds/bigballin.mp3?v=a60fd35' },
+    signed: 'sounds/signed.mp3?v=239d30c', maxcontract: 'sounds/maxcontract.mp3?v=239d30c',
+    capcrusher: 'sounds/capcrusher.mp3?v=239d30c', bigballin: 'sounds/bigballin.mp3?v=239d30c' },
   fileGain: 1.5,         // file loudness vs the made-in-browser sounds (raise if the files sound quieter)
 };
 
@@ -45,3 +45,9 @@ export const HOT_LEVELS = [
 /* Pace: projected finish = FP so far ÷ minutes played × usual minutes (season average).
    Shown only after he's played this many minutes, so 1 minute of play doesn't project 150 FP. */
 export const PACE_MIN_MINUTES = 4;
+
+/* Site policies (Dec 3, 2026): app/privacy.html and app/terms.html.
+   version = the date the current policies took effect; the sign-in form asks people to agree again when it changes.
+   contact = the public contact email shown on the policy pages and in the account pop-up.
+   TODO: still empty, waiting for the address from the owner. Until it's set the pages say "the BIG BALLIN admin". */
+export const POLICY = { version: '2026-12-03', contact: '', minAge: 13, helpline: '1-800-GAMBLER' };

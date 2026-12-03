@@ -1,9 +1,10 @@
 /* BIG BALLIN: account pop-up: sign in by email (link or 6-digit code), pick a name,
    create or join a league. One <dialog id="modal">, content depends on S.modal.kind. */
-import { S } from './state.js?v=a60fd35';
-import { $, esc } from './util.js?v=a60fd35';
-import { avatar } from './avatars.js?v=a60fd35';
-import { PRESETS, withFreeAura } from './avatar-parts.js?v=a60fd35';
+import { S } from './state.js?v=239d30c';
+import { $, esc, recall } from './util.js?v=239d30c';
+import { POLICY } from './app-config.js?v=239d30c';
+import { avatar } from './avatars.js?v=239d30c';
+import { PRESETS, withFreeAura } from './avatar-parts.js?v=239d30c';
 
 /* Opened from an iPhone/Android home-screen icon: its storage is separate from the browser's, so the
    email's sign-in link (which opens the browser) can't sign it in. The 6-digit code can. */
@@ -26,6 +27,8 @@ export function renderModal() {
     <form data-form="signin" class="m-form">
       <label for="mEmail">Email</label>
       <input class="search" id="mEmail" name="email" type="email" autocomplete="email" required value="${esc(m.email || '')}">
+      <label class="m-check"><input type="checkbox" name="agree" required ${recall('bb-terms') === POLICY.version ? 'checked' : ''}>
+        <span>I'm ${POLICY.minAge} or older and I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
       <button class="btn btn-primary" ${busy}>${m.busy ? 'SENDING…' : homeApp() ? 'EMAIL ME A CODE' : 'EMAIL ME A LINK'}</button>
     </form>`;
   else if (m.kind === 'code') body = `

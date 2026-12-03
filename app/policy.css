@@ -1,0 +1,17 @@
+/* BIG BALLIN: the policy pages (privacy.html, terms.html). Plain and readable, in the app's colors. */
+:root { --bg: #0B0B12; --panel: #151525; --line: #2E2E4D; --text: #F4F1E8; --muted: #A9A7C2; --soft: #D6D4E8; --yel: #FFD23F; --blu: #3D8BFF; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 16px 60px; }
+.back { display: inline-block; margin-bottom: 18px; color: var(--soft); text-decoration: none; font-weight: 600; }
+.back:hover { color: var(--yel); }
+h1 { font-family: "Bungee", system-ui, sans-serif; font-weight: 400; color: var(--yel); font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: .02em; }
+.date { color: var(--muted); margin: 0 0 24px; }
+h2 { font-size: 20px; margin: 30px 0 8px; color: var(--text); }
+p, li { color: var(--soft); }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+a { color: var(--blu); }
+.box { background: var(--panel); border: 2px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 18px 0; }
+.box p { margin: 0; }
+footer { margin-top: 36px; padding-top: 14px; border-top: 2px solid var(--line); color: var(--muted); font-size: 15px; }

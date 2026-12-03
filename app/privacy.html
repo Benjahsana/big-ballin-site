@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · BIG BALLIN</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=239d30c">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="policy.css?v=239d30c">
+</head>
+<!-- BIG BALLIN privacy policy (Dec 3, 2026). Keep it true: if the app starts collecting something new,
+     sharing with someone new, or adds ads/analytics, update this page and POLICY.version in js/app-config.js. -->
+<body>
+<main>
+<a class="back" href="./">← Back to BIG BALLIN</a>
+<h1>Privacy Policy</h1>
+<p class="date">Effective <span class="eff">December 3, 2026</span></p>
+
+<div class="box"><p><b>The short version:</b> we collect your email address to sign you in, plus what you do in the game (your name, avatar, lineups, leagues and chat). We don't sell it, we don't show ads, and we don't use tracking or analytics. Your game name, avatar, scores and lineups are public in the game.</p></div>
+
+<p>BIG BALLIN ("we", "us") is a free fantasy basketball game run by the BIG BALLIN team at bigballin.app. This policy explains what we collect, why, and the choices you have.</p>
+
+<h2>What we collect</h2>
+<ul>
+  <li><b>Your email address.</b> We use it only to send your sign-in code or link. We don't send newsletters or marketing.</li>
+  <li><b>Your profile:</b> the game name you pick and the avatar you build.</li>
+  <li><b>Your game activity:</b> your lineup each night, every player you sign or cut (with the time), your scores, ranks, trophies, achievements, streaks and auras, and the leagues you create or join.</li>
+  <li><b>League chat:</b> the messages and reactions you post in your leagues.</li>
+  <li><b>Basic technical data:</b> like any website, the services that host the game see your IP address, browser type and the time of each request. They keep this in their normal server logs.</li>
+</ul>
+<p>We don't collect your real name, phone number, location, contacts or payment details. There is nothing to buy.</p>
+
+<h2>Saved on your device</h2>
+<p>The game saves some things in your browser's storage on your own device: your settings (sound, filters, views), a copy of tonight's lineup, which badges and messages you've already seen, and your sign-in session. This is not used for tracking, and you can clear it any time in your browser's settings. We don't use advertising or tracking cookies.</p>
+
+<h2>What other players can see</h2>
+<ul>
+  <li><b>Anyone</b> who visits the game, signed in or not, can see your game name, avatar, scores, ranks, trophies, achievements and streaks, and the league boards you appear on.</li>
+  <li><b>Your picks</b> stay hidden from other players until each player's game tips off. After that they are visible.</li>
+  <li><b>Chat</b> is visible only to members of that league.</li>
+  <li><b>Your email address</b> is never shown to other players.</li>
+</ul>
+
+<h2>How we use it</h2>
+<p>Only to run the game: signing you in, saving your lineup, scoring nights, ranking players, handing out trophies and auras, and showing leagues and chat. We also keep a log of every sign and cut, linked to your account, which we may use (as totals per player) to tune player prices in the future.</p>
+
+<h2>Who else handles it</h2>
+<p>We don't sell or rent your information. A few services run parts of the game for us:</p>
+<ul>
+  <li><b>Supabase</b> stores the game's database and handles sign-in (servers in the United States).</li>
+  <li><b>Google (Gmail)</b> delivers your sign-in emails.</li>
+  <li><b>GitHub Pages</b> hosts the website.</li>
+  <li><b>Google Fonts</b> and <b>jsDelivr</b> serve the game's fonts and a code library, so your browser connects to them when the game loads.</li>
+</ul>
+<p>Links to NBA.com and ESPN player pages open those sites, which have their own privacy policies. We may also share information if the law requires it.</p>
+
+<h2>How long we keep it</h2>
+<p>We keep your account and game history for as long as your account exists, so your trophies, records and season stats stay with you. If you delete your account, we delete your email address, profile, lineups, sign-and-cut log, chat messages, trophies and auras. Totals that no longer point to you (for example, how many people picked a player one night) may remain.</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li><b>Change your game name or avatar</b> any time in the game (ACCOUNT and LOCKER ROOM).</li>
+  <li><b>Leave a league</b> any time. League owners can delete chat messages in their league.</li>
+  <li><b>Delete your account, or ask for a copy of your data:</b> contact <span class="contact">the BIG BALLIN admin</span> from the email address you sign in with, and we'll take care of it within 30 days.</li>
+</ul>
+
+<h2>Kids</h2>
+<p>BIG BALLIN is for people <span class="age">13</span> and older. We don't knowingly collect information from children under 13. If you think a child under 13 has an account, contact us and we'll delete it.</p>
+
+<h2>Security</h2>
+<p>Sign-in uses one-time codes and links instead of passwords, all connections are encrypted (HTTPS), and the database only lets each player change their own data. No system is perfectly secure, but we work to keep your information safe.</p>
+
+<h2>Changes</h2>
+<p>If we change this policy, we'll update the date at the top. For important changes, the game will ask you to agree again the next time you sign in.</p>
+
+<h2>Contact</h2>
+<p>Questions? Contact <span class="contact">the BIG BALLIN admin</span>.</p>
+
+<footer>BIG BALLIN isn't affiliated with the NBA, its teams, its players or ESPN. · <a href="terms.html">Terms</a></footer>
+</main>
+<script type="module">
+  import { POLICY } from './js/app-config.js?v=239d30c';
+  if (POLICY.contact) document.querySelectorAll('.contact').forEach((el) => { el.innerHTML = `<a href="mailto:${POLICY.contact}">${POLICY.contact}</a>`; });
+  document.querySelectorAll('.age').forEach((el) => { el.textContent = POLICY.minAge; });
+</script>
+</body>
+</html>

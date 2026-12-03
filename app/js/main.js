@@ -1,27 +1,27 @@
 /* BIG BALLIN: startup, header, events, loading. */
-import { S, ui } from './state.js?v=a60fd35';
-import { $, POS, BN, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches, fitNames } from './util.js?v=a60fd35';
-import { allFinal, isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, bonusMaxed, targetSlot, costAfter, signState, saveLineup, sign, cut, subSlot } from './lineup.js?v=a60fd35';
-import { renderSlots, renderPool, setupPoolControls } from './render-build.js?v=a60fd35';
-import { defaultDir } from './filters.js?v=a60fd35';
-import { renderStats } from './render-stats.js?v=a60fd35';
-import { renderScore, loadTonightRanks, loadLastRanks, scoreView } from './render-score.js?v=a60fd35';
-import { L, asLast, loadLast, lastIsCurrent, lastDate, anyStarted, resetLastLineup } from './night.js?v=a60fd35';
-import { CLOUD, signedIn, initCloud, sendLink, verifyCode, signOut, saveProfile, loadProfile, loadLineup, createLeague, joinLeague, leaveLeague, liveFeed, myWorldRank, myBadges, friendly } from './cloud.js?v=a60fd35';
-import { openModal, closeModal, renderModal } from './render-account.js?v=a60fd35';
-import { renderLeagues, loadBoards, inviteLink, playerPop, showKeptBoard } from './render-leagues.js?v=a60fd35';
-import { manageAct } from './render-manage.js?v=a60fd35';
-import { renderLocker, loadLocker, openLocker, wearAura, checkSwag } from './render-locker.js?v=a60fd35';
-import { openEditor, editorAct, editorNumber } from './render-avatar-editor.js?v=a60fd35';
-import { loadSwag } from './swag.js?v=a60fd35';
-import { PRESETS, withFreeAura } from './avatar-parts.js?v=a60fd35';
-import { renderWorld, loadWorld, rankText, showKeptWorld } from './render-world.js?v=a60fd35';
-import { avatar } from './avatars.js?v=a60fd35';
-import { checkAchievements, loadStreaks } from './render-awards.js?v=a60fd35';
-import { startChat, chatCatchUp, send as chatSend, remove as chatRemove, toggleReact, togglePicker, updateCount, anyUnread } from './render-chat.js?v=a60fd35';
-import { play, SOUNDS, styleFor } from './sound.js?v=a60fd35';
-import { SOUND, LIVE_REFRESH_MS, HOT_LEVELS } from './app-config.js?v=a60fd35';
-import { LABELS } from './util.js?v=a60fd35';
+import { S, ui } from './state.js?v=239d30c';
+import { $, POS, BN, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches, fitNames } from './util.js?v=239d30c';
+import { allFinal, isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, bonusMaxed, targetSlot, costAfter, signState, saveLineup, sign, cut, subSlot } from './lineup.js?v=239d30c';
+import { renderSlots, renderPool, setupPoolControls } from './render-build.js?v=239d30c';
+import { defaultDir } from './filters.js?v=239d30c';
+import { renderStats } from './render-stats.js?v=239d30c';
+import { renderScore, loadTonightRanks, loadLastRanks, scoreView } from './render-score.js?v=239d30c';
+import { L, asLast, loadLast, lastIsCurrent, lastDate, anyStarted, resetLastLineup } from './night.js?v=239d30c';
+import { CLOUD, signedIn, initCloud, sendLink, verifyCode, signOut, saveProfile, loadProfile, loadLineup, createLeague, joinLeague, leaveLeague, liveFeed, myWorldRank, myBadges, friendly } from './cloud.js?v=239d30c';
+import { openModal, closeModal, renderModal } from './render-account.js?v=239d30c';
+import { renderLeagues, loadBoards, inviteLink, playerPop, showKeptBoard } from './render-leagues.js?v=239d30c';
+import { manageAct } from './render-manage.js?v=239d30c';
+import { renderLocker, loadLocker, openLocker, wearAura, checkSwag } from './render-locker.js?v=239d30c';
+import { openEditor, editorAct, editorNumber } from './render-avatar-editor.js?v=239d30c';
+import { loadSwag } from './swag.js?v=239d30c';
+import { PRESETS, withFreeAura } from './avatar-parts.js?v=239d30c';
+import { renderWorld, loadWorld, rankText, showKeptWorld } from './render-world.js?v=239d30c';
+import { avatar } from './avatars.js?v=239d30c';
+import { checkAchievements, loadStreaks } from './render-awards.js?v=239d30c';
+import { startChat, chatCatchUp, send as chatSend, remove as chatRemove, toggleReact, togglePicker, updateCount, anyUnread } from './render-chat.js?v=239d30c';
+import { play, SOUNDS, styleFor } from './sound.js?v=239d30c';
+import { SOUND, LIVE_REFRESH_MS, HOT_LEVELS, POLICY } from './app-config.js?v=239d30c';
+import { LABELS } from './util.js?v=239d30c';
 
 function renderHeader() {
   const cap = S.slate.cap, s = spent(), left = cap - s;
@@ -284,6 +284,7 @@ $('#modal').addEventListener('submit', async (e) => {
   try {
     if (kind === 'signin') {
       const email = String(fd.get('email')).trim();
+      store('bb-terms', POLICY.version);   // ticked the age + terms box (the form requires it)
       await sendLink(email);
       openModal('code', { email });
       return;

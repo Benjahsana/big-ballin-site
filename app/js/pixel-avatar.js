@@ -8,7 +8,7 @@
    pixelated, so pixels stay crisp. bg = the navy card background (boards, chat, header).
    Animation: 12 frames at 6 a second, only for looks that move, only while on screen, the tab is visible
    and the device doesn't ask for reduced motion (then everyone shows frame 0, a still). */
-import { INK, PALETTE, SKINS, HAIR_COLORS, SPECIES, EYES, MOUTHS, SPECIES_MOUTH, FACES, HAIRS, OUTFITS, BACKS, NECKS, HANDS, AURAS, TITLE_ART, cleanLook } from './avatar-parts.js?v=a60fd35';
+import { INK, PALETTE, SKINS, HAIR_COLORS, SPECIES, EYES, MOUTHS, SPECIES_MOUTH, FACES, HAIRS, OUTFITS, BACKS, NECKS, HANDS, AURAS, TITLE_ART, cleanLook } from './avatar-parts.js?v=239d30c';
 
 export const GW = 40, GH = 44, FRAMES = 12, FPS = 6;
 const OX = 4, OY = 4, OUTLINE = '#0B0810';

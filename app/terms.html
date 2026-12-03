@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use · BIG BALLIN</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=239d30c">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="policy.css?v=239d30c">
+</head>
+<!-- BIG BALLIN terms of use (Dec 3, 2026). If the game ever adds entry fees, prizes, purchases or ads,
+     these terms (and state contest/gambling rules) need a real review first. -->
+<body>
+<main>
+<a class="back" href="./">← Back to BIG BALLIN</a>
+<h1>Terms of Use</h1>
+<p class="date">Effective <span class="eff">December 3, 2026</span></p>
+
+<div class="box"><p><b>The short version:</b> BIG BALLIN is a free game for fun. No money goes in and none comes out. Be decent in chat, play fair, and know that scores, prices and rules can change and the game can have bugs or go down.</p></div>
+
+<p>These terms are an agreement between you and the BIG BALLIN team about using the game at bigballin.app. By signing in or playing, you agree to them and to our <a href="privacy.html">Privacy Policy</a>. If you don't agree, please don't use the game.</p>
+
+<h2>Who can play</h2>
+<ul>
+  <li>You must be at least <span class="age">13</span> years old.</li>
+  <li>One account per person. Keep access to your email address safe: anyone who can read your email can sign in as you.</li>
+</ul>
+
+<h2>Free to play: not gambling</h2>
+<ul>
+  <li>BIG BALLIN is free. There are no entry fees, no purchases and no cash or prizes of value. The "$100M cap" and player prices are play money that only exists inside the game.</li>
+  <li>Trophies, badges, achievements, auras and titles are for fun and bragging rights. They have no cash value and can't be sold or traded.</li>
+  <li>Don't use the game, its leagues or its chat to place, arrange or advertise bets of any kind.</li>
+</ul>
+
+<h2>Your game name, avatar and chat</h2>
+<ul>
+  <li>Pick a game name and avatar that aren't offensive, don't pretend to be someone else, and don't include anyone's personal information.</li>
+  <li>In chat: no harassment, threats, hate, sexual content, spam, scams, personal information about others, or anything illegal.</li>
+  <li>You're responsible for what you post. You keep ownership of it, and you let us show it in the game (for example on boards and in league chat) for as long as it's there.</li>
+  <li>League owners and co-commissioners can delete messages in their league and remove members. We can remove content, rename accounts, or suspend or delete accounts that break these rules.</li>
+  <li>To report a problem, tell your league owner or contact <span class="contact">the BIG BALLIN admin</span>.</li>
+</ul>
+
+<h2>Play fair</h2>
+<ul>
+  <li>Don't use bots, scripts or automated tools against the game, don't try to get around its rules (like the cap or pick locks), and don't try to break, overload or hack it.</li>
+  <li>Don't use more than one account to gain an edge.</li>
+</ul>
+
+<h2>Scores, prices and rules</h2>
+<ul>
+  <li>Player prices, projections, scoring and game rules are set by us and may change. We'll explain changes in the game's HOW TO PLAY section.</li>
+  <li>Live scores are unofficial. Official scores are calculated the morning after games from final stats. If a mistake or bug affects scores, ranks or awards, we may correct them.</li>
+  <li>Stats, injury news and schedules come from outside sources and may be late or wrong. Always check before relying on them.</li>
+</ul>
+
+<h2>NBA, teams and players</h2>
+<p>BIG BALLIN is an independent fan game. It isn't affiliated with, endorsed by or sponsored by the NBA, its teams, its players, the players' union, or ESPN. Player and team names and stats are used to describe real games. Player pictures are generic pixel drawings made for the game, not likenesses of the real players. Team colors are used only to show which team a player is on.</p>
+
+<h2>The game "as is"</h2>
+<ul>
+  <li>We provide BIG BALLIN as is and as available. It may have bugs, lose data, be down, or change, and we don't promise it will always work or keep every feature.</li>
+  <li>We may change, pause or end the game, or these terms, at any time. If we change these terms in an important way, the game will ask you to agree again.</li>
+  <li>To the fullest extent the law allows, the BIG BALLIN team isn't responsible for any loss or damage from using (or not being able to use) the game. Because it's free, our total responsibility for anything related to it is limited to zero dollars, except where the law doesn't allow that limit.</li>
+</ul>
+
+<h2>Leaving</h2>
+<p>You can stop playing any time. To delete your account, see the <a href="privacy.html">Privacy Policy</a>.</p>
+
+<h2>Gambling problem?</h2>
+<p>BIG BALLIN has no money on the line, but if you or someone you know has a gambling problem, free and confidential help is available 24/7 in the US: call or text <b><span class="helpline">1-800-GAMBLER</span></b>.</p>
+
+<h2>Contact</h2>
+<p>Questions about these terms? Contact <span class="contact">the BIG BALLIN admin</span>.</p>
+
+<footer>BIG BALLIN isn't affiliated with the NBA, its teams, its players or ESPN. · <a href="privacy.html">Privacy Policy</a></footer>
+</main>
+<script type="module">
+  import { POLICY } from './js/app-config.js?v=239d30c';
+  if (POLICY.contact) document.querySelectorAll('.contact').forEach((el) => { el.innerHTML = `<a href="mailto:${POLICY.contact}">${POLICY.contact}</a>`; });
+  document.querySelectorAll('.age').forEach((el) => { el.textContent = POLICY.minAge; });
+  document.querySelectorAll('.helpline').forEach((el) => { el.textContent = POLICY.helpline; });
+</script>
+</body>
+</html>

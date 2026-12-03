@@ -6,8 +6,8 @@
    Rules: nothing plays before the first tap on the page; one sound at a time; after a
    reward/alert sound, others wait SOUND.cooldownMs (quick taps don't start that wait, and
    are simply skipped if something is playing). On/off and volume are remembered per device. */
-import { S } from './state.js?v=a60fd35';
-import { SOUND } from './app-config.js?v=a60fd35';
+import { S } from './state.js?v=239d30c';
+import { SOUND } from './app-config.js?v=239d30c';
 
 let ctx = null;
 let noiseBuf = null;
