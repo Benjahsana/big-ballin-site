@@ -1,26 +1,6 @@
 {
   "date": "2026-12-03",
   "players": {
-    "1642259": {
-      "name": "Alex Sarr",
-      "team": "WAS",
-      "fp": 17.0,
-      "pts": 4,
-      "reb": 6,
-      "ast": 2,
-      "stl": 1,
-      "blk": 0,
-      "tov": 0,
-      "fg3m": 1,
-      "min": 29,
-      "fgm": 1,
-      "fga": 3,
-      "fg3a": 1,
-      "ftm": 1,
-      "fta": 2,
-      "pm": -5,
-      "pf": 2
-    },
     "1642860": {
       "name": "Will Riley",
       "team": "WAS",
@@ -920,6 +900,26 @@
       "fta": 7,
       "pm": 32,
       "pf": 1
+    },
+    "1642259": {
+      "name": "Alex Sarr",
+      "team": "WAS",
+      "fp": 17.0,
+      "pts": 4,
+      "reb": 6,
+      "ast": 2,
+      "stl": 1,
+      "blk": 0,
+      "tov": 0,
+      "fg3m": 1,
+      "min": 29,
+      "fgm": 1,
+      "fga": 3,
+      "fg3a": 1,
+      "ftm": 1,
+      "fta": 2,
+      "pm": -5,
+      "pf": 2
     },
     "1643408": {
       "name": "Darryn Peterson",
