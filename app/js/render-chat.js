@@ -4,12 +4,12 @@
    The chat box is kept as one live element: the league page re-renders every minute during games,
    and renderLeagues() moves this box into the new page instead of rebuilding it, so typing,
    focus and scroll survive. Only the message list inside it is redrawn (renderChatList). */
-import { S, ui } from './state.js?v=239d30c';
-import { esc, store, recall, flash } from './util.js?v=239d30c';
-import { avatar } from './avatars.js?v=239d30c';
-import { CHAT } from './app-config.js?v=239d30c';
-import { play } from './sound.js?v=239d30c';
-import { signedIn, chatLoad, chatPost, chatDelete, react, reactionsLoad, chatLatest, chatSubscribe, chatUnsubscribe, profileOf, friendly } from './cloud.js?v=239d30c';
+import { S, ui } from './state.js?v=cbfa8fa';
+import { esc, store, recall, flash } from './util.js?v=cbfa8fa';
+import { avatar } from './avatars.js?v=cbfa8fa';
+import { CHAT } from './app-config.js?v=cbfa8fa';
+import { play } from './sound.js?v=cbfa8fa';
+import { signedIn, chatLoad, chatPost, chatDelete, react, reactionsLoad, chatLatest, chatSubscribe, chatUnsubscribe, profileOf, friendly } from './cloud.js?v=cbfa8fa';
 
 const C = {
   msgs: {},       // league id → messages (oldest first), once loaded

@@ -2,17 +2,17 @@
    look at any league: the ALL LEAGUES list, then a league's page (name → leaderboard →
    winners → invite). Shared board pieces (rows, badges, periods) are also used by the
    World Rankings tab (render-world.js). */
-import { S } from './state.js?v=239d30c';
-import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=239d30c';
-import { avatar } from './avatars.js?v=239d30c';
-import { playerPic } from './player-sprite.js?v=239d30c';
-import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=239d30c';
-import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=239d30c';
-import { L, asLast, lastDate, loadLast } from './night.js?v=239d30c';
-import { benchOn } from './lineup.js?v=239d30c';
-import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=239d30c';
-import { chatShell, renderChatList, loadChat, chatLoaded, unread } from './render-chat.js?v=239d30c';
-import { manageBox } from './render-manage.js?v=239d30c';
+import { S } from './state.js?v=cbfa8fa';
+import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=cbfa8fa';
+import { avatar } from './avatars.js?v=cbfa8fa';
+import { playerPic } from './player-sprite.js?v=cbfa8fa';
+import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=cbfa8fa';
+import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=cbfa8fa';
+import { L, asLast, lastDate, loadLast } from './night.js?v=cbfa8fa';
+import { benchOn } from './lineup.js?v=cbfa8fa';
+import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=cbfa8fa';
+import { chatShell, renderChatList, loadChat, chatLoaded, unread } from './render-chat.js?v=cbfa8fa';
+import { manageBox } from './render-manage.js?v=cbfa8fa';
 
 export const PERIODS = [['last', 'LAST NIGHT'], ['night', 'TONIGHT'], ['week', 'THIS WEEK'], ['month', 'THIS MONTH'], ['season', 'SEASON']];
 export const BADGE = {
@@ -312,7 +312,8 @@ function leaguePage(lg) {
   return `
     <button class="linkish back" data-act="league" data-v="">← ALL LEAGUES</button>
     <div class="toolbar"><h2>${esc(lg.name)}</h2>
-      <span class="muted">${info.members || ''} player${info.members === 1 ? '' : 's'}${info.owner_name ? ' · run by ' + esc(info.owner_name) : ''}${member ? ' · <span class="yel">YOU’RE IN</span>' : ''}</span></div>
+      <span class="muted">${info.members || ''} player${info.members === 1 ? '' : 's'}${info.owner_name ? ' · run by ' + esc(info.owner_name) : ''}${member ? ' · <span class="yel">YOU’RE IN</span>' : ''}</span>
+      <button class="btn btn-plain" data-act="lbrefresh" style="min-height:44px;font-size:10px"${S.lbBusy ? ' disabled' : ''}>${S.lbBusy ? 'LOADING…' : 'REFRESH'}</button></div>
     ${periodSegs(S.lbPeriod, 'lbperiod')}
     <p class="muted lb-note">Ranked by final score (fantasy points × cap bonus). A night without a lineup counts as 0.
       Other players’ picks show once their game tips off.</p>

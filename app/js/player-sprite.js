@@ -6,9 +6,9 @@
    No logos, no wordmarks, no copies of real uniform designs, never an attempt at his actual face.
    Player-only hair and face parts live here (not in avatar-parts.js), so the avatar editor and the
    database's avatar_catalog() don't see them. */
-import { pixelAvatar, squareURL } from './pixel-avatar.js?v=239d30c';
-import { DEFAULT_LOOK, HAIRS, FACES, HAIR_COLORS, cap, sides } from './avatar-parts.js?v=239d30c';
-import { TEAM_COLORS } from './util.js?v=239d30c';
+import { pixelAvatar, squareURL } from './pixel-avatar.js?v=cbfa8fa';
+import { DEFAULT_LOOK, HAIRS, FACES, HAIR_COLORS, cap, sides } from './avatar-parts.js?v=cbfa8fa';
+import { TEAM_COLORS } from './util.js?v=cbfa8fa';
 
 /* Second team color for jersey trim (plain colors only). */
 export const TEAM_TRIM = { ATL: '#FFFFFF', BOS: '#FFFFFF', BKN: '#FFFFFF', CHA: '#00788C', CHI: '#1A1A1A', CLE: '#FDBB30', DAL: '#FFFFFF', DEN: '#FEC524', DET: '#1D42BA', GSW: '#FFC72C', HOU: '#FFFFFF', IND: '#FDBB30', LAC: '#FFFFFF', LAL: '#FDB927', MEM: '#F5B112', MIA: '#F9A01B', MIL: '#EEE1C6', MIN: '#78BE20', NOP: '#C8A2C8', NYK: '#F58426', OKC: '#EF3B24', ORL: '#FFFFFF', PHI: '#FFFFFF', PHX: '#1D1160', POR: '#1A1A1A', SAC: '#FFFFFF', SAS: '#FFFFFF', TOR: '#FFFFFF', UTA: '#F9A01B', WAS: '#FFFFFF' };

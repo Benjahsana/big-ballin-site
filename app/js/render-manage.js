@@ -2,12 +2,12 @@
    league page: rename, new invite code, remove teams. The owner also makes co-commissioners, hands
    the league to another member, and deletes it. The database checks every one of these
    (supabase/schema.sql "League management"); this file only draws the panel and asks to confirm. */
-import { S, ui } from './state.js?v=239d30c';
-import { esc, store, flash } from './util.js?v=239d30c';
-import { avatar } from './avatars.js?v=239d30c';
-import { play } from './sound.js?v=239d30c';
-import { leagueRoster, removeMember, newLeagueCode, renameLeague, setCoOwner, handOffLeague, deleteLeague, friendly } from './cloud.js?v=239d30c';
-import { loadBoards } from './render-leagues.js?v=239d30c';
+import { S, ui } from './state.js?v=cbfa8fa';
+import { esc, store, flash } from './util.js?v=cbfa8fa';
+import { avatar } from './avatars.js?v=cbfa8fa';
+import { play } from './sound.js?v=cbfa8fa';
+import { leagueRoster, removeMember, newLeagueCode, renameLeague, setCoOwner, handOffLeague, deleteLeague, friendly } from './cloud.js?v=cbfa8fa';
+import { loadBoards } from './render-leagues.js?v=cbfa8fa';
 
 const M = { open: null, roster: null, busy: false };   // open = league id whose panel is open
 const me = () => (S.user ? S.user.id : null);
