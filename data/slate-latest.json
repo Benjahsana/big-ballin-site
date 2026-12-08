@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
   "season": "2026-27",
-  "generated_at": "2026-12-08T11:32:15+00:00",
+  "generated_at": "2026-12-08T12:01:36+00:00",
   "cap": 100,
   "price_source": "formula",
   "price_formula": 3,
@@ -2755,7 +2755,7 @@
         "hc": "black",
         "fc": "none",
         "mo": "grin",
-        "build": "big"
+        "build": "normal"
       }
     },
     {
