@@ -4,9 +4,9 @@
    The Nov 19 swag gear (afro, chains, tie-dye…) was retired on Nov 29: every hair, chain and outfit is now
    free in the editor. Titles stay: worn automatically while held (swag_now, rebuilt each morning).
    This file keeps the public data: everyone's saved look, current titles, and my own earned auras. */
-import { S } from './state.js?v=cbfa8fa';
-import { CLOUD, swagAll, myAuras } from './cloud.js?v=cbfa8fa';
-import { AURAS } from './avatar-parts.js?v=cbfa8fa';
+import { S } from './state.js?v=579acfa';
+import { CLOUD, swagAll, myAuras } from './cloud.js?v=579acfa';
+import { AURAS } from './avatar-parts.js?v=579acfa';
 
 export const RARITY = {
   common: { name: 'COMMON', color: '#A9A7C2' },

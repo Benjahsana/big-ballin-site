@@ -1,15 +1,17 @@
-/* BIG BALLIN: league chat (Nov 18). A message board on each league's page (members only), emoji
+/* BIG BALLIN: chat. Dec 8: WORLD CHAT, one room for every signed-in player in its own CHAT tab (room id 'world'),
+   used instead of league chat while CHAT.mode is 'world' (app-config.js). Chat admins can delete any message and mute.
+   League chat (Nov 18): A message board on each league's page (members only), emoji
    reactions on messages (board-row reactions were tried on Nov 18 and removed), game posts from the server (winners,
    ON FIRE), unread dots, and instant updates through Supabase Realtime.
    The chat box is kept as one live element: the league page re-renders every minute during games,
    and renderLeagues() moves this box into the new page instead of rebuilding it, so typing,
    focus and scroll survive. Only the message list inside it is redrawn (renderChatList). */
-import { S, ui } from './state.js?v=cbfa8fa';
-import { esc, store, recall, flash } from './util.js?v=cbfa8fa';
-import { avatar } from './avatars.js?v=cbfa8fa';
-import { CHAT } from './app-config.js?v=cbfa8fa';
-import { play } from './sound.js?v=cbfa8fa';
-import { signedIn, chatLoad, chatPost, chatDelete, react, reactionsLoad, chatLatest, chatSubscribe, chatUnsubscribe, profileOf, friendly } from './cloud.js?v=cbfa8fa';
+import { S, ui } from './state.js?v=579acfa';
+import { esc, store, recall, flash } from './util.js?v=579acfa';
+import { avatar } from './avatars.js?v=579acfa';
+import { CHAT } from './app-config.js?v=579acfa';
+import { play } from './sound.js?v=579acfa';
+import { signedIn, chatLoad, chatPost, chatDelete, react, reactionsLoad, chatLatest, chatSubscribe, chatUnsubscribe, profileOf, friendly, chatAdmin, muteWorld } from './cloud.js?v=579acfa';
 
 const C = {
   msgs: {},       // league id → messages (oldest first), once loaded
@@ -19,7 +21,9 @@ const C = {
   names: {},      // user id → { display_name, avatar }
   pick: null,     // target whose emoji picker is open
   sending: false,
+  admin: false,   // world chat moderator (chat_admins)
 };
+export const worldMode = () => CHAT.mode === 'world';
 const me = () => (S.user ? S.user.id : null);
 const seenKey = (lg) => 'bb-chat-seen-' + lg;
 
@@ -28,10 +32,12 @@ export function unread(lg) {
   const l = C.latest[lg];
   return !!(l && l.user !== me() && l.id > (recall(seenKey(lg)) || 0));
 }
-export const anyUnread = () => S.leagues.some((l) => unread(l.id));
+export const anyUnread = () => !worldMode() && S.leagues.some((l) => unread(l.id));
+export const worldUnread = () => worldMode() && unread('world');
 function markSeen(lg) {
   const l = C.latest[lg];
-  if (!l || document.hidden || S.tab !== 'leagues' || S.lbLeague !== lg) return;
+  const showing = lg === 'world' ? S.tab === 'chat' : S.tab === 'leagues' && S.lbLeague === lg;
+  if (!l || document.hidden || !showing) return;
   if ((recall(seenKey(lg)) || 0) < l.id) store(seenKey(lg), l.id);
 }
 
@@ -71,8 +77,9 @@ export const chatLoaded = (lg) => C.msgs[lg] !== undefined;
 
 /* After sign-in: unread dots for every league, then instant updates. */
 export async function startChat() {
-  if (!signedIn()) { chatUnsubscribe(); C.msgs = {}; C.rx = {}; C.latest = {}; return; }
+  if (!signedIn()) { chatUnsubscribe(); C.msgs = {}; C.rx = {}; C.latest = {}; C.admin = false; return; }
   chatSubscribe(onLive);
+  chatAdmin().then((a) => { C.admin = a; renderChatList(); }).catch(() => {});
   try { (await chatLatest()).forEach((r) => { C.latest[r.league_id] = { id: r.last_id, user: r.last_user }; }); } catch (e) { /* dots wait */ }
 }
 /* Back from the background (phones drop the live connection): catch up. */
@@ -81,6 +88,7 @@ export async function chatCatchUp() {
   chatSubscribe(onLive);
   try { (await chatLatest()).forEach((r) => { C.latest[r.league_id] = { id: r.last_id, user: r.last_user }; }); } catch (e) { /* later */ }
   if (S.lbLeague && C.msgs[S.lbLeague] !== undefined) await loadChat(S.lbLeague);
+  if (C.msgs.world !== undefined) await loadChat('world');
 }
 
 /* A Realtime change ('m' messages / 'r' reactions; only rows from my leagues arrive). */
@@ -88,7 +96,8 @@ async function onLive(table, ev, row, old) {
   if (table === 'm' && ev === 'INSERT') {
     if (row.user_id && !C.names[row.user_id]) C.names[row.user_id] = await profileOf(row.user_id) || { display_name: '?', avatar: 0 };
     addMsg(row);
-    if (row.user_id !== me() && row.kind === 'chat' && !document.hidden) play('msg');
+    const watching = row.league_id === 'world' ? S.tab === 'chat' : true;
+    if (row.user_id !== me() && row.kind === 'chat' && !document.hidden && watching) play('msg');
   } else if (table === 'm' && ev === 'DELETE') {
     Object.values(C.msgs).forEach((list) => { if (list) { const i = list.findIndex((m) => m.id === old.id); if (i >= 0) list.splice(i, 1); } });
   } else if (table === 'r') {
@@ -116,9 +125,9 @@ export async function send(lg) {
   } catch (e) { const f = friendly(e); flash(f.title, '#FF4A3D', '#3D8BFF'); }
   finally { C.sending = false; }
 }
-export async function remove(id) {
+export async function remove(id, lg) {
   if (!confirm('Delete this message?')) return;
-  try { await chatDelete(id); onLive('m', 'DELETE', null, { id }); } catch (e) { const f = friendly(e); flash(f.title, '#FF4A3D', '#3D8BFF'); }
+  try { await chatDelete(id, lg); onLive('m', 'DELETE', null, { id }); } catch (e) { const f = friendly(e); flash(f.title, '#FF4A3D', '#3D8BFF'); }
 }
 export async function toggleReact(lg, target, emoji) {
   const was = !!(C.rx[lg] && C.rx[lg][target] && C.rx[lg][target][emoji] && C.rx[lg][target][emoji].has(me()));
@@ -128,6 +137,16 @@ export async function toggleReact(lg, target, emoji) {
   try { const on = await react(lg, target, emoji); addRx(lg, target, me(), emoji, on); }
   catch (e) { addRx(lg, target, me(), emoji, was); const f = friendly(e); flash(f.title, '#FF4A3D', '#3D8BFF'); }
   renderChatList();
+}
+/* World chat admins: mute a player (they can still read). */
+export async function mute(user) {
+  const name = (C.names[user] || {}).display_name || 'this player';
+  const h = prompt(`Mute ${name} in world chat for how many hours?\n24 = a day · 0 = unmute · type FOREVER to mute until you unmute`, '24');
+  if (h === null) return;
+  const hours = /^forever$/i.test(h.trim()) ? null : parseInt(h, 10);
+  if (hours !== null && !(hours >= 0)) return;
+  try { await muteWorld(user, hours); flash(hours === 0 ? 'UNMUTED' : 'MUTED', '#FFD23F', '#3D8BFF'); }
+  catch (e) { const f = friendly(e); flash(f.title, '#FF4A3D', '#3D8BFF'); }
 }
 export function togglePicker(target) { C.pick = C.pick === target ? null : target; renderChatList(); }
 export const pickerOpen = () => C.pick;
@@ -158,21 +177,25 @@ function when(ts) {
 }
 
 function msgHtml(m, lg, owner) {
+  const del = `<button class="cm-del" data-act="chatdel" data-v="${m.id}" data-lg="${esc(lg)}" aria-label="Delete message">×</button>`;
   if (m.kind === 'game') {
-    return `<li class="cm game"><span class="cm-body">${esc(m.body)}</span><span class="cm-time">${esc(when(m.created_at))}</span>${reactBar(lg, 'm' + m.id, true)}</li>`;
+    return `<li class="cm game"><span class="cm-body">${esc(m.body)}</span><span class="cm-time">${esc(when(m.created_at))}</span>${lg === 'world' && owner ? del : ''}${reactBar(lg, 'm' + m.id, true)}</li>`;
   }
   const who = C.names[m.user_id] || m.profiles || { display_name: '?', avatar: 0 };
   const mine = m.user_id === me();
   return `<li class="cm${mine ? ' mine' : ''}"><button class="ava-btn" data-act="locker" data-u="${m.user_id}" aria-label="${esc(who.display_name)}'s locker room">${avatar(who.avatar, 28, false, m.user_id)}</button>
     <div class="cm-main"><div class="cm-head"><b class="cm-name">${esc(who.display_name)}</b><span class="cm-time">${esc(when(m.created_at))}</span>
-      ${mine || owner ? `<button class="cm-del" data-act="chatdel" data-v="${m.id}" aria-label="Delete message">×</button>` : ''}</div>
+      ${lg === 'world' && owner && !mine ? `<button class="cm-mute" data-act="chatmute" data-u="${m.user_id}" aria-label="Mute ${esc(who.display_name)}">MUTE</button>` : ''}
+      ${mine || owner ? del : ''}</div>
       <div class="cm-body">${esc(m.body)}</div>${reactBar(lg, 'm' + m.id, true)}</div></li>`;
 }
 
 /* The chat box's frame (made once per league visit; renderLeagues keeps it between renders). */
 export function chatShell(lg) {
-  return `<section class="chat" id="chatBox" data-league="${esc(lg.id)}" aria-label="League chat">
-    <h3 class="lg-head">LEAGUE CHAT</h3>
+  const world = lg.id === 'world';
+  return `<section class="chat${world ? ' chat-world' : ''}" id="chatBox" data-league="${esc(lg.id)}" aria-label="${world ? 'World chat' : 'League chat'}">
+    ${world ? `<div class="chat-top"><h2>WORLD CHAT</h2><span class="muted">Everyone playing BIG BALLIN · be cool, no betting talk · <a href="terms.html" target="_blank" rel="noopener">rules</a></span></div>`
+      : '<h3 class="lg-head">LEAGUE CHAT</h3>'}
     <ol class="chat-list" id="chatList" aria-live="polite"><li class="muted">Loading…</li></ol>
     <form class="chat-form" id="chatForm" data-league="${esc(lg.id)}" autocomplete="off">
       <input class="search" id="chatInput" maxlength="${CHAT.maxLen}" placeholder="Talk some trash…" aria-label="Message">
@@ -188,12 +211,28 @@ export function renderChatList(toBottom) {
   const lg = box.dataset.league;
   const list = C.msgs[lg];
   const atBottom = toBottom || el.scrollHeight - el.scrollTop - el.clientHeight < 40 || !el.dataset.drawn;
-  const owner = (S.leagues.find((l) => l.id === lg) || {}).owner === me();
+  const owner = lg === 'world' ? C.admin : (S.leagues.find((l) => l.id === lg) || {}).owner === me();
   if (list === undefined) el.innerHTML = '<li class="muted">Loading…</li>';
   else if (list === null) el.innerHTML = '<li class="muted">Couldn’t load the chat. It will try again.</li>';
-  else if (!list.length) el.innerHTML = '<li class="muted cm-empty">No messages yet. Say hi, or talk some trash before tip-off.</li>';
+  else if (!list.length) el.innerHTML = `<li class="muted cm-empty">No messages yet. ${lg === 'world' ? 'Be the first: who are you riding tonight?' : 'Say hi, or talk some trash before tip-off.'}</li>`;
   else el.innerHTML = list.map((m) => msgHtml(m, lg, owner)).join('');
   el.dataset.drawn = '1';
   if (atBottom) el.scrollTop = el.scrollHeight;
   markSeen(lg);
+}
+
+/* ---------- The CHAT tab (world chat) ---------- */
+/* Like the league page, the chat box is kept between renders so typing, focus and scroll survive. */
+export function renderChatTab() {
+  const box = document.getElementById('chatView');
+  if (!box) return;
+  if (!signedIn()) {
+    box.innerHTML = `<div class="chat chat-world"><div class="chat-top"><h2>WORLD CHAT</h2></div>
+      <p class="cm-empty">Talk hoops and trash with everyone playing BIG BALLIN.</p>
+      <div class="m-actions" style="justify-content:center"><button class="btn btn-primary" data-act="acct">SIGN IN TO CHAT</button></div></div>`;
+    return;
+  }
+  if (document.getElementById('chatBox')?.dataset.league === 'world' && box.contains(document.getElementById('chatBox'))) { renderChatList(); }
+  else { box.innerHTML = chatShell({ id: 'world' }); renderChatList(true); }
+  if (!chatLoaded('world')) loadChat('world');
 }

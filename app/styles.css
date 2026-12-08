@@ -1026,3 +1026,21 @@ button.sw { cursor: pointer; }
 .m-check input { width: 20px; height: 20px; flex: none; margin-top: 1px; accent-color: var(--yel, #FFD23F); }
 .m-check a, .foot-links a { color: var(--soft); }
 .foot-links { margin-top: 8px; }
+
+/* ---------- CHAT tab: world chat (Dec 8, render-chat.js renderChatTab) ---------- */
+.chat-wrap { max-width: 820px; margin: 0 auto; }
+.chat.chat-world { margin: 0; display: flex; flex-direction: column; min-height: 420px; height: calc(100vh - 290px); height: calc(100dvh - 290px); }
+.chat-world .chat-list { flex: 1; max-height: none; min-height: 0; }
+.chat-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+.chat-top h2 { margin: 0; }
+.chat-top .muted { font-size: 15px; }
+.chat-top a { color: var(--blu); }
+.cm-mute { margin-left: auto; background: none; border: 1px solid var(--line2); border-radius: 6px; color: var(--muted); font-family: var(--pixel); font-size: 8px; padding: 4px 6px; cursor: pointer; }
+.cm-mute + .cm-del { margin-left: 4px; }
+.cm-mute:hover { color: var(--red); border-color: var(--red); }
+.cm.game .cm-del { margin-left: auto; }
+@media (max-width: 700px) {
+  .chat.chat-world { height: calc(100dvh - 230px); min-height: 360px; }
+}
+body[data-tab="chat"] header .cap { display: none; }   /* the cap meter means nothing in chat */
+@media (max-width: 700px) { .chat.chat-world { height: calc(100dvh - 24px); } }

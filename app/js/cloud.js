@@ -1,9 +1,9 @@
 /* BIG BALLIN: Supabase: accounts, saved lineups, leagues, leaderboards, live points.
    Everything here is optional: with no project set in cloud-config.js (or if Supabase
    can't be reached) the app plays locally exactly as before. */
-import { S } from './state.js?v=cbfa8fa';
-import { POS } from './util.js?v=cbfa8fa';
-import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js?v=cbfa8fa';
+import { S } from './state.js?v=579acfa';
+import { POS } from './util.js?v=579acfa';
+import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js?v=579acfa';
 
 export const CLOUD = !!(SUPABASE_URL && SUPABASE_KEY);
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/+esm';
@@ -226,28 +226,50 @@ export async function latestWinners(league) {
 
 /* ---------- League chat (Nov 18): messages, reactions, instant updates ---------- */
 const MSG_COLS = 'id,league_id,user_id,kind,body,created_at,profiles(display_name,avatar)';
+/* World chat (Dec 8): the room id 'world' means the world_messages / world_reactions tables; its rows get
+   league_id 'world' here so render-chat.js treats it like any other room. */
+const W_COLS = 'id,user_id,kind,body,created_at,profiles(display_name,avatar)';
+const asWorld = (m) => (m ? { ...m, league_id: 'world' } : m);
 export async function chatLoad(league, limit) {
-  const { data, error } = await sb.from('league_messages').select(MSG_COLS).eq('league_id', league)
-    .order('id', { ascending: false }).limit(limit);
+  const q = league === 'world' ? sb.from('world_messages').select(W_COLS) : sb.from('league_messages').select(MSG_COLS).eq('league_id', league);
+  const { data, error } = await q.order('id', { ascending: false }).limit(limit);
   if (error) throw error;
-  return (data || []).reverse();
+  return (data || []).reverse().map((m) => (league === 'world' ? asWorld(m) : m));
 }
 export async function chatPost(league, body) {
-  const { data, error } = await sb.rpc('post_message', { p_league: league, p_body: body });
+  const { data, error } = league === 'world' ? await sb.rpc('post_world', { p_body: body })
+    : await sb.rpc('post_message', { p_league: league, p_body: body });
   if (error) throw error;
-  return data;
+  return league === 'world' ? asWorld(data) : data;
 }
-export async function chatDelete(id) {
-  const { error } = await sb.rpc('delete_message', { p_id: id });
+export async function chatDelete(id, league) {
+  const { error } = await sb.rpc(league === 'world' ? 'delete_world' : 'delete_message', { p_id: id });
   if (error) throw error;
 }
 export async function react(league, target, emoji) {
-  const { data, error } = await sb.rpc('react', { p_league: league, p_target: target, p_emoji: emoji });
+  const { data, error } = league === 'world' ? await sb.rpc('react_world', { p_target: target, p_emoji: emoji })
+    : await sb.rpc('react', { p_league: league, p_target: target, p_emoji: emoji });
   if (error) throw error;
   return data;
 }
+/* World chat moderators (chat_admins, set in the SQL Editor): delete any message, mute a player. */
+export async function chatAdmin() {
+  const { data, error } = await sb.rpc('chat_admin');
+  if (error) throw error;
+  return !!data;
+}
+export async function muteWorld(user, hours) {
+  const { error } = await sb.rpc('mute_world', { p_user: user, p_hours: hours });
+  if (error) throw error;
+}
 /* Reactions in a league on these messages ('m<id>') and on every team's night on these dates ('n<date>:<user>'). */
 export async function reactionsLoad(league, msgTargets, dates) {
+  if (league === 'world') {
+    if (!msgTargets.length) return [];
+    const { data, error } = await sb.from('world_reactions').select('target,user_id,emoji').in('target', msgTargets);
+    if (error) throw error;
+    return data || [];
+  }
   const ors = [...(msgTargets.length ? [`target.in.(${msgTargets.join(',')})`] : []), ...dates.map((d) => `target.like.n${d}:*`)];
   if (!ors.length) return [];
   const { data, error } = await sb.from('league_reactions').select('target,user_id,emoji').eq('league_id', league).or(ors.join(','));
@@ -255,9 +277,11 @@ export async function reactionsLoad(league, msgTargets, dates) {
   return data || [];
 }
 export async function chatLatest() {
-  const { data, error } = await sb.rpc('chat_latest');
-  if (error) throw error;
-  return data || [];
+  const [lg, w] = await Promise.all([sb.rpc('chat_latest'), sb.from('world_messages').select('id,user_id').order('id', { ascending: false }).limit(1)]);
+  if (lg.error) throw lg.error;
+  const out = lg.data || [];
+  if (!w.error && w.data && w.data[0]) out.push({ league_id: 'world', last_id: w.data[0].id, last_user: w.data[0].user_id });
+  return out;
 }
 export async function profileOf(id) {
   const { data } = await sb.from('profiles').select('display_name,avatar,look').eq('id', id).maybeSingle();
@@ -272,6 +296,8 @@ export function chatSubscribe(on) {
   chan = sb.channel('bb-chat-' + S.user.id)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'league_messages' }, (p) => on('m', p.eventType, p.new, p.old))
     .on('postgres_changes', { event: '*', schema: 'public', table: 'league_reactions' }, (p) => on('r', p.eventType, p.new, p.old))
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'world_messages' }, (p) => on('m', p.eventType, asWorld(p.new), p.old))
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'world_reactions' }, (p) => on('r', p.eventType, asWorld(p.new), asWorld(p.old)))
     .subscribe();
 }
 export function chatUnsubscribe() { if (chan && sb) sb.removeChannel(chan); chan = null; }

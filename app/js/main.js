@@ -1,27 +1,27 @@
 /* BIG BALLIN: startup, header, events, loading. */
-import { S, ui } from './state.js?v=cbfa8fa';
-import { $, POS, BN, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches, fitNames } from './util.js?v=cbfa8fa';
-import { allFinal, isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, bonusMaxed, targetSlot, costAfter, signState, saveLineup, sign, cut, subSlot } from './lineup.js?v=cbfa8fa';
-import { renderSlots, renderPool, setupPoolControls } from './render-build.js?v=cbfa8fa';
-import { defaultDir } from './filters.js?v=cbfa8fa';
-import { renderStats } from './render-stats.js?v=cbfa8fa';
-import { renderScore, loadTonightRanks, loadLastRanks, scoreView } from './render-score.js?v=cbfa8fa';
-import { L, asLast, loadLast, lastIsCurrent, lastDate, anyStarted, resetLastLineup } from './night.js?v=cbfa8fa';
-import { CLOUD, signedIn, initCloud, sendLink, verifyCode, signOut, saveProfile, loadProfile, loadLineup, createLeague, joinLeague, leaveLeague, liveFeed, myWorldRank, myBadges, friendly } from './cloud.js?v=cbfa8fa';
-import { openModal, closeModal, renderModal } from './render-account.js?v=cbfa8fa';
-import { renderLeagues, loadBoards, inviteLink, playerPop, showKeptBoard } from './render-leagues.js?v=cbfa8fa';
-import { manageAct } from './render-manage.js?v=cbfa8fa';
-import { renderLocker, loadLocker, openLocker, wearAura, checkSwag } from './render-locker.js?v=cbfa8fa';
-import { openEditor, editorAct, editorNumber } from './render-avatar-editor.js?v=cbfa8fa';
-import { loadSwag } from './swag.js?v=cbfa8fa';
-import { PRESETS, withFreeAura } from './avatar-parts.js?v=cbfa8fa';
-import { renderWorld, loadWorld, rankText, showKeptWorld } from './render-world.js?v=cbfa8fa';
-import { avatar } from './avatars.js?v=cbfa8fa';
-import { checkAchievements, loadStreaks } from './render-awards.js?v=cbfa8fa';
-import { startChat, chatCatchUp, send as chatSend, remove as chatRemove, toggleReact, togglePicker, updateCount, anyUnread } from './render-chat.js?v=cbfa8fa';
-import { play, SOUNDS, styleFor } from './sound.js?v=cbfa8fa';
-import { SOUND, LIVE_REFRESH_MS, HOT_LEVELS, POLICY } from './app-config.js?v=cbfa8fa';
-import { LABELS } from './util.js?v=cbfa8fa';
+import { S, ui } from './state.js?v=579acfa';
+import { $, POS, BN, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches, fitNames } from './util.js?v=579acfa';
+import { allFinal, isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, bonusMaxed, targetSlot, costAfter, signState, saveLineup, sign, cut, subSlot } from './lineup.js?v=579acfa';
+import { renderSlots, renderPool, setupPoolControls } from './render-build.js?v=579acfa';
+import { defaultDir } from './filters.js?v=579acfa';
+import { renderStats } from './render-stats.js?v=579acfa';
+import { renderScore, loadTonightRanks, loadLastRanks, scoreView } from './render-score.js?v=579acfa';
+import { L, asLast, loadLast, lastIsCurrent, lastDate, anyStarted, resetLastLineup } from './night.js?v=579acfa';
+import { CLOUD, signedIn, initCloud, sendLink, verifyCode, signOut, saveProfile, loadProfile, loadLineup, createLeague, joinLeague, leaveLeague, liveFeed, myWorldRank, myBadges, friendly } from './cloud.js?v=579acfa';
+import { openModal, closeModal, renderModal } from './render-account.js?v=579acfa';
+import { renderLeagues, loadBoards, inviteLink, playerPop, showKeptBoard } from './render-leagues.js?v=579acfa';
+import { manageAct } from './render-manage.js?v=579acfa';
+import { renderLocker, loadLocker, openLocker, wearAura, checkSwag } from './render-locker.js?v=579acfa';
+import { openEditor, editorAct, editorNumber } from './render-avatar-editor.js?v=579acfa';
+import { loadSwag } from './swag.js?v=579acfa';
+import { PRESETS, withFreeAura } from './avatar-parts.js?v=579acfa';
+import { renderWorld, loadWorld, rankText, showKeptWorld } from './render-world.js?v=579acfa';
+import { avatar } from './avatars.js?v=579acfa';
+import { checkAchievements, loadStreaks } from './render-awards.js?v=579acfa';
+import { startChat, chatCatchUp, send as chatSend, remove as chatRemove, toggleReact, togglePicker, updateCount, anyUnread, worldUnread, worldMode, renderChatTab, mute as chatMute } from './render-chat.js?v=579acfa';
+import { play, SOUNDS, styleFor } from './sound.js?v=579acfa';
+import { SOUND, LIVE_REFRESH_MS, HOT_LEVELS, POLICY } from './app-config.js?v=579acfa';
+import { LABELS } from './util.js?v=579acfa';
 
 function renderHeader() {
   const cap = S.slate.cap, s = spent(), left = cap - s;
@@ -45,12 +45,15 @@ function renderHeader() {
     $('#capBonusNote').textContent = bonus > 1.001 ? 'boosts tonight’s score' : 'no cap left over';
   }
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === S.tab)));
-  ['locker', 'build', 'stats', 'score', 'leagues', 'world'].forEach((t) => { $('#view-' + t).hidden = S.tab !== t; });
+  ['locker', 'build', 'stats', 'score', 'leagues', 'chat', 'world'].forEach((t) => { $('#view-' + t).hidden = S.tab !== t; });
+  document.body.dataset.tab = S.tab;   // CSS hooks per tab (the CHAT tab hides the cap meter)
   // Account button + where the lineup is saved.
   const cloudOn = CLOUD && S.cloudOk;
   $('#leaguesTab').hidden = !cloudOn;
   $('#lockerTab').hidden = !cloudOn;
   $('#leaguesTab').classList.toggle('has-new', cloudOn && anyUnread());   // a new chat message in one of my leagues
+  $('#chatTab').hidden = !cloudOn || !worldMode();
+  $('#chatTab').classList.toggle('has-new', cloudOn && S.tab !== 'chat' && worldUnread());   // world chat (Dec 8)
   $('#worldBtn').hidden = !cloudOn;
   $('#worldBtn').setAttribute('aria-pressed', String(S.tab === 'world'));
   $('#acctBtn').hidden = !cloudOn;
@@ -134,6 +137,7 @@ function renderAll() {
   if (S.tab === 'score') renderScore();
   if (S.tab === 'leagues') { renderLeagues(); hidePop(); }
   if (S.tab === 'world') renderWorld();
+  if (S.tab === 'chat') renderChatTab();
   if (S.tab === 'locker') renderLocker();
 }
 ui.renderAll = renderAll;
@@ -161,6 +165,7 @@ document.addEventListener('click', (e) => {
   const id = b.dataset.id ? Number(b.dataset.id) : null;
   switch (b.dataset.act) {
     case 'tab': S.tab = b.dataset.tab; play('tap'); renderAll(); window.scrollTo({ top: 0 });
+      if (S.tab === 'chat' && window.innerWidth <= 700) $('#view-chat').scrollIntoView({ block: 'start' });   // phones: the chat fills the screen
       if (S.tab === 'leagues') loadBoards().then(renderAll);
       if (S.tab === 'world') loadWorld().then(renderAll);
       if (S.tab === 'locker') { S.lockerUser = null; loadLocker().then(renderAll); }
@@ -186,7 +191,8 @@ document.addEventListener('click', (e) => {
     case 'ltopen': S.lbOpen[b.dataset.v] = !S.lbOpen[b.dataset.v]; renderAll(); break;
     case 'mtopen': S.mtOpen[b.dataset.v] = !S.mtOpen[b.dataset.v]; play('tap'); renderAll(); break;
     case 'pcell': showPop(b, true); break;
-    case 'chatdel': chatRemove(Number(b.dataset.v)); break;
+    case 'chatdel': chatRemove(Number(b.dataset.v), b.dataset.lg); break;
+    case 'chatmute': chatMute(b.dataset.u); break;
     case 'react': toggleReact(b.dataset.lg, b.dataset.t, b.dataset.e).then(renderAll); break;
     case 'rxpick': togglePicker(b.dataset.t); renderAll(); break;
     case 'locker': openLocker(b.dataset.u || null); break;
@@ -529,6 +535,7 @@ async function load() {
   const lgSaved = recall('bb-league'); if (typeof lgSaved === 'string' && lgSaved) S.lbLeague = lgSaved;
   $('#buildTab').textContent = LABELS.build;
   $('#statsTab').textContent = LABELS.stats;
+  $('#chatTab').textContent = LABELS.chat;
   $('#worldBtnLabel').textContent = LABELS.world;
   // Before the morning slate posts the boards open on LAST NIGHT; once today's slate is in, on TONIGHT
   // (every team's projected total shows as soon as its lineup is saved).

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · BIG BALLIN</title>
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=cbfa8fa">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=579acfa">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="policy.css?v=cbfa8fa">
+<link rel="stylesheet" href="policy.css?v=579acfa">
 </head>
 <!-- BIG BALLIN privacy policy (Dec 3, 2026). Keep it true: if the app starts collecting something new,
      sharing with someone new, or adds ads/analytics, update this page and POLICY.version in js/app-config.js. -->
@@ -14,7 +14,7 @@
 <main>
 <a class="back" href="./">← Back to BIG BALLIN</a>
 <h1>Privacy Policy</h1>
-<p class="date">Effective <span class="eff">December 3, 2026</span></p>
+<p class="date">Effective <span class="eff">December 8, 2026</span></p>
 
 <div class="box"><p><b>The short version:</b> we collect your email address to sign you in, plus what you do in the game (your name, avatar, lineups, leagues and chat). We don't sell it, we don't show ads, and we don't use tracking or analytics. Your game name, avatar, scores and lineups are public in the game.</p></div>
 
@@ -25,7 +25,7 @@
   <li><b>Your email address.</b> We use it only to send your sign-in code or link. We don't send newsletters or marketing.</li>
   <li><b>Your profile:</b> the game name you pick and the avatar you build.</li>
   <li><b>Your game activity:</b> your lineup each night, every player you sign or cut (with the time), your scores, ranks, trophies, achievements, streaks and auras, and the leagues you create or join.</li>
-  <li><b>League chat:</b> the messages and reactions you post in your leagues.</li>
+  <li><b>Chat:</b> the messages and reactions you post in world chat or in your leagues.</li>
   <li><b>Basic technical data:</b> like any website, the services that host the game see your IP address, browser type and the time of each request. They keep this in their normal server logs.</li>
 </ul>
 <p>We don't collect your real name, phone number, location, contacts or payment details. There is nothing to buy.</p>
@@ -37,7 +37,7 @@
 <ul>
   <li><b>Anyone</b> who visits the game, signed in or not, can see your game name, avatar, scores, ranks, trophies, achievements and streaks, and the league boards you appear on.</li>
   <li><b>Your picks</b> stay hidden from other players until each player's game tips off. After that they are visible.</li>
-  <li><b>Chat</b> is visible only to members of that league.</li>
+  <li><b>World chat</b> is visible to every signed-in player. League chat (when it's on) is visible only to members of that league.</li>
   <li><b>Your email address</b> is never shown to other players.</li>
 </ul>
 
@@ -60,7 +60,7 @@
 <h2>Your choices</h2>
 <ul>
   <li><b>Change your game name or avatar</b> any time in the game (ACCOUNT and LOCKER ROOM).</li>
-  <li><b>Leave a league</b> any time. League owners can delete chat messages in their league.</li>
+  <li><b>Leave a league</b> any time. You can delete your own chat messages. Chat admins (and league owners in their league) can delete messages and mute players who break the rules.</li>
   <li><b>Delete your account, or ask for a copy of your data:</b> contact <span class="contact">the BIG BALLIN admin</span> from the email address you sign in with, and we'll take care of it within 30 days.</li>
 </ul>
 
@@ -79,7 +79,7 @@
 <footer>BIG BALLIN isn't affiliated with the NBA, its teams, its players or ESPN. · <a href="terms.html">Terms</a></footer>
 </main>
 <script type="module">
-  import { POLICY } from './js/app-config.js?v=cbfa8fa';
+  import { POLICY } from './js/app-config.js?v=579acfa';
   if (POLICY.contact) document.querySelectorAll('.contact').forEach((el) => { el.innerHTML = `<a href="mailto:${POLICY.contact}">${POLICY.contact}</a>`; });
   document.querySelectorAll('.age').forEach((el) => { el.textContent = POLICY.minAge; });
 </script>

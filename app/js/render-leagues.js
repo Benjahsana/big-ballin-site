@@ -2,17 +2,17 @@
    look at any league: the ALL LEAGUES list, then a league's page (name → leaderboard →
    winners → invite). Shared board pieces (rows, badges, periods) are also used by the
    World Rankings tab (render-world.js). */
-import { S } from './state.js?v=cbfa8fa';
-import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=cbfa8fa';
-import { avatar } from './avatars.js?v=cbfa8fa';
-import { playerPic } from './player-sprite.js?v=cbfa8fa';
-import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=cbfa8fa';
-import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=cbfa8fa';
-import { L, asLast, lastDate, loadLast } from './night.js?v=cbfa8fa';
-import { benchOn } from './lineup.js?v=cbfa8fa';
-import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=cbfa8fa';
-import { chatShell, renderChatList, loadChat, chatLoaded, unread } from './render-chat.js?v=cbfa8fa';
-import { manageBox } from './render-manage.js?v=cbfa8fa';
+import { S } from './state.js?v=579acfa';
+import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=579acfa';
+import { avatar } from './avatars.js?v=579acfa';
+import { playerPic } from './player-sprite.js?v=579acfa';
+import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=579acfa';
+import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=579acfa';
+import { L, asLast, lastDate, loadLast } from './night.js?v=579acfa';
+import { benchOn } from './lineup.js?v=579acfa';
+import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=579acfa';
+import { chatShell, renderChatList, loadChat, chatLoaded, unread, worldMode } from './render-chat.js?v=579acfa';
+import { manageBox } from './render-manage.js?v=579acfa';
 
 export const PERIODS = [['last', 'LAST NIGHT'], ['night', 'TONIGHT'], ['week', 'THIS WEEK'], ['month', 'THIS MONTH'], ['season', 'SEASON']];
 export const BADGE = {
@@ -259,7 +259,7 @@ export function playerPop(pid) {
 function leagueCard(l) {
   const lead = l.leader ? `Tonight: <b>${esc(l.leader)}</b> ${Number(l.leader_score || 0).toFixed(1)}` : 'No lineups tonight yet';
   return `<button class="lg-card${l.mine ? ' mine' : ''}" data-act="league" data-v="${esc(l.id)}">
-    <span class="lg-name">${esc(l.name)}${l.mine && unread(l.id) ? ' <span class="new-chat">NEW CHAT</span>' : ''}</span>
+    <span class="lg-name">${esc(l.name)}${l.mine && !worldMode() && unread(l.id) ? ' <span class="new-chat">NEW CHAT</span>' : ''}</span>
     <span class="muted">${l.members} player${l.members === 1 ? '' : 's'} · run by ${esc(l.owner_name || '?')}${l.mine ? ' · <span class="yel">YOU’RE IN</span>' : ''}</span>
     <span class="lg-lead">${lead}</span></button>`;
 }
@@ -320,7 +320,8 @@ function leaguePage(lg) {
     ${board}
     ${awardsStrip(S.lbPeriod === 'last' ? S.lbNight : (recallBoard(lg.id, 'last') || {}).night)}
     ${recordsStrip(S.lbWinners, true)}
-    ${member && signedIn() ? '<div id="chatSlot"></div>' : signedIn() ? '' : '<p class="muted lb-note">Members can chat here. Sign in and join with an invite to talk trash.</p>'}
+    ${worldMode() ? '<p class="muted lb-note">💬 Chat lives in the <button class="linkish" data-act="tab" data-tab="chat">CHAT tab</button> for now: one room with every player.</p>'
+      : member && signedIn() ? '<div id="chatSlot"></div>' : signedIn() ? '' : '<p class="muted lb-note">Members can chat here. Sign in and join with an invite to talk trash.</p>'}
     ${invite}
     ${member && my ? manageBox() : ''}`;
 }
@@ -332,7 +333,7 @@ export function renderLeagues() {
   if (!S.cloudOk) { box.innerHTML = `<div class="empty"><span>Couldn’t reach the leagues server. Your lineup still works on this device.</span></div>`; return; }
   const lg = S.lbLeague ? league() : null;
   // The chat box survives re-renders (typing, focus and scroll stay put): lift it out, then put it back.
-  const keep = document.getElementById('chatBox');
+  const keep = box.querySelector('#chatBox');   // this page's league chat only (not the CHAT tab's world chat)
   const inp = keep && keep.querySelector('#chatInput'), list = keep && keep.querySelector('#chatList');
   const focused = inp && document.activeElement === inp, sel = inp ? [inp.selectionStart, inp.selectionEnd] : null;
   const scroll = list ? list.scrollTop : 0;

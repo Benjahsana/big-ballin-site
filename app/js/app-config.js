@@ -2,11 +2,13 @@
    the browser can't read that file). Change a number here, push, and it's live. */
 
 /* Tab names shown in the app. The world board's may become 'WORLD HIGH SCORES'. */
-export const LABELS = { locker: 'LOCKER ROOM', build: 'BUILD LINEUP', stats: 'PLAYERS', score: 'MY TEAM', world: 'TOP WORLD RANKINGS', worldShort: 'WORLD' };
+export const LABELS = { locker: 'LOCKER ROOM', build: 'BUILD LINEUP', stats: 'PLAYERS', chat: 'CHAT', score: 'MY TEAM', world: 'TOP WORLD RANKINGS', worldShort: 'WORLD' };
 
 /* League chat: the emoji players can react with (the database allows exactly these; supabase/schema.sql
    league_reactions), how many recent messages a league's chat loads, and the box's height. */
-export const CHAT = { emoji: ['🔥', '😂', '💀', '🧊', '👏', '🐐'], load: 100, maxLen: 300 };
+/* mode 'world' (Dec 8): one WORLD CHAT room in its own CHAT tab, and no chat on league pages. Switch to 'league'
+   to bring back a chat per league (around 100 players). */
+export const CHAT = { mode: 'world', emoji: ['🔥', '😂', '💀', '🧊', '👏', '🐐'], load: 100, maxLen: 300 };
 
 /* Streak chips next to names on the boards: shown from this many nights in a row (🔥 HEATER, 🦾 IRON MAN).
    The achievements themselves are set in pipeline/config.py ACH_*. */
@@ -25,12 +27,12 @@ export const SOUND = {
   cooldownMs: 3000,      // after a reward/alert sound, others wait this long (quick taps don't start it)
   style: 'classic',      // 'classic' (plain beeps) or 'fun' (slides, swish, echo, crowd) for every sound
   pick: {},              // per-sound override, e.g. { sign: 'fun', fanfare: 'fun' } (hear both at #soundtest)
-  // Sounds that play an audio file instead (both classic and fun). Keep ?v=cbfa8fa so phones fetch new versions.
-  files: { cut: 'sounds/cut.mp3?v=cbfa8fa', point: 'sounds/point.mp3?v=cbfa8fa', heat: 'sounds/heat.mp3?v=cbfa8fa',
-    fire: 'sounds/fire.mp3?v=cbfa8fa', insane: 'sounds/insane.mp3?v=cbfa8fa', nightwin: 'sounds/nightwin.mp3?v=cbfa8fa',
+  // Sounds that play an audio file instead (both classic and fun). Keep ?v=579acfa so phones fetch new versions.
+  files: { cut: 'sounds/cut.mp3?v=579acfa', point: 'sounds/point.mp3?v=579acfa', heat: 'sounds/heat.mp3?v=579acfa',
+    fire: 'sounds/fire.mp3?v=579acfa', insane: 'sounds/insane.mp3?v=579acfa', nightwin: 'sounds/nightwin.mp3?v=579acfa',
     // Announcer (ElevenLabs voice "BIG BALLIN Announcer"): signing callouts and the full-lineup shout
-    signed: 'sounds/signed.mp3?v=cbfa8fa', maxcontract: 'sounds/maxcontract.mp3?v=cbfa8fa',
-    capcrusher: 'sounds/capcrusher.mp3?v=cbfa8fa', bigballin: 'sounds/bigballin.mp3?v=cbfa8fa' },
+    signed: 'sounds/signed.mp3?v=579acfa', maxcontract: 'sounds/maxcontract.mp3?v=579acfa',
+    capcrusher: 'sounds/capcrusher.mp3?v=579acfa', bigballin: 'sounds/bigballin.mp3?v=579acfa' },
   fileGain: 1.5,         // file loudness vs the made-in-browser sounds (raise if the files sound quieter)
 };
 
@@ -50,4 +52,4 @@ export const PACE_MIN_MINUTES = 4;
    version = the date the current policies took effect; the sign-in form asks people to agree again when it changes.
    contact = the public contact email shown on the policy pages and in the account pop-up.
    TODO: still empty, waiting for the address from the owner. Until it's set the pages say "the BIG BALLIN admin". */
-export const POLICY = { version: '2026-12-03', contact: '', minAge: 13, helpline: '1-800-GAMBLER' };
+export const POLICY = { version: '2026-12-08', contact: '', minAge: 13, helpline: '1-800-GAMBLER' };
