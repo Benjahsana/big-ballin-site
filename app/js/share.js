@@ -1,7 +1,7 @@
 /* BIG BALLIN: SHARE MY NIGHT (Dec 8). Draws a 1080×1350 picture of my night (score, cap bonus, rank, my five
    with their pixel faces and points) and opens the phone's share sheet, or downloads the PNG on a computer.
    The numbers are collected by render-score.js while it draws MY TEAM (shareData), so they always match it. */
-import { flash } from './util.js?v=64d7807';
+import { flash } from './util.js?v=948df7b';
 
 const W = 1080, H = 1350;
 const C = { bg: '#0B0B12', panel: '#151525', line: '#2E2E4D', text: '#F4F1E8', muted: '#A9A7C2', yel: '#FFD23F', red: '#FF4A3D', blu: '#3D8BFF', grn: '#3DDC84' };

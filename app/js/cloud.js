@@ -1,9 +1,9 @@
 /* BIG BALLIN: Supabase: accounts, saved lineups, leagues, leaderboards, live points.
    Everything here is optional: with no project set in cloud-config.js (or if Supabase
    can't be reached) the app plays locally exactly as before. */
-import { S } from './state.js?v=64d7807';
-import { POS } from './util.js?v=64d7807';
-import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js?v=64d7807';
+import { S } from './state.js?v=948df7b';
+import { POS } from './util.js?v=948df7b';
+import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js?v=948df7b';
 
 export const CLOUD = !!(SUPABASE_URL && SUPABASE_KEY);
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/+esm';
@@ -231,7 +231,7 @@ const MSG_COLS = 'id,league_id,user_id,kind,body,created_at,profiles(display_nam
 const W_COLS = 'id,user_id,kind,body,created_at,profiles(display_name,avatar)';
 const asWorld = (m) => (m ? { ...m, league_id: 'world' } : m);
 export async function chatLoad(league, limit) {
-  const q = league === 'world' ? sb.from('world_messages').select(W_COLS) : sb.from('league_messages').select(MSG_COLS).eq('league_id', league);
+  const q = league === 'world' ? sb.from('world_messages').select(W_COLS).eq('kind', 'chat') : sb.from('league_messages').select(MSG_COLS).eq('league_id', league);
   const { data, error } = await q.order('id', { ascending: false }).limit(limit);
   if (error) throw error;
   return (data || []).reverse().map((m) => (league === 'world' ? asWorld(m) : m));
@@ -277,7 +277,7 @@ export async function reactionsLoad(league, msgTargets, dates) {
   return data || [];
 }
 export async function chatLatest() {
-  const [lg, w] = await Promise.all([sb.rpc('chat_latest'), sb.from('world_messages').select('id,user_id').order('id', { ascending: false }).limit(1)]);
+  const [lg, w] = await Promise.all([sb.rpc('chat_latest'), sb.from('world_messages').select('id,user_id').eq('kind', 'chat').order('id', { ascending: false }).limit(1)]);
   if (lg.error) throw lg.error;
   const out = lg.data || [];
   if (!w.error && w.data && w.data[0]) out.push({ league_id: 'world', last_id: w.data[0].id, last_user: w.data[0].user_id });

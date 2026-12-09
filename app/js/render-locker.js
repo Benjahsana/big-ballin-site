@@ -2,16 +2,16 @@
    you hold, EDIT AVATAR (the avatar editor, Nov 29), your trophy case (every win, forever), your AURAS
    (the earned part of the avatar: tap one you've earned to wear it) and achievements.
    Anyone's locker can be opened (S.lockerUser) from chat avatars, list boards and box scores: read-only. */
-import { S, ui } from './state.js?v=64d7807';
-import { $, esc, flash } from './util.js?v=64d7807';
-import { avatar, avatarCard, lookFor } from './avatars.js?v=64d7807';
-import { play } from './sound.js?v=64d7807';
-import { CLOUD, signedIn, lockerOf, saveLook, friendly } from './cloud.js?v=64d7807';
-import { TITLES, RARITY, AURA_RARITY, SW, loadSwag, loadMyAuras, auraEarned } from './swag.js?v=64d7807';
-import { AURAS } from './avatar-parts.js?v=64d7807';
-import { E, editorHtml, markNew } from './render-avatar-editor.js?v=64d7807';
-import { BADGE } from './render-leagues.js?v=64d7807';
-import { ACH, achName } from './render-awards.js?v=64d7807';
+import { S, ui } from './state.js?v=948df7b';
+import { $, esc, flash } from './util.js?v=948df7b';
+import { avatar, avatarCard, lookFor } from './avatars.js?v=948df7b';
+import { play } from './sound.js?v=948df7b';
+import { CLOUD, signedIn, lockerOf, saveLook, friendly } from './cloud.js?v=948df7b';
+import { TITLES, RARITY, AURA_RARITY, SW, loadSwag, loadMyAuras, auraEarned } from './swag.js?v=948df7b';
+import { AURAS } from './avatar-parts.js?v=948df7b';
+import { E, editorHtml, markNew } from './render-avatar-editor.js?v=948df7b';
+import { BADGE } from './render-leagues.js?v=948df7b';
+import { ACH, achName } from './render-awards.js?v=948df7b';
 
 const LK = { uid: null, data: null, err: null, busy: false };
 const me = () => (S.user ? S.user.id : null);

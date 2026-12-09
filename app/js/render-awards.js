@@ -3,12 +3,12 @@
    achievements and keeps everyone's current streaks (supabase/schema.sql award_achievements). This file
    draws them: the STEAL / BUST strip on a league page, streak chips next to names on the boards, the
    MY ACHIEVEMENTS box on MY TEAM, and the fanfare the first time I see a new achievement. */
-import { S } from './state.js?v=64d7807';
-import { esc, money, store, recall, flash, POS } from './util.js?v=64d7807';
-import { STREAKS } from './app-config.js?v=64d7807';
-import { CLOUD, signedIn, myAchievements, streaksAll } from './cloud.js?v=64d7807';
-import { L, lastIsCurrent } from './night.js?v=64d7807';
-import { play } from './sound.js?v=64d7807';
+import { S } from './state.js?v=948df7b';
+import { esc, money, store, recall, flash, POS } from './util.js?v=948df7b';
+import { STREAKS } from './app-config.js?v=948df7b';
+import { CLOUD, signedIn, myAchievements, streaksAll } from './cloud.js?v=948df7b';
+import { L, lastIsCurrent } from './night.js?v=948df7b';
+import { play } from './sound.js?v=948df7b';
 
 export const ACH = {
   perfect: { icon: '🎯', name: 'PERFECT NIGHT', what: 'All 5 starters beat their projection' },

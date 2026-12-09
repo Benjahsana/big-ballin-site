@@ -2,18 +2,18 @@
    look at any league: the ALL LEAGUES list, then a league's page (name → leaderboard →
    winners → invite). Shared board pieces (rows, badges, periods) are also used by the
    World Rankings tab (render-world.js). */
-import { pickTag } from './picks.js?v=64d7807';
-import { S } from './state.js?v=64d7807';
-import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=64d7807';
-import { avatar } from './avatars.js?v=64d7807';
-import { playerPic } from './player-sprite.js?v=64d7807';
-import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=64d7807';
-import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=64d7807';
-import { L, asLast, lastDate, loadLast } from './night.js?v=64d7807';
-import { benchOn } from './lineup.js?v=64d7807';
-import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=64d7807';
-import { chatShell, renderChatList, loadChat, chatLoaded, unread, worldMode } from './render-chat.js?v=64d7807';
-import { manageBox } from './render-manage.js?v=64d7807';
+import { pickTag } from './picks.js?v=948df7b';
+import { S } from './state.js?v=948df7b';
+import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=948df7b';
+import { avatar } from './avatars.js?v=948df7b';
+import { playerPic } from './player-sprite.js?v=948df7b';
+import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=948df7b';
+import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=948df7b';
+import { L, asLast, lastDate, loadLast } from './night.js?v=948df7b';
+import { benchOn } from './lineup.js?v=948df7b';
+import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=948df7b';
+import { chatShell, renderChatList, loadChat, chatLoaded, unread, worldMode } from './render-chat.js?v=948df7b';
+import { manageBox } from './render-manage.js?v=948df7b';
 
 export const PERIODS = [['last', 'LAST NIGHT'], ['night', 'TONIGHT'], ['week', 'THIS WEEK'], ['month', 'THIS MONTH'], ['season', 'SEASON']];
 export const BADGE = {

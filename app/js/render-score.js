@@ -3,16 +3,16 @@
    players' games, and a box score: one row per player with FP (bar toward his projection),
    PROJ, PACE, COST, FP/$M, then MIN PTS REB AST STL BLK TOV FG 3PT FT +/- PF. Tap a player
    for where his points came from. League boards reuse mtTable() for a team's lineup. */
-import { pickTag } from './picks.js?v=64d7807';
-import { S } from './state.js?v=64d7807';
-import { achBox } from './render-awards.js?v=64d7807';
-import { $, POS, BN, slotLabel, HOSTED, esc, money, where, jersey } from './util.js?v=64d7807';
-import { liveOf, gameOf, allFinal, isLocked, spent, filledCount, capBonusFor, bonusText, subSlot, benchRule } from './lineup.js?v=64d7807';
-import { PACE_MIN_MINUTES, LABELS } from './app-config.js?v=64d7807';
-import { CLOUD, signedIn, leaderboard, myLeagues } from './cloud.js?v=64d7807';
-import { play } from './sound.js?v=64d7807';
-import { playerPic } from './player-sprite.js?v=64d7807';
-import { L, asLast, hasLast, lastIsCurrent, lastDate, anyStarted } from './night.js?v=64d7807';
+import { pickTag } from './picks.js?v=948df7b';
+import { S } from './state.js?v=948df7b';
+import { achBox } from './render-awards.js?v=948df7b';
+import { $, POS, BN, slotLabel, HOSTED, esc, money, where, jersey } from './util.js?v=948df7b';
+import { liveOf, gameOf, allFinal, isLocked, spent, filledCount, capBonusFor, bonusText, subSlot, benchRule } from './lineup.js?v=948df7b';
+import { PACE_MIN_MINUTES, LABELS } from './app-config.js?v=948df7b';
+import { CLOUD, signedIn, leaderboard, myLeagues } from './cloud.js?v=948df7b';
+import { play } from './sound.js?v=948df7b';
+import { playerPic } from './player-sprite.js?v=948df7b';
+import { L, asLast, hasLast, lastIsCurrent, lastDate, anyStarted } from './night.js?v=948df7b';
 
 export const FLAME = `<svg class="flame" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7 0-3.5-2.2-5.6-3.8-7.6-.4 2-1.4 3.2-2.7 3.6.4-3.4-.9-6.4-3.5-9-.3 3.8-2.2 6-3.8 8.1C4 11.5 5 14 5 15c0 4.2 3 7 7 7z"/></svg>`;
 

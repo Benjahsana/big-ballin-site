@@ -1,8 +1,8 @@
 /* BIG BALLIN: Build tab: lineup slots, fill bar, filters and free agents (cards or list). */
-import { S } from './state.js?v=64d7807';
-import { $, POS, BN, POSNAME, slotLabel, esc, money, where, slotsFor, chg, jersey, fitNames, color, recall } from './util.js?v=64d7807';
-import { liveOf, isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, signState, benchOn, benchBudget, benchSpent } from './lineup.js?v=64d7807';
-import { W, WINDOWS, winLabel, SORTS, sortDef, PRICE_BANDS, maxForSlot, filteredPool, injuryTag, form, fmtForm, formCls } from './filters.js?v=64d7807';
+import { S } from './state.js?v=948df7b';
+import { $, POS, BN, POSNAME, slotLabel, esc, money, where, slotsFor, chg, jersey, fitNames, color, recall } from './util.js?v=948df7b';
+import { liveOf, isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, signState, benchOn, benchBudget, benchSpent } from './lineup.js?v=948df7b';
+import { W, WINDOWS, winLabel, SORTS, sortDef, PRICE_BANDS, maxForSlot, filteredPool, injuryTag, form, fmtForm, formCls } from './filters.js?v=948df7b';
 
 /* Welcome card for first-time visitors (Dec 8; gone after LET'S GO or the close button, remembered as bb-welcome),
    then while the lineup is empty a one-line "what next" hint. */

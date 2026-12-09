@@ -1,8 +1,8 @@
 /* BIG BALLIN: "62% PICKED" (Dec 8). The share of a night's lineups that started a player, from SQL pick_rates()
    (only players whose game has tipped). Loaded on first use per night and refreshed every few minutes;
    pickTag() is called while drawing, so the boards and MY TEAM show it without their own loading code. */
-import { S, ui } from './state.js?v=64d7807';
-import { pickRates } from './cloud.js?v=64d7807';
+import { S, ui } from './state.js?v=948df7b';
+import { pickRates } from './cloud.js?v=948df7b';
 
 const P = {};          // date → { at, rates: { player id → share 0..1 }, n }
 const busy = {};

@@ -6,12 +6,12 @@
    The chat box is kept as one live element: the league page re-renders every minute during games,
    and renderLeagues() moves this box into the new page instead of rebuilding it, so typing,
    focus and scroll survive. Only the message list inside it is redrawn (renderChatList). */
-import { S, ui } from './state.js?v=64d7807';
-import { esc, store, recall, flash } from './util.js?v=64d7807';
-import { avatar } from './avatars.js?v=64d7807';
-import { CHAT } from './app-config.js?v=64d7807';
-import { play } from './sound.js?v=64d7807';
-import { signedIn, chatLoad, chatPost, chatDelete, react, reactionsLoad, chatLatest, chatSubscribe, chatUnsubscribe, profileOf, friendly, chatAdmin, muteWorld } from './cloud.js?v=64d7807';
+import { S, ui } from './state.js?v=948df7b';
+import { esc, store, recall, flash } from './util.js?v=948df7b';
+import { avatar } from './avatars.js?v=948df7b';
+import { CHAT } from './app-config.js?v=948df7b';
+import { play } from './sound.js?v=948df7b';
+import { signedIn, chatLoad, chatPost, chatDelete, react, reactionsLoad, chatLatest, chatSubscribe, chatUnsubscribe, profileOf, friendly, chatAdmin, muteWorld } from './cloud.js?v=948df7b';
 
 const C = {
   msgs: {},       // league id → messages (oldest first), once loaded
@@ -94,6 +94,7 @@ export async function chatCatchUp() {
 /* A Realtime change ('m' messages / 'r' reactions; only rows from my leagues arrive). */
 async function onLive(table, ev, row, old) {
   if (table === 'm' && ev === 'INSERT') {
+    if (row.league_id === 'world' && row.kind === 'game') return;   // world chat: people only (Dec 9)
     if (row.user_id && !C.names[row.user_id]) C.names[row.user_id] = await profileOf(row.user_id) || { display_name: '?', avatar: 0 };
     addMsg(row);
     const watching = row.league_id === 'world' ? S.tab === 'chat' : true;
