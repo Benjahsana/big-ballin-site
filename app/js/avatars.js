@@ -5,10 +5,10 @@
    Players who haven't made a look yet get a pixel version of their old avatar (profiles.avatar 0–35,
    the Nov 9–28 cartoon set): same skin and hair; animal characters get a random look fixed by their user id.
    Animation: only my own avatar moves unless a caller asks (boards pass animate for the top 3). */
-import { S } from './state.js?v=579acfa';
-import { pixelAvatar, GW, GH } from './pixel-avatar.js?v=579acfa';
-import { DEFAULT_LOOK, cleanLook, randomLook } from './avatar-parts.js?v=579acfa';
-import { SW, rarityOf } from './swag.js?v=579acfa';
+import { S } from './state.js?v=64d7807';
+import { pixelAvatar, GW, GH } from './pixel-avatar.js?v=64d7807';
+import { DEFAULT_LOOK, cleanLook, randomLook } from './avatar-parts.js?v=64d7807';
+import { SW, rarityOf } from './swag.js?v=64d7807';
 
 /* The old 36 avatars (by number) → their nearest pixel look. null = an animal: random look per player. */
 const J = (c1, c2, o) => ({ of: 'jersey', c1, c2, ...o });

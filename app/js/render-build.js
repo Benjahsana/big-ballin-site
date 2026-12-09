@@ -1,10 +1,58 @@
 /* BIG BALLIN: Build tab: lineup slots, fill bar, filters and free agents (cards or list). */
-import { S } from './state.js?v=579acfa';
-import { $, POS, BN, POSNAME, slotLabel, esc, money, where, slotsFor, chg, jersey, fitNames, color } from './util.js?v=579acfa';
-import { liveOf, isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, signState, benchOn, benchBudget, benchSpent } from './lineup.js?v=579acfa';
-import { W, WINDOWS, winLabel, SORTS, sortDef, PRICE_BANDS, maxForSlot, filteredPool, injuryTag } from './filters.js?v=579acfa';
+import { S } from './state.js?v=64d7807';
+import { $, POS, BN, POSNAME, slotLabel, esc, money, where, slotsFor, chg, jersey, fitNames, color, recall } from './util.js?v=64d7807';
+import { liveOf, isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, signState, benchOn, benchBudget, benchSpent } from './lineup.js?v=64d7807';
+import { W, WINDOWS, winLabel, SORTS, sortDef, PRICE_BANDS, maxForSlot, filteredPool, injuryTag, form, fmtForm, formCls } from './filters.js?v=64d7807';
+
+/* Welcome card for first-time visitors (Dec 8; gone after LET'S GO or the close button, remembered as bb-welcome),
+   then while the lineup is empty a one-line "what next" hint. */
+function renderWelcome() {
+  const box = $('#welcome');
+  if (!box) return;
+  const filled = filledCount();
+  if (!recall('bb-welcome') && !filled) {
+    const cb = S.slate.cap_bonus || { max: 1.1 };
+    box.innerHTML = `<section class="welcome" aria-label="Welcome">
+      <button class="wl-x" data-act="welcome" aria-label="Close">×</button>
+      <h2>WELCOME TO BIG BALLIN</h2>
+      <p class="muted">Free daily fantasy basketball. No money, ever. A new game every night.</p>
+      <ol class="wl-steps">
+        <li><b>PICK 5</b><span>A PG, SG, SF, PF and C from tonight's games, under the ${money(S.slate.cap)} cap.</span></li>
+        <li><b>BEAT THE PROJECTION</b><span>${S.slate.price_per_fp ? `Every player costs $${S.slate.price_per_fp}M per projected point, so` : 'Prices follow projections, so'} the game is spotting who'll outplay his. FORM shows who's hot.</span></li>
+        <li><b>SPEND LESS, SCORE MORE</b><span>Cap you don't use boosts your score, up to ×${cb.max.toFixed(2)}.</span></li>
+      </ol>
+      <button class="btn btn-primary" data-act="welcome" data-go="1">LET'S GO</button></section>`;
+  } else {
+    box.innerHTML = streakLine(filled) + (filled ? homeNudge(filled) : `<p class="next-hint">👇 Next: tap <b>SIGN</b> on a player below to fill your ${esc((POSNAME[S.poolPos] || 'first').toLowerCase())} slot.</p>`);
+  }
+}
+
+/* Daily streak (Dec 8): the IRON MAN count (full lineup on every slate night in a row, kept by the score job). */
+function streakLine(filled) {
+  const s = S.user && S.streaks && S.streaks[S.user.id];
+  const n = s ? s.ironman || 0 : 0;
+  if (!n) return '';
+  return filled >= 5
+    ? `<p class="streak-line">🔥 <b>DAY ${n + 1}</b> of your streak: lineup's in. Come back tomorrow to keep it going.</p>`
+    : `<p class="streak-line">🔥 <b>${n}-NIGHT STREAK.</b> Fill all 5 tonight to make it ${n + 1}.</p>`;
+}
+
+/* Home-screen nudge (Dec 8): on a phone browser (not the home-screen app), once the lineup is full. Android/Chrome
+   gets an INSTALL button (beforeinstallprompt, kept in S.installPrompt); iPhone gets the Share steps. */
+const standalone = () => navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+function homeNudge(filled) {
+  if (filled < 5 || recall('bb-a2hs') || standalone() || !matchMedia('(pointer: coarse)').matches) return '';
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (!S.installPrompt && !ios) return '';
+  return `<section class="a2hs" aria-label="Add to home screen"><span class="a2hs-ic">📲</span>
+    <div><b>Put BIG BALLIN on your home screen</b><span>${S.installPrompt ? 'One tap to set tomorrow\'s lineup.'
+      : 'Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> at the bottom of Safari, then <b>Add to Home Screen</b>. Tomorrow\'s lineup is one tap away.'}</span></div>
+    ${S.installPrompt ? '<button class="btn btn-primary" data-act="a2hs" data-go="1">ADD</button>' : ''}
+    <button class="wl-x" data-act="a2hs" aria-label="Not now">×</button></section>`;
+}
 
 export function renderSlots() {
+  renderWelcome();
   const slots = benchOn() ? [...POS, BN] : POS;
   $('#slots').innerHTML = slots.map((pos) => {
     const p = S.lineup[pos] ? S.byId[S.lineup[pos]] : null;
@@ -108,7 +156,7 @@ function card(p) {
   const over = st.cls === 'btn-danger';
   const w = W(p), sort = sortDef();
   // Four big stat digits: PTS REB AST + the stat you sorted by (else MIN).
-  const fourth = ['proj', 'price', 'value', 'fp', 'pts', 'reb', 'ast', 'chg'].includes(sort.k) ? SORTS.find((x) => x.k === 'min') : sort;
+  const fourth = ['proj', 'price', 'form', 'fp', 'pts', 'reb', 'ast', 'chg'].includes(sort.k) ? SORTS.find((x) => x.k === 'min') : sort;
   const dig = (l, v, on) => `<div${on ? ' class="on"' : ''}><b>${v}</b><span>${l}</span></div>`;
   return `<article class="acard${slotOf(p.id) ? ' on' : ''}${p.injury === 'OUT' ? ' is-out' : ''}">
       <div class="ac-top" style="background:${color(p.team)}">${jersey(p, 'md')}
@@ -119,7 +167,7 @@ function card(p) {
       <div class="ac-price"><span class="lab">PRICE</span><span class="chg">${chg(p)}</span><b class="${over ? 'red' : 'yel'}${sort.k === 'price' ? ' on' : ''}">${money(p.price)}</b></div>
       <div class="ac-boxes">
         <div${sort.k === 'proj' ? ' class="on"' : ''}><span>PROJ</span><b class="yel">${p.proj.toFixed(1)}</b></div>
-        <div${sort.k === 'value' ? ' class="on"' : ''}><span>FP/$M</span><b class="blu">${p.value.toFixed(2)}</b></div>
+        <div${sort.k === 'form' ? ' class="on"' : ''} title="Last 5 games' average fantasy points minus tonight's projection"><span>FORM</span><b class="${formCls(form(p)) || 'blu'}">${fmtForm(form(p))}</b></div>
         <div${sort.k === 'fp' ? ' class="on"' : ''}><span>${WIN_SHORT[S.win] || ''} FP</span><b>${one(w.fp)}</b></div>
       </div>
       <div class="ac-digits">${dig('PTS', one(w.pts), sort.k === 'pts')}${dig('REB', one(w.reb), sort.k === 'reb')}${dig('AST', one(w.ast), sort.k === 'ast')}${dig(fourth.s, fourth.f(p), fourth.k === sort.k)}</div>
@@ -131,8 +179,8 @@ function card(p) {
 
 /* LIST view: the same columns in the same order for every row; tap a header to sort by it.
    A sort that isn't one of these columns (blocks, FT%...) gets one extra column at the end. */
-const LCOLS = ['price', 'proj', 'value', 'fp', 'pts', 'reb', 'ast', 'min'];
-const LCLS = { price: 'c-price', proj: 'yel', value: 'blu', fp: 'k-hide', pts: 'k-hide', reb: 'k-hide', ast: 'k-hide', min: 'k-hide' };
+const LCOLS = ['price', 'proj', 'form', 'fp', 'pts', 'reb', 'ast', 'min'];
+const LCLS = { price: 'c-price', proj: 'yel', form: 'blu', fp: 'k-hide', pts: 'k-hide', reb: 'k-hide', ast: 'k-hide', min: 'k-hide' };
 function listCols() {
   const cols = LCOLS.map((k) => SORTS.find((x) => x.k === k));
   if (!LCOLS.includes(S.poolSort)) cols.push(sortDef());
@@ -155,7 +203,8 @@ function row(p) {
   const cells = listCols().map((c) => {
     const on = S.poolSort === c.k ? ' on' : '';
     if (c.k === 'price') return `<span class="lc c-price${on}${over ? ' red' : ''}">${money(p.price)}</span>`;
-    return `<span class="lc ${LCLS[c.k] || ''}${on}">${c.f(p)}</span>`;
+    const cls = c.k === 'form' ? formCls(form(p)) || 'blu' : LCLS[c.k] || '';
+    return `<span class="lc ${cls}${on}">${c.f(p)}</span>`;
   }).join('');
   return `<div class="lrowp${slotOf(p.id) ? ' on' : ''}${p.injury === 'OUT' ? ' is-out' : ''}">
       <span class="lc-av">${jersey(p, 'sm')}</span>

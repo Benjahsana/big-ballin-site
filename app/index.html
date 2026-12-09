@@ -4,14 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIG BALLIN</title>
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=579acfa">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=579acfa">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=64d7807">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=64d7807">
 <!-- iPhone "Add to Home Screen" icon and name (Nov 26; source: docs/icon/icon.html) -->
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=579acfa">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=64d7807">
 <meta name="apple-mobile-web-app-title" content="BIG BALLIN">
 <meta name="theme-color" content="#0B0820">
+<link rel="manifest" href="manifest.json?v=64d7807">
+<!-- Link previews (Dec 8; picture from docs/og/og.html). Link previews need full addresses, so the domain is named here. -->
+<meta name="description" content="Free daily fantasy basketball. Pick 5 NBA players under a $100M cap, beat the projections, climb the world rankings. No money, ever.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BIG BALLIN">
+<meta property="og:title" content="BIG BALLIN: free daily fantasy basketball">
+<meta property="og:description" content="Pick 5 under a $100M cap. Beat the projections. Leagues, live scoring, world rankings. No money, ever.">
+<meta property="og:url" content="https://bigballin.app/app/">
+<meta property="og:image" content="https://bigballin.app/app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=579acfa">
+<link rel="stylesheet" href="styles.css?v=64d7807">
 </head>
 <body>
 <div class="wrap">
@@ -21,9 +33,11 @@
       <p class="slate-line" id="slateLine">Loading tonight’s slate…</p>
       <div class="hdr-row">
         <button class="rank-chip" id="rankChip" data-act="tab" data-tab="score" aria-pressed="false"></button>
-        <button class="world-btn" id="worldBtn" data-act="tab" data-tab="world" aria-pressed="false" hidden>
+        <button class="world-btn" id="worldBtn" data-act="tab" data-tab="world" aria-pressed="false" aria-label="Top world rankings" disabled>
           <svg class="trophy" aria-hidden="true" width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor"><rect x="2" y="0" width="6" height="4"/><rect x="0" y="1" width="1" height="3"/><rect x="1" y="1" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="9" y="1" width="1" height="3"/><rect x="8" y="1" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="3" y="4" width="4" height="1"/><rect x="4" y="5" width="2" height="2"/><rect x="3" y="7" width="4" height="1"/><rect x="2" y="8" width="6" height="2"/></svg>
           <span id="worldBtnLabel">TOP WORLD RANKINGS</span></button>
+        <button class="acct" data-act="acct" id="acctBtn" disabled>SIGN IN</button>
+        <button class="sound" data-act="soundpanel" id="soundBtn" aria-expanded="false" aria-controls="soundPanel" aria-label="Sound on">🔊</button>
       </div>
     </div>
     <div class="cap" aria-live="polite">
@@ -41,18 +55,17 @@
   <div class="banner" id="banner" hidden></div>
 
   <nav aria-label="Sections">
-    <button class="tab" data-act="tab" data-tab="locker" aria-pressed="false" id="lockerTab" hidden>LOCKER ROOM</button>
+    <button class="tab" data-act="tab" data-tab="locker" aria-pressed="false" id="lockerTab" disabled>LOCKER ROOM</button>
     <button class="tab" data-act="tab" data-tab="build" aria-pressed="true" id="buildTab">BUILD LINEUP</button>
     <button class="tab" data-act="tab" data-tab="stats" aria-pressed="false" id="statsTab">PLAYERS</button>
-    <button class="tab" data-act="tab" data-tab="leagues" aria-pressed="false" id="leaguesTab" hidden>LEAGUES</button>
-    <button class="tab" data-act="tab" data-tab="chat" aria-pressed="false" id="chatTab" hidden>CHAT</button>
-    <button class="acct" data-act="acct" id="acctBtn" hidden>SIGN IN</button>
-    <button class="sound" data-act="soundpanel" id="soundBtn" aria-expanded="false" aria-controls="soundPanel">SOUND ON</button>
+    <button class="tab" data-act="tab" data-tab="leagues" aria-pressed="false" id="leaguesTab" disabled>LEAGUES</button>
+    <button class="tab" data-act="tab" data-tab="chat" aria-pressed="false" id="chatTab" disabled>CHAT</button>
   </nav>
   <div class="sound-panel" id="soundPanel" hidden></div>
 
   <!-- BUILD LINEUP (build) -->
   <section id="view-build" aria-label="Build your lineup" style="display:flex;flex-direction:column;gap:26px">
+    <div id="welcome"></div>
     <div class="slots" id="slots"></div>
     <div style="display:flex;flex-direction:column;gap:14px">
       <h2 id="faTitle">Free agents</h2>
@@ -142,6 +155,6 @@
 <dialog class="modal" id="modal" aria-label="Account"></dialog>
 <div class="pc-pop" id="pcPop" role="tooltip" hidden></div>
 
-<script type="module" src="js/main.js?v=579acfa"></script>
+<script type="module" src="js/main.js?v=64d7807"></script>
 </body>
 </html>

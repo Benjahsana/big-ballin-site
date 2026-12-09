@@ -3,14 +3,16 @@
    players' games, and a box score: one row per player with FP (bar toward his projection),
    PROJ, PACE, COST, FP/$M, then MIN PTS REB AST STL BLK TOV FG 3PT FT +/- PF. Tap a player
    for where his points came from. League boards reuse mtTable() for a team's lineup. */
-import { S } from './state.js?v=579acfa';
-import { achBox } from './render-awards.js?v=579acfa';
-import { $, POS, BN, slotLabel, HOSTED, esc, money, where, jersey } from './util.js?v=579acfa';
-import { liveOf, gameOf, allFinal, isLocked, spent, filledCount, capBonusFor, bonusText, subSlot, benchRule } from './lineup.js?v=579acfa';
-import { PACE_MIN_MINUTES, LABELS } from './app-config.js?v=579acfa';
-import { CLOUD, signedIn, leaderboard, myLeagues } from './cloud.js?v=579acfa';
-import { play } from './sound.js?v=579acfa';
-import { L, asLast, hasLast, lastIsCurrent, lastDate, anyStarted } from './night.js?v=579acfa';
+import { pickTag } from './picks.js?v=64d7807';
+import { S } from './state.js?v=64d7807';
+import { achBox } from './render-awards.js?v=64d7807';
+import { $, POS, BN, slotLabel, HOSTED, esc, money, where, jersey } from './util.js?v=64d7807';
+import { liveOf, gameOf, allFinal, isLocked, spent, filledCount, capBonusFor, bonusText, subSlot, benchRule } from './lineup.js?v=64d7807';
+import { PACE_MIN_MINUTES, LABELS } from './app-config.js?v=64d7807';
+import { CLOUD, signedIn, leaderboard, myLeagues } from './cloud.js?v=64d7807';
+import { play } from './sound.js?v=64d7807';
+import { playerPic } from './player-sprite.js?v=64d7807';
+import { L, asLast, hasLast, lastIsCurrent, lastDate, anyStarted } from './night.js?v=64d7807';
 
 export const FLAME = `<svg class="flame" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7 0-3.5-2.2-5.6-3.8-7.6-.4 2-1.4 3.2-2.7 3.6.4-3.4-.9-6.4-3.5-9-.3 3.8-2.2 6-3.8 8.1C4 11.5 5 14 5 15c0 4.2 3 7 7 7z"/></svg>`;
 
@@ -121,7 +123,7 @@ function mtRow(pos, p, key, it) {
   return `<div class="mt-row${d.hot ? ' hot' : ''}${open ? ' open' : ''}${tag ? ' t-' + tag : ''}" data-act="mtopen" data-v="${esc(key)}">
     <button class="mt-who" data-act="mtopen" data-v="${esc(key)}" aria-expanded="${open}" title="Where his points came from">${jersey(p, 'sm')}
       <span class="mt-id"><span class="mt-top"><span class="pr-slot${pos === BN ? ' bn' : ''}">${slotLabel(pos)}</span><span class="mt-name">${esc(p.name)}</span></span>
-        <span class="mt-sub">${esc(where(p))} <span class="gstat${stCls}">${esc(d.status)}</span></span>${note}</span></button>
+        <span class="mt-sub">${esc(where(p))} <span class="gstat${stCls}">${esc(d.status)}</span>${pickTag(p.id)}</span>${note}</span></button>
     <span class="mc mc-fp"><b class="${d.hot ? 'red' : 'yel'}">${d.fp != null ? d.fp.toFixed(1) : '–'}${d.hot ? FLAME : ''}</b>
       <span class="pr-bar" role="img" aria-label="${d.fp != null ? d.fp.toFixed(1) : 0} of ${p.proj.toFixed(1)} projected"><i style="width:${pct.toFixed(0)}%"></i></span></span>
     <span class="mc">${p.proj.toFixed(1)}</span>
@@ -280,7 +282,22 @@ function scoreBody(isLast) {
         return `<div class="ms-box ms-rank"><span>${esc(x.name)}</span><b>#${x.rank}</b>${mv}</div>`;
       }).join('')}
       <button class="btn btn-primary ms-btn" data-act="refresh">CHECK FOR SCORES</button>
+      ${has && rows.length ? `<button class="btn btn-plain ms-btn" data-act="sharenight" data-v="${isLast ? 'last' : 'tonight'}">📸 SHARE MY NIGHT</button>` : ''}
     </div>`;
+  // SHARE MY NIGHT (Dec 8): the picture's numbers, collected here so they match what's on screen.
+  if (has && rows.length) {
+    const w = rk.find((r) => /world/i.test(r.name)) || rk[0];
+    (S.share = S.share || {})[isLast ? 'last' : 'tonight'] = {
+      date: S.slate.date,
+      label: `${nightName(S.slate.date).toUpperCase()} · ${res ? 'FINAL' : done ? 'UNOFFICIAL FINAL' : 'LIVE'}`,
+      final: (raw * bonus).toFixed(1), raw: raw.toFixed(1), bonus: bonusText(bonus),
+      rank: w ? `#${w.rank} ${String(w.name).toUpperCase()}${w.of ? ' OF ' + w.of : ''}` : '',
+      players: rows.filter(counts).map(({ pos, p }) => {
+        const d = rowData(p);
+        return { pos: slotLabel(pos), name: p.name, fp: d.fp != null ? d.fp.toFixed(1) : '0.0', hot: d.fp != null && d.fp > p.proj, pic: playerPic(p) };
+      }),
+    };
+  }
 
   const help = res ? '' : isLast && !live ? `<p class="muted sb-note">Official scores post around 6 AM.</p>` : done
     ? `<p class="muted sb-note">All games are over. Official scores post automatically in the morning.</p>`

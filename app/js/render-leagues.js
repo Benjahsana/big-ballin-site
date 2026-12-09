@@ -2,17 +2,18 @@
    look at any league: the ALL LEAGUES list, then a league's page (name → leaderboard →
    winners → invite). Shared board pieces (rows, badges, periods) are also used by the
    World Rankings tab (render-world.js). */
-import { S } from './state.js?v=579acfa';
-import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=579acfa';
-import { avatar } from './avatars.js?v=579acfa';
-import { playerPic } from './player-sprite.js?v=579acfa';
-import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=579acfa';
-import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=579acfa';
-import { L, asLast, lastDate, loadLast } from './night.js?v=579acfa';
-import { benchOn } from './lineup.js?v=579acfa';
-import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=579acfa';
-import { chatShell, renderChatList, loadChat, chatLoaded, unread, worldMode } from './render-chat.js?v=579acfa';
-import { manageBox } from './render-manage.js?v=579acfa';
+import { pickTag } from './picks.js?v=64d7807';
+import { S } from './state.js?v=64d7807';
+import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=64d7807';
+import { avatar } from './avatars.js?v=64d7807';
+import { playerPic } from './player-sprite.js?v=64d7807';
+import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=64d7807';
+import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=64d7807';
+import { L, asLast, lastDate, loadLast } from './night.js?v=64d7807';
+import { benchOn } from './lineup.js?v=64d7807';
+import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=64d7807';
+import { chatShell, renderChatList, loadChat, chatLoaded, unread, worldMode } from './render-chat.js?v=64d7807';
+import { manageBox } from './render-manage.js?v=64d7807';
 
 export const PERIODS = [['last', 'LAST NIGHT'], ['night', 'TONIGHT'], ['week', 'THIS WEEK'], ['month', 'THIS MONTH'], ['season', 'SEASON']];
 export const BADGE = {
@@ -252,7 +253,7 @@ export function playerPop(pid) {
   return `<div class="pp-top">${playerPic(p) ? `<img src="${playerPic(p)}" alt="">` : ''}
       <div><b>${esc(p.name)}</b><span>${esc(`${p.team} ${p.home ? 'vs' : '@'} ${p.opp}`)} · ${esc(d.status)}</span></div></div>
     <div class="pp-num"><b class="${d.hot ? 'red' : 'yel'}">${d.fp != null ? d.fp.toFixed(1) : '–'}</b> FP of ${p.proj.toFixed(1)} proj · ${money(p.price)}${val}</div>
-    <div class="pp-line">${statLine(d, p)}</div>`;
+    <div class="pp-line">${statLine(d, p)}</div>${pickTag(p.id) ? `<div>${pickTag(p.id)}</div>` : ''}`;
 }
 
 /* ---------- Leagues tab ---------- */

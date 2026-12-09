@@ -1,9 +1,9 @@
 /* BIG BALLIN: Supabase: accounts, saved lineups, leagues, leaderboards, live points.
    Everything here is optional: with no project set in cloud-config.js (or if Supabase
    can't be reached) the app plays locally exactly as before. */
-import { S } from './state.js?v=579acfa';
-import { POS } from './util.js?v=579acfa';
-import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js?v=579acfa';
+import { S } from './state.js?v=64d7807';
+import { POS } from './util.js?v=64d7807';
+import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js?v=64d7807';
 
 export const CLOUD = !!(SUPABASE_URL && SUPABASE_KEY);
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/+esm';
@@ -301,6 +301,13 @@ export function chatSubscribe(on) {
     .subscribe();
 }
 export function chatUnsubscribe() { if (chan && sb) sb.removeChannel(chan); chan = null; }
+
+/* Pick rates (Dec 8): share of the night's lineups that started each tipped player. Public. */
+export async function pickRates(date) {
+  const { data, error } = await sb.rpc('pick_rates', { p_date: date });
+  if (error) throw error;
+  return data || [];
+}
 
 /* ---------- Achievements and streaks (Nov 18; awarded by the score job) ---------- */
 export async function myAchievements() {

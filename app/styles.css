@@ -2,7 +2,7 @@
 :root {
   --bg: #0B0B12; --panel: #151525; --panel2: #1E1E33; --line: #2E2E4D; --line2: #4A4A70;
   --text: #F4F1E8; --muted: #A9A7C2; --soft: #D6D4E8;
-  --yel: #FFD23F; --red: #FF4A3D; --blu: #3D8BFF;
+  --yel: #FFD23F; --red: #FF4A3D; --blu: #3D8BFF; --grn: #3DDC84;
   --display: 'Bungee', Impact, sans-serif;
   --pixel: 'Press Start 2P', monospace;
   --body: 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -123,7 +123,7 @@ tbody tr.flash-row, tbody tr.flash-row th { animation: rowflash 1.6s ease-out; }
 .nums > div { background: var(--panel2); border-radius: 8px; padding: 8px 10px; }
 .nums dt { font-family: var(--pixel); font-size: 9px; color: var(--muted); }
 .nums dd { margin: 6px 0 0; font-size: 26px; font-weight: 700; }
-.yel { color: var(--yel); } .blu { color: var(--blu); } .red { color: var(--red); }
+.yel { color: var(--yel); } .blu { color: var(--blu); } .red { color: var(--red); } .grn { color: var(--grn); }
 .line { margin: 0; font-size: 18px; color: var(--soft); }
 .row-btns { display: flex; gap: 10px; }
 .row-btns .btn:first-child { flex: 1; }
@@ -1044,3 +1044,126 @@ button.sw { cursor: pointer; }
 }
 body[data-tab="chat"] header .cap { display: none; }   /* the cap meter means nothing in chat */
 @media (max-width: 700px) { .chat.chat-world { height: calc(100dvh - 24px); } }
+
+/* ---------- Welcome card + next-step hint (Dec 8, render-build.js renderWelcome) ---------- */
+.welcome { position: relative; background: linear-gradient(135deg, #1E1E33, #151525); border: 3px solid var(--yel); border-radius: 14px; padding: 20px 22px; box-shadow: 0 5px 0 #000; }
+.welcome h2 { margin: 0 0 4px; color: var(--yel); }
+.welcome > .muted { margin: 0 0 14px; font-size: 18px; }
+.wl-steps { list-style: none; counter-reset: wl; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.wl-steps li { counter-increment: wl; background: var(--bg); border: 2px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.wl-steps li::before { content: counter(wl); font-family: var(--display); color: var(--blu); font-size: 22px; line-height: 1; }
+.wl-steps b { font-family: var(--display); font-weight: 400; font-size: 17px; letter-spacing: .02em; }
+.wl-steps span { font-size: 17px; color: var(--soft); line-height: 1.3; }
+.wl-x { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: var(--muted); font-size: 28px; min-width: 44px; min-height: 44px; cursor: pointer; }
+.wl-x:hover { color: var(--text); }
+.next-hint { margin: 0; font-size: 19px; color: var(--soft); }
+.next-hint b { color: var(--yel); }
+@media (max-width: 700px) { .wl-steps { grid-template-columns: 1fr; } .welcome { padding: 16px; } }
+
+/* ---------- Header buttons + phone layout (Dec 8) ----------
+   SIGN IN / ACCOUNT and the sound button sit next to MY TEAM and World Rankings; the tab row is only tabs.
+   Phones: a compact header (smaller logo, 🏆 without its label, no cap box: the docked fill bar shows the
+   money on BUILD LINEUP), and the tabs become a bottom tab bar with the fill bar docked just above it. */
+.hdr-row .sound { margin-left: 0; min-height: 48px; min-width: 48px; padding: 0 10px; font-size: 20px; font-family: var(--body); }
+.hdr-row .acct { min-height: 48px; }
+button:disabled.tab, .world-btn:disabled, .acct:disabled { opacity: .45; cursor: default; }
+:root { --tabbar: 64px; }
+@media (max-width: 700px) {
+  header { gap: 10px; }
+  .logo { font-size: 38px; text-shadow: 2px 2px 0 var(--red), 4px 4px 0 var(--blu); }
+  .slate-line { font-family: var(--body); font-size: 16px; line-height: 1.3; margin-top: 6px; letter-spacing: .02em; }
+  .hdr-row { margin-top: 10px; gap: 8px; flex-wrap: nowrap; }
+  .hdr-row .rank-chip { flex: 1 1 auto; min-width: 0; min-height: 44px; }
+  .world-btn { min-height: 44px; padding: 0 10px; flex: none; }
+  .world-btn #worldBtnLabel { display: none; }
+  .hdr-row .acct, .hdr-row .sound { min-height: 44px; flex: none; }
+  .hdr-row .acct { padding: 0 10px; }
+  header .cap { flex-basis: 100%; max-width: none; padding: 0; border: 0; background: none; gap: 0; }
+  header .cap > :not(.sync) { display: none; }
+  header .cap .sync:empty { display: none; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px;
+        background: var(--panel); border-top: 3px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  nav .tab { flex: none; min-height: 54px; padding: 2px 0 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+             font-family: var(--body); font-weight: 700; font-size: 13px; letter-spacing: .03em; line-height: 1.05; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  nav .tab::before { font-size: 20px; line-height: 1; }
+  nav .tab[data-tab="locker"]::before { content: '🎽'; }
+  nav .tab[data-tab="build"]::before { content: '🏀'; }
+  nav .tab[data-tab="stats"]::before { content: '📊'; }
+  nav .tab[data-tab="leagues"]::before { content: '👥'; }
+  nav .tab[data-tab="chat"]::before { content: '💬'; }
+  nav .tab[aria-pressed="true"] { background: var(--panel2); color: var(--yel); border: 0; }
+  nav .tab.has-new::after { top: 4px; right: calc(50% - 20px); }
+  .fillbar { bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); padding-bottom: 8px; border-radius: 12px 12px 0 0; }
+  body { padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 16px); }
+  body[data-tab="build"] { padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 150px); }
+  .chat.chat-world { height: calc(100dvh - var(--tabbar) - env(safe-area-inset-bottom) - 20px); }
+}
+@media (max-width: 700px) {
+  .welcome h2 { font-size: 24px; padding-right: 30px; }
+  .wl-steps { gap: 8px; }
+  .wl-steps li { padding: 8px 12px; display: block; }
+  .wl-steps li::before { content: counter(wl) '. '; font-size: 17px; }
+  .wl-steps b { margin-right: 6px; }
+  .wl-steps span { display: block; font-size: 16px; }
+}
+/* Daily streak line + home-screen nudge (Dec 8) */
+.streak-line { margin: 0 0 8px; font-size: 19px; color: var(--soft); }
+.streak-line b { color: var(--yel); }
+.a2hs { position: relative; display: flex; align-items: center; gap: 12px; background: var(--panel2); border: 2px solid var(--blu); border-radius: 12px; padding: 12px 48px 12px 14px; }
+.a2hs-ic { font-size: 30px; }
+.a2hs > div { display: flex; flex-direction: column; gap: 2px; font-size: 17px; flex: 1; }
+.a2hs > div > span { color: var(--soft); }
+.a2hs .wl-x { top: 50%; transform: translateY(-50%); right: 4px; }
+.pick-pct { display: inline-block; margin-left: 6px; font-family: var(--body); font-weight: 700; font-size: 13px; letter-spacing: .03em; color: var(--blu); border: 1px solid var(--blu); border-radius: 4px; padding: 0 5px; vertical-align: middle; }
+
+/* ---------- Readable small labels (Dec 8 audit) ----------
+   The pixel font stays for headlines, numbers and buttons; labels that were 7-9px pixel type (hard to read on
+   phones) use the regular condensed font at 13px instead. */
+.bench-meter,
+.badge,
+.pc-key span,
+.nums dt,
+.tile-k,
+.grid4 dt,
+.tog,
+.seg-b,
+.inj,
+.pr-n span,
+.fbm span,
+.bdg,
+.live-tag,
+.gstat,
+.pr-slot,
+.mini-c i,
+.lt-h,
+.ac-price .lab, .ac-boxes span, .ac-digits span,
+.lhead .lc-name,
+.lhead .lc,
+.ms-box > span,
+.gc-st,
+.mt-head > span,
+.mt-head .mc, .mt-head .mc.mb,
+.mt-hid .mt-name,
+.fpb i,
+.lt-open,
+.pc.hid .pc-st,
+.wbdg,
+.bn-tag,
+.pc-tag,
+.rx b,
+.new-chat,
+.stk,
+.ach-now,
+.mg-tag,
+.tchip,
+.sw-name,
+.sw-r,
+.sw-on,
+.ava-card figcaption span,
+.ae h4,
+.ae-no,
+.cm-mute {
+  font-family: var(--body); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; line-height: 1.25;
+}
+/* Grey text a little brighter for contrast on the navy (Dec 8 audit). */
+:root { --muted: #B9B7D2; }

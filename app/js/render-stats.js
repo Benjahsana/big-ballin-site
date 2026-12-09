@@ -1,10 +1,10 @@
 /* BIG BALLIN: PLAYERS tab (data-tab "stats"; once called the Stat Center): stats table and the big player card.
    Shows every NBA player: tonight's slate (with prices) plus data/players-all.json (everyone else,
    stats only), loaded the first time the tab opens. ALL NBA | PLAYING TONIGHT switches between them. */
-import { S } from './state.js?v=579acfa';
-import { $, POS, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches } from './util.js?v=579acfa';
-import { isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, targetSlot, costAfter, signState, saveLineup, sign, cut } from './lineup.js?v=579acfa';
-import { W, WINDOWS, winLabel, fgPct, ftPct, fmtPct, injuryTag } from './filters.js?v=579acfa';
+import { S } from './state.js?v=64d7807';
+import { $, POS, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches } from './util.js?v=64d7807';
+import { isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, targetSlot, costAfter, signState, saveLineup, sign, cut } from './lineup.js?v=64d7807';
+import { W, WINDOWS, winLabel, fgPct, ftPct, fmtPct, injuryTag, form, fmtForm, formCls } from './filters.js?v=64d7807';
 
 const n1 = (v) => (v == null ? '–' : Number(v).toFixed(1));
 const tonight = (p) => p.price != null;     // on tonight's slate (has a price); others are stats only
@@ -13,7 +13,7 @@ export const COLS = [
   { k: 'chg', l: 'PRICE CHG', v: (p) => (tonight(p) ? p.price_change || 0 : null), f: (p) => chg(p) || '–', c: 'muted' },
   { k: 'proj', l: 'PROJ', v: (p) => p.proj, f: (p) => (tonight(p) ? p.proj.toFixed(1) : '–'), c: 'yel', b: 1 },
   { k: 'avg', l: 'AVG FP', v: (p) => W(p).fp, f: (p) => n1(W(p).fp), b: 1 },
-  { k: 'value', l: 'FP/$M', v: (p) => p.value, f: (p) => (tonight(p) ? p.value.toFixed(2) : '–'), c: 'blu', b: 1 },
+  { k: 'form', l: 'FORM', v: (p) => (tonight(p) ? form(p) ?? -999 : -999), f: (p) => (tonight(p) ? fmtForm(form(p)) : '–'), c: 'blu', b: 1 },
   { k: 'pts', l: 'PTS', v: (p) => W(p).pts, f: (p) => n1(W(p).pts) },
   { k: 'reb', l: 'REB', v: (p) => W(p).reb, f: (p) => n1(W(p).reb) },
   { k: 'ast', l: 'AST', v: (p) => W(p).ast, f: (p) => n1(W(p).ast) },
@@ -107,7 +107,7 @@ export function renderCard() {
     ${on ? `<div class="tiles">
       <div class="tile"><div class="tile-k">PRICE</div><div class="tile-v">${money(p.price)}</div><div class="muted" style="font-size:15px">${chg(p) || 'no change'}</div></div>
       <div class="tile"><div class="tile-k">PROJ</div><div class="tile-v yel">${p.proj.toFixed(1)}</div></div>
-      <div class="tile"><div class="tile-k">FP/$M</div><div class="tile-v blu">${p.value.toFixed(2)}</div></div>
+      <div class="tile" title="Last 5 games' average fantasy points minus tonight's projection"><div class="tile-k">FORM</div><div class="tile-v ${formCls(form(p)) || 'blu'}">${fmtForm(form(p))}</div><div class="muted" style="font-size:15px">last 5 vs proj</div></div>
     </div>
     ${whyPrice(p)}` : `<div class="tiles">
       <div class="tile"><div class="tile-k">AVG FP</div><div class="tile-v yel">${n1(W(p).fp)}</div><div class="muted" style="font-size:15px">${esc(winLabel())}</div></div>

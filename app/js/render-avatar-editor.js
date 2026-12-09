@@ -3,14 +3,14 @@
    CATEGORIES). Everything is free except auras: a locked aura can be tried on ("previewing") but SAVE
    refuses it with a clear message (and the database refuses it too: LOCKED AURA).
    Picking FEMALE turns facial hair off (it can be put back). The jersey number is the only typed value. */
-import { S, ui } from './state.js?v=579acfa';
-import { esc, flash } from './util.js?v=579acfa';
-import { play } from './sound.js?v=579acfa';
-import { saveLook, friendly } from './cloud.js?v=579acfa';
-import { pixelAvatar } from './pixel-avatar.js?v=579acfa';
-import { CATEGORIES, PRESETS, AURAS, FACES, cleanLook, randomLook } from './avatar-parts.js?v=579acfa';
-import { lookFor } from './avatars.js?v=579acfa';
-import { SW, loadMyAuras, auraEarned, AURA_RARITY, RARITY } from './swag.js?v=579acfa';
+import { S, ui } from './state.js?v=64d7807';
+import { esc, flash } from './util.js?v=64d7807';
+import { play } from './sound.js?v=64d7807';
+import { saveLook, friendly } from './cloud.js?v=64d7807';
+import { pixelAvatar } from './pixel-avatar.js?v=64d7807';
+import { CATEGORIES, PRESETS, AURAS, FACES, cleanLook, randomLook } from './avatar-parts.js?v=64d7807';
+import { lookFor } from './avatars.js?v=64d7807';
+import { SW, loadMyAuras, auraEarned, AURA_RARITY, RARITY } from './swag.js?v=64d7807';
 
 export const E = { open: false, look: null, saving: false };
 const me = () => (S.user ? S.user.id : null);
