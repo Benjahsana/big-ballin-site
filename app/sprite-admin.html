@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Player Looks Admin</title>
-<!-- BIG BALLIN: hidden admin page for the generic pixel players (not linked from the app).
-     Lists players who still have the default look (new players, "new": true in the slate) first, and lets
+<!-- BIG BALLIN: the player-look editor for super admins (Dec 12; linked from ADMIN ▸ PLAYER LOOKS and the
+     player card's EDIT LOOK with ADMIN MODE on). Lists players who still have the default look first, and lets
      you pick anyone's skin, hair, hair color, facial hair and headband color with a live preview.
-     The picks become lines for pipeline/sprite_parts.json: COPY and send them to Claude (or paste them in
-     that file). Nothing here saves anywhere by itself. -->
+     SAVE writes the look to the database (save_sprite → table sprite_overrides): it shows for everyone at once
+     and the slate job uses it too. RESET goes back to pipeline/sprite_parts.json. The database refuses
+     anyone who isn't a super admin. ?id=<player id> opens one player at the top. -->
 <style>
   :root { --bg: #0E0E1F; --card: #1A1A33; --ink: #EEEDF2; --muted: #A9A7C2; --yel: #FFD23F; --blue: #3D8BFF; }
   * { box-sizing: border-box; }
@@ -30,55 +31,95 @@
   select { width: 100%; padding: 4px; border-radius: 6px; background: #12122A; color: var(--ink); border: 1px solid #3A3A5C; font-size: 13px; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   label { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
-  .out { position: sticky; bottom: 0; background: #0B0B1A; border-top: 1px solid #3A3A5C; padding: 10px 0; margin-top: 20px; }
-  textarea { width: 100%; height: 110px; background: #12122A; color: var(--ink); border: 1px solid #3A3A5C; border-radius: 8px; font: 12px ui-monospace, monospace; padding: 8px; }
-  button { padding: 8px 14px; border-radius: 8px; border: 0; background: var(--yel); color: #111; font-weight: 700; cursor: pointer; }
+  .card.edited .name::after { content: ' · EDITED'; color: #FF8A7F; font-size: 11px; letter-spacing: .06em; }
+  .acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  button { min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 0; background: var(--yel); color: #111; font-weight: 700; cursor: pointer; }
+  button.plain { background: transparent; color: var(--ink); border: 1px solid #4A4A70; }
+  button.red { background: transparent; color: #FF8A7F; border: 1px solid #FF4A3D; }
+  button:disabled { opacity: .5; cursor: default; }
+  .note { font-size: 12px; color: var(--muted); }
+  .note.ok { color: #3DDC84; } .note.bad { color: #FF8A7F; }
+  .gate { max-width: 560px; background: var(--card); border-radius: 10px; padding: 16px; font-size: 15px; }
+  .gate a { color: var(--blue); }
   .empty { color: var(--muted); }
 </style>
 </head>
 <body>
 <h1>PLAYER LOOKS · ADMIN</h1>
-<p class="sub">Pick a player's parts by looking at his photo (the NBA.COM link). Faces stay generic: only skin tone, hair, hair color, facial hair and a headband color are matched. Changed players get a blue outline and a line in the box at the bottom: COPY it and send it to Claude, who adds it to <code>pipeline/sprite_parts.json</code>. The new look shows up after the next slate run.</p>
+<div id="gate" class="gate">Checking your sign-in…</div>
+<div id="tool" hidden>
+<p class="sub">Pick a player's parts by looking at his photo (the NBA.COM link). Faces stay generic: only skin tone, hair, hair color, facial hair and a headband color are matched. Change the dropdowns, then SAVE: the new look shows in the app for everyone right away (reload to see it) and the slate uses it from its next run. RESET goes back to the original look.</p>
 <input type="search" id="q" placeholder="Search any player or team (e.g. Curry, BOS)" aria-label="Search players">
+<h2 id="pickHead" hidden>SELECTED PLAYER</h2>
+<div class="list" id="pickList"></div>
 <h2 id="newHead">NEW PLAYERS (default look, need picking)</h2>
 <div class="list" id="newList"></div>
 <h2>SEARCH RESULTS</h2>
 <div class="list" id="found"><p class="empty">Type a name or team above.</p></div>
-<div class="out">
-  <textarea id="out" readonly aria-label="Lines for sprite_parts.json"></textarea>
-  <button id="copy">COPY</button> <span class="meta" id="note"></span>
 </div>
 <script type="module">
-  import { playerPic } from './js/player-sprite.js?v=948df7b';
-  import { SKINS, HAIRS, HAIR_COLORS, FACES } from './js/avatar-parts.js?v=948df7b';
-  import { SPRITE_HAIRS, SPRITE_FACES } from './js/player-sprite.js?v=948df7b';
+  import { S } from './js/state.js?v=cc433b1';
+  import { CLOUD, initCloud, isSuperAdmin, spriteOverrides, saveSprite, resetSprite, friendly } from './js/cloud.js?v=cc433b1';
+  import { playerPic, setOverrides, OVERRIDES, SPRITE_OPTIONS, SPRITE_HAIRS, SPRITE_FACES } from './js/player-sprite.js?v=cc433b1';
+  import { SKINS, HAIRS, FACES } from './js/avatar-parts.js?v=cc433b1';
 
-  const OPTS = {
-    sk: Object.fromEntries(['s1', 's2', 's3', 's4', 's5', 's6'].map((k) => [k, SKINS[k].name])),
-    hr: Object.fromEntries(['bald', 'buzz', 'fade', 'short', 'curly', 'afro', 'locs', 'braids', 'headband', 'long', 'mohawk', 'hightop', 'ponytail']
-      .map((k) => [k, ((SPRITE_HAIRS[k] || HAIRS[k]).name)])),
-    hc: Object.fromEntries(Object.keys(HAIR_COLORS).slice(0, 5).map((k) => [k, k.toUpperCase()])),
-    fc: Object.fromEntries(['none', 'stubble', 'beard', 'goatee', 'mustache'].map((k) => [k, (SPRITE_FACES[k] || FACES[k]).name])),
-    band: { '': 'WHITE', '#1A1A1A': 'BLACK' },
+  const gate = document.getElementById('gate');
+  const NAMES = {
+    sk: (k) => SKINS[k].name, hr: (k) => (SPRITE_HAIRS[k] || HAIRS[k]).name, hc: (k) => k.toUpperCase(),
+    fc: (k) => (SPRITE_FACES[k] || FACES[k]).name, band: (k) => (k ? 'BLACK' : 'WHITE'),
   };
+  const OPTS = Object.fromEntries(Object.entries(SPRITE_OPTIONS).map(([k, list]) => [k, Object.fromEntries(list.map((v) => [v, NAMES[k](v)]))]));
   const LABEL = { sk: 'SKIN', hr: 'HAIR', hc: 'HAIR COLOR', fc: 'FACE', band: 'HEADBAND' };
-  const get = async (u) => { try { const r = await fetch(u, { cache: 'no-store' }); return r.ok ? r.json() : null; } catch (e) { return null; } };
-  const [slate, all] = await Promise.all([get('../data/slate-latest.json'), get('../data/players-all.json')]);
-  const players = [...((slate && slate.players) || []), ...((all && all.players) || [])].filter((p) => p.look);
-  const changed = new Map();
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const PARTS = ['sk', 'hr', 'hc', 'fc', 'band'];
+  const pick = (L) => Object.fromEntries(PARTS.filter((k) => L[k]).map((k) => [k, L[k]]));
+
+  await initCloud(() => location.reload());
+  let ok = false;
+  if (!CLOUD || !S.cloudOk) gate.textContent = 'Couldn’t reach the server.';
+  else if (!S.user) gate.innerHTML = 'Sign in first: open <a href="./">the app</a>, sign in with your admin account, then come back here.';
+  else if (!(ok = await isSuperAdmin().catch(() => false))) gate.textContent = 'This page is for super admins only.';
+  if (!ok) throw new Error('not a super admin');
+  gate.hidden = true; document.getElementById('tool').hidden = false;
+
+  const get = async (u) => { try { const r = await fetch(u, { cache: 'no-store' }); return r.ok ? r.json() : null; } catch (e) { return null; } };
+  const [slate, all, over] = await Promise.all([get('../data/slate-latest.json'), get('../data/players-all.json'), spriteOverrides().catch(() => ({}))]);
+  setOverrides(over);
+  const players = [...((slate && slate.players) || []), ...((all && all.players) || [])].filter((p) => p.look);
+  // A player's look now: the admin's saved look, else the file's (the slate's base when it was built with an edit).
+  const fileLook = (p) => pick(p.look.admin && p.look.base ? p.look.base : p.look);
+  const current = (p) => (OVERRIDES[p.id] ? pick(OVERRIDES[p.id]) : fileLook(p));
+  const draft = new Map();   // id → look being edited (not saved yet)
+  const notes = new Map();   // id → [text, class]
 
   function card(p) {
-    const L = p.look;
+    const L = draft.get(p.id) || current(p), dirty = draft.has(p.id), edited = !!OVERRIDES[p.id];
+    const show = { ...p, look: { ...p.look, ...L } };
     const sel = (k) => `<label>${LABEL[k]}<select data-id="${p.id}" data-k="${k}">${Object.entries(OPTS[k]).map(([v, n]) =>
       `<option value="${v}"${(L[k] || '') === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
-    return `<div class="card${L.new ? ' new' : ''}${changed.has(p.id) ? ' changed' : ''}" id="c${p.id}">
-      <div class="art"><img src="${playerPic(p)}" alt=""></div>
+    const note = notes.get(p.id);
+    // Draw the draft: hide the override for this one drawing so the preview shows the dropdowns.
+    const keep = OVERRIDES[p.id]; if (dirty) OVERRIDES[p.id] = L;
+    const pic = playerPic(show);
+    if (dirty) { if (keep) OVERRIDES[p.id] = keep; else delete OVERRIDES[p.id]; }
+    return `<div class="card${p.look.new && !edited ? ' new' : ''}${dirty ? ' changed' : ''}${edited ? ' edited' : ''}" id="c${p.id}">
+      <div class="art"><img src="${pic}" alt=""></div>
       <div class="info"><div class="name">${esc(p.name)}</div>
-        <div class="meta">${esc(p.team)} #${esc(p.num || '?')} · ${esc(L.build)} · <a href="https://www.nba.com/player/${p.id}" target="_blank" rel="noopener">NBA.COM ↗</a></div>
-        <div class="grid2">${sel('sk')}${sel('hr')}${sel('hc')}${sel('fc')}${L.hr === 'headband' ? sel('band') : ''}</div></div></div>`;
+        <div class="meta">${esc(p.team)} #${esc(p.num || '?')} · ${esc(p.look.build)} · <a href="https://www.nba.com/player/${p.id}" target="_blank" rel="noopener">NBA.COM ↗</a></div>
+        <div class="grid2">${sel('sk')}${sel('hr')}${sel('hc')}${sel('fc')}${L.hr === 'headband' ? sel('band') : ''}</div>
+        <div class="acts">
+          <button data-do="save" data-id="${p.id}" ${dirty ? '' : 'disabled'}>SAVE</button>
+          ${dirty ? `<button class="plain" data-do="undo" data-id="${p.id}">UNDO</button>` : ''}
+          ${edited ? `<button class="red" data-do="reset" data-id="${p.id}">RESET</button>` : ''}
+          ${note ? `<span class="note ${note[1]}">${esc(note[0])}</span>` : ''}
+        </div></div></div>`;
   }
-  const fresh = players.filter((p) => p.look.new);
+  const redraw = (id) => { const p = players.find((x) => x.id === id); document.querySelectorAll(`#c${id}`).forEach((el) => { el.outerHTML = card(p); }); };
+
+  const want = +new URLSearchParams(location.search).get('id');
+  const chosen = want ? players.find((p) => p.id === want) : null;
+  if (chosen) { document.getElementById('pickHead').hidden = false; document.getElementById('pickList').innerHTML = card(chosen); }
+  const fresh = players.filter((p) => p.look.new && !OVERRIDES[p.id]);
   document.getElementById('newList').innerHTML = fresh.length ? fresh.map(card).join('') : '<p class="empty">None: every player has his look.</p>';
   const q = document.getElementById('q');
   q.addEventListener('input', () => {
@@ -88,24 +129,22 @@
   });
   document.addEventListener('change', (e) => {
     const s = e.target.closest('select[data-id]'); if (!s) return;
-    const id = +s.dataset.id;
-    players.filter((p) => p.id === id).forEach((p) => {
-      p.look = { ...p.look, [s.dataset.k]: s.value }; delete p.look.new;
-      if (!p.look.band) delete p.look.band;
-      changed.set(id, p);
-    });
-    document.querySelectorAll(`#c${id}`).forEach((el) => { el.outerHTML = card(players.find((p) => p.id === id)); });
-    const lines = [...changed.values()].map((p) => {
-      const { sk, hr, hc, fc, band } = p.look;
-      return `  "${p.id}": ${JSON.stringify({ name: p.name, sk, hr, hc, fc, ...(hr === 'headband' && band ? { band } : {}) })}`;
-    });
-    document.getElementById('out').value = lines.join(',\n');
-    document.getElementById('note').textContent = `${changed.size} player${changed.size === 1 ? '' : 's'} changed`;
+    const id = +s.dataset.id, p = players.find((x) => x.id === id);
+    const L = { ...(draft.get(id) || current(p)), [s.dataset.k]: s.value };
+    if (!L.band || L.hr !== 'headband') delete L.band;
+    draft.set(id, L); notes.delete(id); redraw(id);
   });
-  document.getElementById('copy').addEventListener('click', async () => {
-    const box = document.getElementById('out');
-    try { await navigator.clipboard.writeText(box.value); document.getElementById('note').textContent = 'Copied!'; }
-    catch (e) { box.select(); document.getElementById('note').textContent = 'Select all and copy.'; }
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-do]'); if (!b || b.disabled) return;
+    const id = +b.dataset.id, p = players.find((x) => x.id === id);
+    if (b.dataset.do === 'undo') { draft.delete(id); notes.delete(id); redraw(id); return; }
+    if (b.dataset.do === 'reset' && !confirm(`Reset ${p.name} to his original look?`)) return;
+    b.disabled = true;
+    try {
+      if (b.dataset.do === 'save') { OVERRIDES[id] = await saveSprite(id, p.name, draft.get(id)); draft.delete(id); notes.set(id, ['Saved ✓ (everyone sees it)', 'ok']); }
+      if (b.dataset.do === 'reset') { await resetSprite(id); delete OVERRIDES[id]; draft.delete(id); notes.set(id, ['Back to the original ✓', 'ok']); }
+    } catch (err) { const f = friendly(err); notes.set(id, [f.title + ' ' + f.text, 'bad']); }
+    redraw(id);
   });
 </script>
 </body>

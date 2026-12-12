@@ -1,10 +1,11 @@
 /* BIG BALLIN: PLAYERS tab (data-tab "stats"; once called the Stat Center): stats table and the big player card.
    Shows every NBA player: tonight's slate (with prices) plus data/players-all.json (everyone else,
    stats only), loaded the first time the tab opens. ALL NBA | PLAYING TONIGHT switches between them. */
-import { S } from './state.js?v=948df7b';
-import { $, POS, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches } from './util.js?v=948df7b';
-import { isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, targetSlot, costAfter, signState, saveLineup, sign, cut } from './lineup.js?v=948df7b';
-import { W, WINDOWS, winLabel, fgPct, ftPct, fmtPct, injuryTag, form, fmtForm, formCls } from './filters.js?v=948df7b';
+import { adminOn } from './admin.js?v=cc433b1';
+import { S } from './state.js?v=cc433b1';
+import { $, POS, POSNAME, HOSTED, esc, fold, money, color, where, slotsFor, chg, store, recall, flash, jersey, pills, matches } from './util.js?v=cc433b1';
+import { isLocked, slotOf, spent, filledCount, capBonusFor, potentialBonus, bonusText, targetSlot, costAfter, signState, saveLineup, sign, cut } from './lineup.js?v=cc433b1';
+import { W, WINDOWS, winLabel, fgPct, ftPct, fmtPct, injuryTag, form, fmtForm, formCls } from './filters.js?v=cc433b1';
 
 const n1 = (v) => (v == null ? '–' : Number(v).toFixed(1));
 const tonight = (p) => p.price != null;     // on tonight's slate (has a price); others are stats only
@@ -141,5 +142,6 @@ function profileLinks(p) {
     : `https://www.espn.com/search/_/q/${encodeURIComponent(p.name)}`;
   return `<div class="prof-links"><span class="muted">FULL PROFILE</span>
     <a class="btn btn-ghost" href="https://www.nba.com/player/${encodeURIComponent(p.id)}" target="_blank" rel="noopener">NBA.COM ↗</a>
-    <a class="btn btn-ghost" href="${espn}" target="_blank" rel="noopener">ESPN ↗</a></div>`;
+    <a class="btn btn-ghost" href="${espn}" target="_blank" rel="noopener">ESPN ↗</a>
+    ${adminOn() && p.look ? `<a class="btn btn-ghost ad-edit" href="sprite-admin.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">EDIT LOOK ↗</a>` : ''}</div>`;
 }

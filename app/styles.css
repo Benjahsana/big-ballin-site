@@ -1167,3 +1167,46 @@ button:disabled.tab, .world-btn:disabled, .acct:disabled { opacity: .45; cursor:
 }
 /* Grey text a little brighter for contrast on the navy (Dec 8 audit). */
 :root { --muted: #B9B7D2; }
+
+/* ---------- Super admin (Dec 12): ADMIN MODE badge, announcement banner, suspended notice, ADMIN screen ---------- */
+.admin-badge { min-height: 48px; padding: 0 12px; border-radius: 8px; border: 2px solid var(--red); background: #2A0E0C;
+  color: #FFB3AC; font-family: var(--body); font-weight: 700; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+.admin-badge:hover, .admin-badge:focus-visible { background: #3A1410; }
+.ann-bar { display: flex; align-items: center; gap: 10px; margin: 10px 0; padding: 10px 12px 10px 14px; border-radius: 10px;
+  border: 2px solid var(--blu); background: linear-gradient(90deg, #0F1E3D, #16163A); font-size: 18px; line-height: 1.3; }
+.ann-bar[hidden] { display: none; }
+.ann-ico { font-size: 22px; }
+.ann-text { flex: 1 1 auto; overflow-wrap: anywhere; }
+.ann-x { flex: 0 0 auto; min-width: 44px; min-height: 44px; border-radius: 8px; border: 2px solid var(--line2); background: transparent; color: var(--soft); font-size: 18px; cursor: pointer; }
+.suspend-note { margin: 10px 0; padding: 12px 14px; border-radius: 10px; border: 2px solid var(--red); background: #2A0E0C; font-size: 17px; line-height: 1.35; }
+.suspend-note[hidden] { display: none; }
+.suspend-note b { color: #FFB3AC; }
+.m-admin { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--line2); }
+.admin-sw[aria-pressed="true"] { border-color: var(--red); color: #FFB3AC; background: #2A0E0C; }
+.admin .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ad-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.ad-sec { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 16px; }
+.ad-sec > p { margin: 0 0 12px; font-size: 17px; }
+.ad-label { display: block; margin: 10px 0 6px; color: var(--soft); font-size: 15px; text-transform: uppercase; letter-spacing: 1px; }
+.ad-sec .search { width: 100%; max-width: 520px; box-sizing: border-box; }
+.ad-sec textarea.search { min-height: 84px; font-family: var(--body); font-size: 18px; resize: vertical; }
+.ad-form .btn { margin-top: 12px; }
+.ad-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.ad-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.ad-who { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ad-who b { font-size: 19px; overflow-wrap: anywhere; }
+.ad-who .muted { flex-basis: 100%; font-size: 15px; }
+.ad-acts { flex: 0 0 auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.ad-ban { color: #FFB3AC; font-size: 15px; font-weight: 700; }
+.ad-pic { width: 40px; height: 40px; image-rendering: pixelated; border-radius: 6px; }
+.ad-log li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.35; }
+.ad-log .muted { margin-right: 8px; }
+.ann-now { padding: 10px 12px; border-radius: 8px; background: #0F1E3D; border: 1px solid var(--blu); }
+.prof-links .ad-edit { border-color: var(--red); color: #FFB3AC; }
+@media (max-width: 700px) {
+  .admin-badge { min-height: 40px; padding: 0 8px; font-size: 13px; }
+  .ann-bar { font-size: 16px; margin: 8px 0; }
+  .ad-row { flex-wrap: wrap; }
+  .ad-acts { flex-basis: 100%; justify-content: flex-start; }
+  .ad-sec { padding: 12px; }
+}

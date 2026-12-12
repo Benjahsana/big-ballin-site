@@ -6,12 +6,13 @@
    The chat box is kept as one live element: the league page re-renders every minute during games,
    and renderLeagues() moves this box into the new page instead of rebuilding it, so typing,
    focus and scroll survive. Only the message list inside it is redrawn (renderChatList). */
-import { S, ui } from './state.js?v=948df7b';
-import { esc, store, recall, flash } from './util.js?v=948df7b';
-import { avatar } from './avatars.js?v=948df7b';
-import { CHAT } from './app-config.js?v=948df7b';
-import { play } from './sound.js?v=948df7b';
-import { signedIn, chatLoad, chatPost, chatDelete, react, reactionsLoad, chatLatest, chatSubscribe, chatUnsubscribe, profileOf, friendly, chatAdmin, muteWorld } from './cloud.js?v=948df7b';
+import { S, ui } from './state.js?v=cc433b1';
+import { esc, store, recall, flash } from './util.js?v=cc433b1';
+import { avatar } from './avatars.js?v=cc433b1';
+import { CHAT } from './app-config.js?v=cc433b1';
+import { play } from './sound.js?v=cc433b1';
+import { signedIn, chatLoad, chatPost, chatDelete, react, reactionsLoad, chatLatest, chatSubscribe, chatUnsubscribe, profileOf, friendly, chatAdmin, muteWorld } from './cloud.js?v=cc433b1';
+import { A, adminOn } from './admin.js?v=cc433b1';
 
 const C = {
   msgs: {},       // league id → messages (oldest first), once loaded
@@ -212,7 +213,8 @@ export function renderChatList(toBottom) {
   const lg = box.dataset.league;
   const list = C.msgs[lg];
   const atBottom = toBottom || el.scrollHeight - el.scrollTop - el.clientHeight < 40 || !el.dataset.drawn;
-  const owner = lg === 'world' ? C.admin : (S.leagues.find((l) => l.id === lg) || {}).owner === me();
+  // Super admins see the moderator buttons only with ADMIN MODE on (Dec 12); plain chat admins always.
+  const owner = lg === 'world' ? C.admin && (!A.is || A.mode) : (S.leagues.find((l) => l.id === lg) || {}).owner === me() || adminOn();
   if (list === undefined) el.innerHTML = '<li class="muted">Loading…</li>';
   else if (list === null) el.innerHTML = '<li class="muted">Couldn’t load the chat. It will try again.</li>';
   else if (!list.length) el.innerHTML = `<li class="muted cm-empty">No messages yet. ${lg === 'world' ? 'Be the first: who are you riding tonight?' : 'Say hi, or talk some trash before tip-off.'}</li>`;

@@ -1,10 +1,11 @@
 /* BIG BALLIN: account pop-up: sign in by email (link or 6-digit code), pick a name,
    create or join a league. One <dialog id="modal">, content depends on S.modal.kind. */
-import { S } from './state.js?v=948df7b';
-import { $, esc, recall } from './util.js?v=948df7b';
-import { POLICY } from './app-config.js?v=948df7b';
-import { avatar } from './avatars.js?v=948df7b';
-import { PRESETS, withFreeAura } from './avatar-parts.js?v=948df7b';
+import { S } from './state.js?v=cc433b1';
+import { $, esc, recall } from './util.js?v=cc433b1';
+import { POLICY } from './app-config.js?v=cc433b1';
+import { avatar } from './avatars.js?v=cc433b1';
+import { PRESETS, withFreeAura } from './avatar-parts.js?v=cc433b1';
+import { A } from './admin.js?v=cc433b1';
 
 /* Opened from an iPhone/Android home-screen icon: its storage is separate from the browser's, so the
    email's sign-in link (which opens the browser) can't sign it in. The 6-digit code can. */
@@ -83,6 +84,8 @@ export function renderModal() {
       <button class="btn btn-primary" data-act="aeopen">✏️ EDIT AVATAR</button>
       <button class="btn btn-plain" data-act="modal" data-k="name">CHANGE NAME</button>
       <button class="btn btn-cut" data-act="signout">SIGN OUT</button>
-    </div>`;
+    </div>${A.is ? `<div class="m-admin">
+      <button class="tog admin-sw" data-act="adminmode" aria-pressed="${A.mode}">ADMIN MODE ${A.mode ? 'ON' : 'OFF'}</button>
+      ${A.mode ? '<button class="btn btn-primary" data-act="openadmin">🛠 ADMIN</button>' : '<span class="muted">Off: the app looks like it does for everyone.</span>'}</div>` : ''}`;
   $('#modal').innerHTML = `<div class="m-box">${body}${msg}<button class="m-close" data-act="closemodal" aria-label="Close">✕</button></div>`;
 }

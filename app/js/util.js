@@ -1,9 +1,9 @@
 /* BIG BALLIN: constants, formatting, storage, sound, callouts, small render helpers. */
-import { S } from './state.js?v=948df7b';
-import { playerPic } from './player-sprite.js?v=948df7b';
+import { S } from './state.js?v=cc433b1';
+import { playerPic } from './player-sprite.js?v=cc433b1';
 
 export const POS = ['PG', 'SG', 'SF', 'PF', 'C'];
-export { LABELS, WORLD_ROWS } from './app-config.js?v=948df7b';
+export { LABELS, WORLD_ROWS } from './app-config.js?v=cc433b1';
 export const POSNAME = { PG: 'Point guard', SG: 'Shooting guard', SF: 'Small forward', PF: 'Power forward', C: 'Center', BN: '6th man' };
 /* 6th Man (bench insurance) slot key in S.lineup; the DB column is bn. Shown as "6TH". */
 export const BN = 'BN';

@@ -2,17 +2,25 @@
    league page: rename, new invite code, remove teams. The owner also makes co-commissioners, hands
    the league to another member, and deletes it. The database checks every one of these
    (supabase/schema.sql "League management"); this file only draws the panel and asks to confirm. */
-import { S, ui } from './state.js?v=948df7b';
-import { esc, store, flash } from './util.js?v=948df7b';
-import { avatar } from './avatars.js?v=948df7b';
-import { play } from './sound.js?v=948df7b';
-import { leagueRoster, removeMember, newLeagueCode, renameLeague, setCoOwner, handOffLeague, deleteLeague, friendly } from './cloud.js?v=948df7b';
-import { loadBoards } from './render-leagues.js?v=948df7b';
+import { S, ui } from './state.js?v=cc433b1';
+import { esc, store, flash } from './util.js?v=cc433b1';
+import { avatar } from './avatars.js?v=cc433b1';
+import { play } from './sound.js?v=cc433b1';
+import { leagueRoster, removeMember, newLeagueCode, renameLeague, setCoOwner, handOffLeague, deleteLeague, friendly } from './cloud.js?v=cc433b1';
+import { loadBoards, league } from './render-leagues.js?v=cc433b1';
+import { adminOn } from './admin.js?v=cc433b1';
 
-const M = { open: null, roster: null, busy: false };   // open = league id whose panel is open
+const M = { open: null, roster: null, busy: false, code: null };   // code: a new code made by a super admin (they can't read leagues.code)   // open = league id whose panel is open
 const me = () => (S.user ? S.user.id : null);
-const myLeague = () => S.leagues.find((l) => l.id === S.lbLeague);
-export const isAdmin = (l) => !!(l && (l.owner === me() || l.co_owner));
+const myLeague = () => S.leagues.find((l) => l.id === S.lbLeague) || (adminOn() ? league() : null);
+/* Owner or co-commissioner, or a super admin with ADMIN MODE on (Dec 12: any league). */
+export const isAdmin = (l) => !!(l && (l.owner === me() || l.co_owner || adminOn()));
+/* From the ADMIN screen: open a league's page with its MANAGE panel. */
+export function openManage(id) {
+  S.lbLeague = id; store('bb-league', id); S.tab = 'leagues'; M.open = id; M.roster = null; M.code = null;
+  ui.renderAll(); window.scrollTo({ top: 0 });
+  loadBoards().then(ui.renderAll); loadRoster(id).then(ui.renderAll);
+}
 
 async function loadRoster(lg) {
   try { M.roster = await leagueRoster(lg); } catch (e) { M.roster = null; oops(e); }
@@ -32,6 +40,7 @@ export function manageBox() {
   const l = myLeague();
   if (!isAdmin(l)) return '';
   const owner = l.owner === me();
+  const asAdmin = !owner && !l.co_owner;   // a super admin running someone else's league
   const open = M.open === l.id;
   const btn = `<button class="btn btn-ghost" data-act="mgopen" aria-expanded="${open}">${open ? 'CLOSE MANAGE' : 'MANAGE LEAGUE'}</button>`;
   if (!open) return `<div class="m-actions mg-row">${btn}</div>`;
@@ -42,7 +51,7 @@ export function manageBox() {
     if (!self && !m.owner) {
       if (owner) acts.push(`<button class="btn btn-plain" data-act="mgco" data-u="${m.user_id}" data-on="${!m.co_owner}">${m.co_owner ? 'UNDO CO' : 'MAKE CO'}</button>`);
       if (owner) acts.push(`<button class="btn btn-plain" data-act="mghand" data-u="${m.user_id}">MAKE OWNER</button>`);
-      if (owner || !m.co_owner) acts.push(`<button class="btn btn-cut" data-act="mgkick" data-u="${m.user_id}">REMOVE</button>`);
+      if (owner || asAdmin || !m.co_owner) acts.push(`<button class="btn btn-cut" data-act="mgkick" data-u="${m.user_id}">REMOVE</button>`);
     }
     return `<li class="mg-p">${avatar(m.avatar, 28, false, m.user_id)}<b>${esc(m.display_name)}${self ? ' <span class="muted">(you)</span>' : ''}</b>${tag}
       <span class="mg-acts">${acts.join('')}</span></li>`;
@@ -53,12 +62,12 @@ export function manageBox() {
     <div class="m-actions mg-row">
       <button class="btn btn-plain" data-act="mgrename">RENAME</button>
       <button class="btn btn-plain" data-act="mgcode">NEW INVITE CODE</button>
-      <span class="muted">Code now: <b class="yel code">${esc(l.code)}</b></span>
+      <span class="muted">Code now: <b class="yel code">${l.code ? esc(l.code) : (M.code ? esc(M.code) : 'hidden (not a member)')}</b></span>
     </div>
     <h4 class="mg-sub">TEAMS (${M.roster ? M.roster.length : '…'})</h4>
     <ul class="mg-list">${people}</ul>
     <p class="muted lb-note">Removed players can rejoin with the invite link. Make a NEW INVITE CODE to stop that (old links stop working).
-      ${owner ? 'Co-commissioners can rename, make new codes, remove teams and delete chat messages. Only you can add co-commissioners, hand off the league or delete it.' : 'You’re a co-commissioner: only the owner can add co-commissioners, hand off the league or delete it.'}</p>
+      ${asAdmin ? '<b class="yel">ADMIN:</b> you’re running this league as a super admin. Every change goes to the admin log. The owner can’t be removed, and only the owner can add co-commissioners, hand off or delete the league.' : owner ? 'Co-commissioners can rename, make new codes, remove teams and delete chat messages. Only you can add co-commissioners, hand off the league or delete it.' : 'You’re a co-commissioner: only the owner can add co-commissioners, hand off the league or delete it.'}</p>
     ${owner ? '<div class="m-actions mg-row"><button class="btn btn-danger" data-act="mgdelete">DELETE LEAGUE</button></div>' : ''}
   </section>`;
 }
@@ -73,7 +82,7 @@ export function manageAct(act, b) {
   switch (act) {
     case 'mgopen':
       if (M.open === l.id) { M.open = null; ui.renderAll(); break; }
-      M.open = l.id; M.roster = null; ui.renderAll(); loadRoster(l.id).then(ui.renderAll);
+      M.open = l.id; M.roster = null; M.code = null; ui.renderAll(); loadRoster(l.id).then(ui.renderAll);
       break;
     case 'mgrename': {
       const name = prompt('New league name (2 to 30 characters):', l.name);
@@ -82,8 +91,8 @@ export function manageAct(act, b) {
       break;
     }
     case 'mgcode':
-      if (!confirm(`Make a new invite code for ${l.name}? The old link and code (${l.code}) stop working.`)) break;
-      run(() => newLeagueCode(l.id), 'NEW CODE!');
+      if (!confirm(`Make a new invite code for ${l.name}? The old link and code${l.code ? ` (${l.code})` : ''} stop working.`)) break;
+      run(async () => { M.code = await newLeagueCode(l.id); }, 'NEW CODE!');
       break;
     case 'mgkick':
       if (!confirm(`Remove ${nameOf(u)} from ${l.name}? Their lineups and scores stay in the game. They can rejoin with the invite link unless you make a new code.`)) break;

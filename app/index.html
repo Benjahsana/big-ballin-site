@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIG BALLIN</title>
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=948df7b">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=948df7b">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=cc433b1">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=cc433b1">
 <!-- iPhone "Add to Home Screen" icon and name (Nov 26; source: docs/icon/icon.html) -->
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=948df7b">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=cc433b1">
 <meta name="apple-mobile-web-app-title" content="BIG BALLIN">
 <meta name="theme-color" content="#0B0820">
-<link rel="manifest" href="manifest.json?v=948df7b">
+<link rel="manifest" href="manifest.json?v=cc433b1">
 <!-- Link previews (Dec 8; picture from docs/og/og.html). Link previews need full addresses, so the domain is named here. -->
 <meta name="description" content="Free daily fantasy basketball. Pick 5 NBA players under a $100M cap, beat the projections, climb the world rankings. No money, ever.">
 <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=948df7b">
+<link rel="stylesheet" href="styles.css?v=cc433b1">
 </head>
 <body>
 <div class="wrap">
@@ -37,6 +37,7 @@
           <svg class="trophy" aria-hidden="true" width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor"><rect x="2" y="0" width="6" height="4"/><rect x="0" y="1" width="1" height="3"/><rect x="1" y="1" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="9" y="1" width="1" height="3"/><rect x="8" y="1" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="3" y="4" width="4" height="1"/><rect x="4" y="5" width="2" height="2"/><rect x="3" y="7" width="4" height="1"/><rect x="2" y="8" width="6" height="2"/></svg>
           <span id="worldBtnLabel">TOP WORLD RANKINGS</span></button>
         <button class="acct" data-act="acct" id="acctBtn" disabled>SIGN IN</button>
+        <button class="admin-badge" id="adminBadge" data-act="openadmin" hidden>ADMIN MODE</button>
         <button class="sound" data-act="soundpanel" id="soundBtn" aria-expanded="false" aria-controls="soundPanel" aria-label="Sound on">🔊</button>
       </div>
     </div>
@@ -52,6 +53,8 @@
     </div>
   </header>
 
+  <div class="ann-bar" id="annBar" role="status" hidden></div>
+  <div class="suspend-note" id="suspendNote" role="alert" hidden></div>
   <div class="banner" id="banner" hidden></div>
 
   <nav aria-label="Sections">
@@ -130,6 +133,7 @@
   <!-- WORLD RANKINGS -->
   <!-- LOCKER ROOM (locker): swag, titles, trophy case. Home page when signed in. -->
   <section id="view-locker" aria-label="Locker room" hidden><div id="locker" class="locker"></div></section>
+  <section id="view-admin" aria-label="Admin" hidden><div id="adminView" class="admin"></div></section>
 
   <section id="view-world" aria-label="World rankings" hidden>
     <div class="leagues-wrap" id="world"></div>
@@ -155,6 +159,6 @@
 <dialog class="modal" id="modal" aria-label="Account"></dialog>
 <div class="pc-pop" id="pcPop" role="tooltip" hidden></div>
 
-<script type="module" src="js/main.js?v=948df7b"></script>
+<script type="module" src="js/main.js?v=cc433b1"></script>
 </body>
 </html>

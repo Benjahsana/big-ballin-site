@@ -2,18 +2,19 @@
    look at any league: the ALL LEAGUES list, then a league's page (name → leaderboard →
    winners → invite). Shared board pieces (rows, badges, periods) are also used by the
    World Rankings tab (render-world.js). */
-import { pickTag } from './picks.js?v=948df7b';
-import { S } from './state.js?v=948df7b';
-import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=948df7b';
-import { avatar } from './avatars.js?v=948df7b';
-import { playerPic } from './player-sprite.js?v=948df7b';
-import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=948df7b';
-import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=948df7b';
-import { L, asLast, lastDate, loadLast } from './night.js?v=948df7b';
-import { benchOn } from './lineup.js?v=948df7b';
-import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=948df7b';
-import { chatShell, renderChatList, loadChat, chatLoaded, unread, worldMode } from './render-chat.js?v=948df7b';
-import { manageBox } from './render-manage.js?v=948df7b';
+import { pickTag } from './picks.js?v=cc433b1';
+import { S } from './state.js?v=cc433b1';
+import { $, POS, BN, slotLabel, esc, money, store, jersey } from './util.js?v=cc433b1';
+import { avatar } from './avatars.js?v=cc433b1';
+import { playerPic } from './player-sprite.js?v=cc433b1';
+import { mtTable, lineupItems, rowData, statLine, tipText, FLAME } from './render-score.js?v=cc433b1';
+import { CLOUD, signedIn, leaderboard, nightLineups, latestWinners, myLeagues, leagueList, friendly } from './cloud.js?v=cc433b1';
+import { L, asLast, lastDate, loadLast } from './night.js?v=cc433b1';
+import { benchOn } from './lineup.js?v=cc433b1';
+import { streakChips, awardsStrip, loadStreaks } from './render-awards.js?v=cc433b1';
+import { chatShell, renderChatList, loadChat, chatLoaded, unread, worldMode } from './render-chat.js?v=cc433b1';
+import { manageBox } from './render-manage.js?v=cc433b1';
+import { adminOn } from './admin.js?v=cc433b1';
 
 export const PERIODS = [['last', 'LAST NIGHT'], ['night', 'TONIGHT'], ['week', 'THIS WEEK'], ['month', 'THIS MONTH'], ['season', 'SEASON']];
 export const BADGE = {
@@ -324,7 +325,7 @@ function leaguePage(lg) {
     ${worldMode() ? '<p class="muted lb-note">💬 Chat lives in the <button class="linkish" data-act="tab" data-tab="chat">CHAT tab</button> for now: one room with every player.</p>'
       : member && signedIn() ? '<div id="chatSlot"></div>' : signedIn() ? '' : '<p class="muted lb-note">Members can chat here. Sign in and join with an invite to talk trash.</p>'}
     ${invite}
-    ${member && my ? manageBox() : ''}`;
+    ${(member && my) || adminOn() ? manageBox() : ''}`;
 }
 
 export function renderLeagues() {

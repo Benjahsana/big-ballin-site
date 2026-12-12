@@ -6,9 +6,9 @@
    No logos, no wordmarks, no copies of real uniform designs, never an attempt at his actual face.
    Player-only hair and face parts live here (not in avatar-parts.js), so the avatar editor and the
    database's avatar_catalog() don't see them. */
-import { pixelAvatar, squareURL } from './pixel-avatar.js?v=948df7b';
-import { DEFAULT_LOOK, HAIRS, FACES, HAIR_COLORS, cap, sides } from './avatar-parts.js?v=948df7b';
-import { TEAM_COLORS } from './util.js?v=948df7b';
+import { pixelAvatar, squareURL } from './pixel-avatar.js?v=cc433b1';
+import { DEFAULT_LOOK, HAIRS, FACES, HAIR_COLORS, cap, sides } from './avatar-parts.js?v=cc433b1';
+import { TEAM_COLORS } from './util.js?v=cc433b1';
 
 /* Second team color for jersey trim (plain colors only). */
 export const TEAM_TRIM = { ATL: '#FFFFFF', BOS: '#FFFFFF', BKN: '#FFFFFF', CHA: '#00788C', CHI: '#1A1A1A', CLE: '#FDBB30', DAL: '#FFFFFF', DEN: '#FEC524', DET: '#1D42BA', GSW: '#FFC72C', HOU: '#FFFFFF', IND: '#FDBB30', LAC: '#FFFFFF', LAL: '#FDB927', MEM: '#F5B112', MIA: '#F9A01B', MIL: '#EEE1C6', MIN: '#78BE20', NOP: '#C8A2C8', NYK: '#F58426', OKC: '#EF3B24', ORL: '#FFFFFF', PHI: '#FFFFFF', PHX: '#1D1160', POR: '#1A1A1A', SAC: '#FFFFFF', SAS: '#FFFFFF', TOR: '#FFFFFF', UTA: '#F9A01B', WAS: '#FFFFFF' };
@@ -129,6 +129,22 @@ const PRO = {
 };
 export const STYLES = { arcade: { name: 'ARCADE' }, pro: { name: '16-BIT PRO', ...PRO } };
 
+/* The parts a super admin can pick for an NBA player (sprite-admin.html). The database accepts the
+   same lists (sprite_catalog() in supabase/schema.sql; node supabase/test/check-sprite-catalog.mjs).
+   band: '' = white headband. */
+export const SPRITE_OPTIONS = {
+  sk: ['s1', 's2', 's3', 's4', 's5', 's6'],
+  hr: ['bald', 'buzz', 'fade', 'short', 'curly', 'afro', 'locs', 'braids', 'headband', 'long', 'mohawk', 'hightop', 'ponytail'],
+  hc: ['black', 'brown', 'blond', 'white', 'red'],
+  fc: ['none', 'stubble', 'beard', 'goatee', 'mustache'],
+  band: ['', '#1A1A1A'],
+};
+/* Looks a super admin changed (table sprite_overrides, loaded at startup): player id → {sk, hr, hc, fc, band?}.
+   They win over the slate's p.look, so a SAVE shows right away without waiting for the next slate run. */
+export const OVERRIDES = {};
+let OVERRIDES_READY = false;   // false until the table has loaded once (until then the slate's look stands)
+export function setOverrides(map) { Object.keys(OVERRIDES).forEach((k) => delete OVERRIDES[k]); Object.assign(OVERRIDES, map || {}); OVERRIDES_READY = true; }
+
 /* One player's parts (see docs/sprites/sample-parts.json): { id, team, no, sk, hr, hc, fc, mo, build, band }
    → the look + renderer options. */
 export function spriteFor(p, style = 'arcade') {
@@ -148,7 +164,9 @@ export function spriteFor(p, style = 'arcade') {
    the caller then shows the jersey number. */
 export function playerPic(p) {
   if (!p || !p.look) return '';
-  const parts = { ...p.look, team: p.team, no: parseInt(p.num, 10) || 0 };
+  // An admin's look wins; if the slate was built with one that has since been RESET, use the file's look (base).
+  const o = OVERRIDES[p.id] || (p.look.admin && OVERRIDES_READY ? p.look.base : null);
+  const parts = { ...p.look, ...(o ? { band: undefined, ...o } : {}), team: p.team, no: parseInt(p.num, 10) || 0 };
   const { look, opts } = spriteFor(parts, 'pro');
   const team = TEAM_COLORS[p.team] || '#2E2E4D';
   const n = parseInt(team.slice(1), 16), bg = '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * 0.5).toString(16).padStart(2, '0')).join('');

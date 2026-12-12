@@ -1,9 +1,9 @@
 /* BIG BALLIN: Supabase: accounts, saved lineups, leagues, leaderboards, live points.
    Everything here is optional: with no project set in cloud-config.js (or if Supabase
    can't be reached) the app plays locally exactly as before. */
-import { S } from './state.js?v=948df7b';
-import { POS } from './util.js?v=948df7b';
-import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js?v=948df7b';
+import { S } from './state.js?v=cc433b1';
+import { POS } from './util.js?v=cc433b1';
+import { SUPABASE_URL, SUPABASE_KEY } from './cloud-config.js?v=cc433b1';
 
 export const CLOUD = !!(SUPABASE_URL && SUPABASE_KEY);
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/+esm';
@@ -365,3 +365,34 @@ export async function lockerOf(uid) {
   if (b.error) throw b.error;
   return { profile: p.data, badges: b.data || [], ach: a.data || [] };
 }
+
+/* ---------- Super admins (Dec 12) ----------
+   The database decides every power (supabase/schema.sql "Super admin role"); these only call it. */
+const one = async (q) => { const { data, error } = await q; if (error) throw error; return data; };
+/* Public reads that don't need the Supabase library, so they can start with the slate (before sign-in). */
+async function restGet(path) {
+  if (!CLOUD) return null;
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+export async function spriteOverrides() {
+  const rows = await restGet('sprite_overrides?select=player_id,look');
+  return Object.fromEntries((rows || []).map((r) => [r.player_id, r.look]));
+}
+export async function activeAnnouncement() {
+  const now = new Date().toISOString();
+  const rows = await restGet(`announcements?select=id,body,ends_at&starts_at=lte.${encodeURIComponent(now)}&or=(ends_at.is.null,ends_at.gt.${encodeURIComponent(now)})&order=id.desc&limit=1`);
+  return (rows && rows[0]) || null;
+}
+export const isSuperAdmin = async () => !!(sb && S.user && await one(sb.rpc('is_super_admin')));
+export async function myBan() { if (!sb || !S.user) return null; const d = await one(sb.rpc('my_ban')); return (d && d[0]) || null; }
+export const adminPlayers = (q) => one(sb.rpc('admin_players', { p_q: q || '' }));
+export const banPlayer = (user, reason, hours) => one(sb.rpc('ban_player', { p_user: user, p_reason: reason || '', p_hours: hours || null }));
+export const unbanPlayer = (user) => one(sb.rpc('unban_player', { p_user: user }));
+export const postAnnouncement = (body, hours) => one(sb.rpc('post_announcement', { p_body: body, p_hours: hours || null }));
+export const endAnnouncement = (id) => one(sb.rpc('end_announcement', { p_id: id }));
+export const recentAnnouncements = () => one(sb.from('announcements').select('id,body,starts_at,ends_at').order('id', { ascending: false }).limit(10));
+export const adminLog = () => one(sb.from('admin_log').select('id,action,target,details,at,profiles(display_name)').order('id', { ascending: false }).limit(60));
+export const saveSprite = (id, name, look) => one(sb.rpc('save_sprite', { p_player: id, p_name: name, p_look: look }));
+export const resetSprite = (id) => one(sb.rpc('reset_sprite', { p_player: id }));
