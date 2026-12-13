@@ -1,7 +1,7 @@
 {
   "date": "2026-12-13",
   "season": "2026-27",
-  "generated_at": "2026-12-13T11:33:19+00:00",
+  "generated_at": "2026-12-13T12:00:39+00:00",
   "players": [
     {
       "id": 1642484,
@@ -14274,7 +14274,7 @@
         "hc": "black",
         "fc": "none",
         "mo": "grin",
-        "build": "big"
+        "build": "normal"
       }
     },
     {
