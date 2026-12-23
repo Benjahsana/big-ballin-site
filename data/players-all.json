@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
   "season": "2026-27",
-  "generated_at": "2026-12-23T21:02:07+00:00",
+  "generated_at": "2026-12-23T22:00:22+00:00",
   "players": [
     {
       "id": 1642484,
@@ -10136,8 +10136,6 @@
           "g": 19
         }
       },
-      "injury": "GTD",
-      "injury_src": "espn",
       "pct_started": 0.0,
       "pct_rostered": 0.0,
       "espn_id": 4279318,
