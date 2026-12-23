@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
   "season": "2026-27",
-  "generated_at": "2026-12-23T17:01:16+00:00",
+  "generated_at": "2026-12-23T18:01:47+00:00",
   "players": [
     {
       "id": 1642484,
@@ -1235,7 +1235,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 20.4,
+      "pct_started": 20.3,
       "pct_rostered": 75.1,
       "espn_id": 5061575,
       "look": {
@@ -3335,7 +3335,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 11.2,
+      "pct_started": 11.1,
       "pct_rostered": 29.4,
       "espn_id": 3102531,
       "look": {
