@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
   "season": "2026-27",
-  "generated_at": "2026-12-23T13:01:52+00:00",
+  "generated_at": "2026-12-23T14:00:42+00:00",
   "players": [
     {
       "id": 1642484,
@@ -1233,7 +1233,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 21.0,
+      "pct_started": 20.4,
       "pct_rostered": 75.1,
       "espn_id": 5061575,
       "look": {
@@ -2081,7 +2081,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 0.7,
+      "pct_started": 0.4,
       "pct_rostered": 4.0,
       "espn_id": 4683688,
       "look": {
@@ -3147,7 +3147,7 @@
           "g": 17
         }
       },
-      "pct_started": 0.1,
+      "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4397882,
       "look": {
@@ -3333,8 +3333,8 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 11.7,
-      "pct_rostered": 29.3,
+      "pct_started": 11.2,
+      "pct_rostered": 29.4,
       "espn_id": 3102531,
       "look": {
         "sk": "s1",
@@ -3426,7 +3426,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 4.6,
+      "pct_started": 4.0,
       "pct_rostered": 29.1,
       "espn_id": 6430,
       "look": {
@@ -4578,7 +4578,7 @@
           "g": 8
         }
       },
-      "pct_started": 0.0,
+      "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 4398390,
       "look": {
@@ -7359,7 +7359,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 0.2,
+      "pct_started": 0.1,
       "pct_rostered": 0.4,
       "espn_id": 2528426,
       "look": {
@@ -11575,7 +11575,7 @@
           "g": 14
         }
       },
-      "pct_started": 0.1,
+      "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 4432819,
       "look": {
