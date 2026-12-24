@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
   "season": "2026-27",
-  "generated_at": "2026-12-24T01:01:01+00:00",
+  "generated_at": "2026-12-24T02:01:09+00:00",
   "players": [
     {
       "id": 1642484,
@@ -661,7 +661,7 @@
         }
       },
       "pct_started": 0.0,
-      "pct_rostered": 0.1,
+      "pct_rostered": 0.0,
       "espn_id": 5242502,
       "look": {
         "sk": "s2",
@@ -4196,8 +4196,6 @@
           "g": 2
         }
       },
-      "injury": "GTD",
-      "injury_src": "espn",
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5157066,
@@ -4966,8 +4964,6 @@
           "g": 12
         }
       },
-      "injury": "GTD",
-      "injury_src": "espn",
       "pct_started": 0.0,
       "pct_rostered": 0.1,
       "espn_id": 5060631,
