@@ -41,6 +41,26 @@
       "pm": 11,
       "pf": 4
     },
+    "1641706": {
+      "name": "Brandon Miller",
+      "team": "CHA",
+      "fp": 35.25,
+      "pts": 19,
+      "reb": 5,
+      "ast": 7,
+      "stl": 0,
+      "blk": 0,
+      "tov": 3,
+      "fg3m": 2,
+      "min": 36,
+      "fgm": 7,
+      "fga": 15,
+      "fg3a": 4,
+      "ftm": 3,
+      "fta": 3,
+      "pm": 6,
+      "pf": 0
+    },
     "1643590": {
       "name": "Felix Okpara",
       "team": "WAS",
@@ -759,26 +779,6 @@
       "ftm": 0,
       "fta": 0,
       "pm": 0,
-      "pf": 0
-    },
-    "1641706": {
-      "name": "Brandon Miller",
-      "team": "CHA",
-      "fp": 35.25,
-      "pts": 19,
-      "reb": 5,
-      "ast": 7,
-      "stl": 0,
-      "blk": 0,
-      "tov": 3,
-      "fg3m": 2,
-      "min": 36,
-      "fgm": 7,
-      "fga": 15,
-      "fg3a": 4,
-      "ftm": 3,
-      "fta": 3,
-      "pm": 6,
       "pf": 0
     },
     "1629684": {
