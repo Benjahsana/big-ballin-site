@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
   "season": "2026-27",
-  "generated_at": "2026-12-31T15:01:40+00:00",
+  "generated_at": "2026-12-31T16:02:01+00:00",
   "players": [
     {
       "id": 1643572,
@@ -754,7 +754,7 @@
           "g": 30
         }
       },
-      "pct_started": 86.5,
+      "pct_started": 86.2,
       "pct_rostered": 99.9,
       "espn_id": 4065648,
       "look": {
@@ -1045,7 +1045,7 @@
           "g": 31
         }
       },
-      "pct_started": 61.0,
+      "pct_started": 60.7,
       "pct_rostered": 93.7,
       "espn_id": 3078576,
       "look": {
@@ -1142,7 +1142,7 @@
           "g": 30
         }
       },
-      "pct_started": 32.4,
+      "pct_started": 32.1,
       "pct_rostered": 68.6,
       "espn_id": 4066354,
       "look": {
@@ -1336,7 +1336,7 @@
           "g": 27
         }
       },
-      "pct_started": 66.2,
+      "pct_started": 66.0,
       "pct_rostered": 95.6,
       "espn_id": 4251,
       "look": {
@@ -1917,7 +1917,7 @@
         }
       },
       "pct_started": 0.1,
-      "pct_rostered": 0.3,
+      "pct_rostered": 0.2,
       "espn_id": 4277951,
       "look": {
         "sk": "s1",
@@ -2202,8 +2202,8 @@
           "g": 30
         }
       },
-      "pct_started": 12.2,
-      "pct_rostered": 33.9,
+      "pct_started": 11.9,
+      "pct_rostered": 33.8,
       "espn_id": 4397424,
       "look": {
         "sk": "s6",
@@ -2395,7 +2395,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 27.3,
+      "pct_started": 27.4,
       "pct_rostered": 74.7,
       "espn_id": 5061575,
       "look": {
@@ -2779,7 +2779,7 @@
           "g": 31
         }
       },
-      "pct_started": 58.3,
+      "pct_started": 58.0,
       "pct_rostered": 93.4,
       "espn_id": 4871145,
       "look": {
@@ -2973,7 +2973,7 @@
           "g": 31
         }
       },
-      "pct_started": 1.8,
+      "pct_started": 1.7,
       "pct_rostered": 5.1,
       "espn_id": 2990984,
       "look": {
@@ -3070,8 +3070,8 @@
           "g": 13
         }
       },
-      "pct_started": 40.1,
-      "pct_rostered": 79.3,
+      "pct_started": 39.8,
+      "pct_rostered": 79.2,
       "espn_id": 5095151,
       "look": {
         "sk": "s5",
@@ -3166,8 +3166,8 @@
           "g": 23
         }
       },
-      "pct_started": 9.4,
-      "pct_rostered": 38.3,
+      "pct_started": 9.3,
+      "pct_rostered": 38.2,
       "espn_id": 4278067,
       "look": {
         "sk": "s4",
@@ -3457,8 +3457,8 @@
           "g": 33
         }
       },
-      "pct_started": 41.3,
-      "pct_rostered": 72.2,
+      "pct_started": 41.0,
+      "pct_rostered": 72.1,
       "espn_id": 4711294,
       "look": {
         "sk": "s1",
@@ -3845,8 +3845,8 @@
           "g": 23
         }
       },
-      "pct_started": 43.1,
-      "pct_rostered": 74.7,
+      "pct_started": 42.8,
+      "pct_rostered": 74.6,
       "espn_id": 2595516,
       "look": {
         "sk": "s4",
@@ -3944,7 +3944,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 9.3,
+      "pct_started": 9.2,
       "pct_rostered": 34.4,
       "espn_id": 4397189,
       "look": {
@@ -4041,8 +4041,8 @@
           "g": 33
         }
       },
-      "pct_started": 5.2,
-      "pct_rostered": 17.2,
+      "pct_started": 5.1,
+      "pct_rostered": 17.1,
       "espn_id": 4395626,
       "look": {
         "sk": "s3",
@@ -5386,7 +5386,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 45.5,
+      "pct_started": 45.4,
       "pct_rostered": 92.8,
       "espn_id": 6442,
       "look": {
@@ -5677,8 +5677,8 @@
           "g": 31
         }
       },
-      "pct_started": 17.1,
-      "pct_rostered": 51.5,
+      "pct_started": 17.0,
+      "pct_rostered": 51.4,
       "espn_id": 4278049,
       "look": {
         "sk": "s4",
@@ -5776,7 +5776,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 4.6,
+      "pct_started": 4.5,
       "pct_rostered": 22.1,
       "espn_id": 4278078,
       "look": {
@@ -5971,7 +5971,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 83.1,
+      "pct_started": 83.0,
       "pct_rostered": 99.9,
       "espn_id": 5041939,
       "look": {
@@ -6747,7 +6747,7 @@
           "g": 4
         }
       },
-      "pct_started": 37.2,
+      "pct_started": 37.0,
       "pct_rostered": 87.3,
       "espn_id": 4433621,
       "look": {
@@ -6846,7 +6846,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 48.3,
+      "pct_started": 48.2,
       "pct_rostered": 99.2,
       "espn_id": 4432166,
       "look": {
@@ -6943,7 +6943,7 @@
           "g": 30
         }
       },
-      "pct_started": 0.4,
+      "pct_started": 0.3,
       "pct_rostered": 1.0,
       "espn_id": 4683771,
       "look": {
@@ -7040,8 +7040,8 @@
           "g": 27
         }
       },
-      "pct_started": 12.8,
-      "pct_rostered": 27.3,
+      "pct_started": 12.7,
+      "pct_rostered": 27.2,
       "espn_id": 4278562,
       "look": {
         "sk": "s5",
@@ -7234,7 +7234,7 @@
           "g": 32
         }
       },
-      "pct_started": 70.2,
+      "pct_started": 69.9,
       "pct_rostered": 91.8,
       "espn_id": 4684742,
       "look": {
@@ -7525,7 +7525,7 @@
           "g": 22
         }
       },
-      "pct_started": 7.3,
+      "pct_started": 7.1,
       "pct_rostered": 24.3,
       "espn_id": 4395702,
       "look": {
@@ -7624,8 +7624,8 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 22.4,
-      "pct_rostered": 53.3,
+      "pct_started": 22.3,
+      "pct_rostered": 53.2,
       "espn_id": 3908845,
       "look": {
         "sk": "s5",
@@ -7818,8 +7818,8 @@
           "g": 33
         }
       },
-      "pct_started": 17.1,
-      "pct_rostered": 43.8,
+      "pct_started": 16.8,
+      "pct_rostered": 43.7,
       "espn_id": 5107199,
       "look": {
         "sk": "s5",
@@ -7915,8 +7915,8 @@
           "g": 32
         }
       },
-      "pct_started": 3.5,
-      "pct_rostered": 9.7,
+      "pct_started": 3.4,
+      "pct_rostered": 9.6,
       "espn_id": 4066372,
       "look": {
         "sk": "s1",
@@ -8206,7 +8206,7 @@
           "g": 26
         }
       },
-      "pct_started": 14.2,
+      "pct_started": 14.0,
       "pct_rostered": 31.9,
       "espn_id": 3157465,
       "look": {
@@ -8499,7 +8499,7 @@
           "g": 34
         }
       },
-      "pct_started": 71.1,
+      "pct_started": 70.8,
       "pct_rostered": 96.9,
       "espn_id": 5175737,
       "look": {
@@ -8598,7 +8598,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 54.4,
+      "pct_started": 54.1,
       "pct_rostered": 83.3,
       "espn_id": 4709138,
       "look": {
@@ -9170,7 +9170,7 @@
           "g": 27
         }
       },
-      "pct_started": 1.6,
+      "pct_started": 1.5,
       "pct_rostered": 5.0,
       "espn_id": 4397040,
       "look": {
@@ -9267,7 +9267,7 @@
           "g": 31
         }
       },
-      "pct_started": 1.4,
+      "pct_started": 1.3,
       "pct_rostered": 4.5,
       "espn_id": 4997536,
       "look": {
@@ -9559,7 +9559,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 7.6,
+      "pct_started": 7.5,
       "pct_rostered": 17.7,
       "espn_id": 6589,
       "look": {
@@ -9755,7 +9755,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 67.0,
+      "pct_started": 66.8,
       "pct_rostered": 99.4,
       "espn_id": 3975,
       "look": {
@@ -10143,7 +10143,7 @@
           "g": 32
         }
       },
-      "pct_started": 77.6,
+      "pct_started": 77.3,
       "pct_rostered": 99.1,
       "espn_id": 4684740,
       "look": {
@@ -10434,7 +10434,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 41.9,
+      "pct_started": 41.5,
       "pct_rostered": 73.0,
       "espn_id": 2991230,
       "look": {
@@ -10533,7 +10533,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 81.5,
+      "pct_started": 81.2,
       "pct_rostered": 99.9,
       "espn_id": 3202,
       "look": {
@@ -10824,7 +10824,7 @@
           "g": 32
         }
       },
-      "pct_started": 45.8,
+      "pct_started": 45.5,
       "pct_rostered": 82.8,
       "espn_id": 4432639,
       "look": {
@@ -11017,8 +11017,8 @@
           "g": 30
         }
       },
-      "pct_started": 28.1,
-      "pct_rostered": 47.5,
+      "pct_started": 28.0,
+      "pct_rostered": 47.4,
       "espn_id": 4711272,
       "look": {
         "sk": "s2",
@@ -11116,8 +11116,8 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 10.8,
-      "pct_rostered": 26.3,
+      "pct_started": 10.6,
+      "pct_rostered": 26.2,
       "espn_id": 4433192,
       "look": {
         "sk": "s4",
@@ -11402,7 +11402,7 @@
           "g": 30
         }
       },
-      "pct_started": 86.8,
+      "pct_started": 86.5,
       "pct_rostered": 99.7,
       "espn_id": 4871144,
       "look": {
@@ -11789,7 +11789,7 @@
           "g": 5
         }
       },
-      "pct_started": 0.0,
+      "pct_started": 0.1,
       "pct_rostered": 0.1,
       "espn_id": 5157066,
       "look": {
@@ -12655,7 +12655,7 @@
         }
       },
       "pct_started": 1.3,
-      "pct_rostered": 2.3,
+      "pct_rostered": 2.2,
       "espn_id": 4683774,
       "look": {
         "sk": "s5",
@@ -13237,7 +13237,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 37.6,
+      "pct_started": 37.5,
       "pct_rostered": 84.8,
       "espn_id": 4065733,
       "look": {
@@ -14014,7 +14014,7 @@
           "g": 34
         }
       },
-      "pct_started": 56.1,
+      "pct_started": 55.9,
       "pct_rostered": 86.7,
       "espn_id": 4903027,
       "look": {
@@ -14111,7 +14111,7 @@
           "g": 35
         }
       },
-      "pct_started": 40.2,
+      "pct_started": 39.9,
       "pct_rostered": 74.5,
       "espn_id": 4433083,
       "look": {
@@ -14208,7 +14208,7 @@
           "g": 21
         }
       },
-      "pct_started": 45.9,
+      "pct_started": 45.7,
       "pct_rostered": 86.3,
       "espn_id": 5041935,
       "look": {
@@ -14305,7 +14305,7 @@
           "g": 29
         }
       },
-      "pct_started": 1.3,
+      "pct_started": 1.2,
       "pct_rostered": 3.4,
       "espn_id": 4432810,
       "look": {
@@ -17090,7 +17090,7 @@
           "g": 33
         }
       },
-      "pct_started": 85.9,
+      "pct_started": 85.6,
       "pct_rostered": 99.9,
       "espn_id": 4431678,
       "look": {
@@ -17478,7 +17478,7 @@
           "g": 22
         }
       },
-      "pct_started": 67.3,
+      "pct_started": 67.0,
       "pct_rostered": 98.5,
       "espn_id": 3917376,
       "look": {
@@ -17868,7 +17868,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 62.8,
+      "pct_started": 62.5,
       "pct_rostered": 94.6,
       "espn_id": 3059318,
       "look": {
@@ -17967,7 +17967,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 78.8,
+      "pct_started": 78.5,
       "pct_rostered": 99.2,
       "espn_id": 1966,
       "look": {
@@ -18064,8 +18064,8 @@
           "g": 16
         }
       },
-      "pct_started": 1.5,
-      "pct_rostered": 4.2,
+      "pct_started": 1.4,
+      "pct_rostered": 4.1,
       "espn_id": 4870562,
       "look": {
         "sk": "s3",
@@ -18546,7 +18546,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 64.0,
+      "pct_started": 63.6,
       "pct_rostered": 92.9,
       "espn_id": 5124612,
       "look": {
@@ -19411,7 +19411,7 @@
           "g": 19
         }
       },
-      "pct_started": 40.1,
+      "pct_started": 40.0,
       "pct_rostered": 87.5,
       "espn_id": 6606,
       "look": {
@@ -19605,7 +19605,7 @@
           "g": 17
         }
       },
-      "pct_started": 47.0,
+      "pct_started": 46.9,
       "pct_rostered": 88.6,
       "espn_id": 4279888,
       "look": {
@@ -19896,7 +19896,7 @@
           "g": 28
         }
       },
-      "pct_started": 19.5,
+      "pct_started": 19.4,
       "pct_rostered": 50.5,
       "espn_id": 3995,
       "look": {
@@ -19993,7 +19993,7 @@
           "g": 31
         }
       },
-      "pct_started": 79.3,
+      "pct_started": 79.2,
       "pct_rostered": 99.3,
       "espn_id": 4683021,
       "look": {
@@ -20569,7 +20569,7 @@
           "g": 33
         }
       },
-      "pct_started": 62.9,
+      "pct_started": 62.8,
       "pct_rostered": 89.7,
       "espn_id": 5105565,
       "look": {
@@ -20862,8 +20862,8 @@
           "g": 33
         }
       },
-      "pct_started": 15.8,
-      "pct_rostered": 44.5,
+      "pct_started": 15.7,
+      "pct_rostered": 44.4,
       "espn_id": 4431736,
       "look": {
         "sk": "s3",
@@ -21919,7 +21919,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 58.6,
+      "pct_started": 58.5,
       "pct_rostered": 99.3,
       "espn_id": 4433134,
       "look": {
@@ -22018,7 +22018,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 50.2,
+      "pct_started": 49.9,
       "pct_rostered": 84.2,
       "espn_id": 4395724,
       "look": {
@@ -22213,7 +22213,7 @@
           "g": 24
         }
       },
-      "pct_started": 41.3,
+      "pct_started": 41.0,
       "pct_rostered": 79.9,
       "espn_id": 4395625,
       "look": {
@@ -22504,7 +22504,7 @@
           "g": 33
         }
       },
-      "pct_started": 2.5,
+      "pct_started": 2.4,
       "pct_rostered": 7.6,
       "espn_id": 4684272,
       "look": {
@@ -22697,7 +22697,7 @@
           "g": 28
         }
       },
-      "pct_started": 15.7,
+      "pct_started": 15.6,
       "pct_rostered": 42.2,
       "espn_id": 3134908,
       "look": {
@@ -22891,7 +22891,7 @@
           "g": 27
         }
       },
-      "pct_started": 26.2,
+      "pct_started": 25.8,
       "pct_rostered": 59.3,
       "espn_id": 5093267,
       "look": {
@@ -23561,7 +23561,7 @@
           "g": 33
         }
       },
-      "pct_started": 67.8,
+      "pct_started": 67.4,
       "pct_rostered": 92.2,
       "espn_id": 4433627,
       "look": {
@@ -23953,7 +23953,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 3.7,
+      "pct_started": 3.6,
       "pct_rostered": 9.9,
       "espn_id": 4397077,
       "look": {
@@ -24050,7 +24050,7 @@
           "g": 34
         }
       },
-      "pct_started": 39.9,
+      "pct_started": 39.5,
       "pct_rostered": 72.7,
       "espn_id": 4873138,
       "look": {
@@ -24147,8 +24147,8 @@
           "g": 12
         }
       },
-      "pct_started": 27.2,
-      "pct_rostered": 59.6,
+      "pct_started": 27.0,
+      "pct_rostered": 59.5,
       "espn_id": 4277961,
       "look": {
         "sk": "s5",
@@ -24343,7 +24343,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 22.5,
+      "pct_started": 22.4,
       "pct_rostered": 69.7,
       "espn_id": 5041955,
       "look": {
@@ -24440,7 +24440,7 @@
           "g": 18
         }
       },
-      "pct_started": 53.0,
+      "pct_started": 52.7,
       "pct_rostered": 84.3,
       "espn_id": 4066336,
       "look": {
@@ -25017,7 +25017,7 @@
           "g": 33
         }
       },
-      "pct_started": 1.3,
+      "pct_started": 1.2,
       "pct_rostered": 3.0,
       "espn_id": 5104155,
       "look": {
@@ -25304,7 +25304,7 @@
           "g": 34
         }
       },
-      "pct_started": 81.9,
+      "pct_started": 81.6,
       "pct_rostered": 99.2,
       "espn_id": 4277905,
       "look": {
@@ -25401,7 +25401,7 @@
           "g": 30
         }
       },
-      "pct_started": 52.7,
+      "pct_started": 52.4,
       "pct_rostered": 88.4,
       "espn_id": 5142718,
       "look": {
@@ -25591,7 +25591,7 @@
           "g": 28
         }
       },
-      "pct_started": 0.6,
+      "pct_started": 0.5,
       "pct_rostered": 1.4,
       "espn_id": 4845374,
       "look": {
@@ -26078,7 +26078,7 @@
       },
       "injury": "OUT",
       "injury_src": "espn",
-      "pct_started": 47.6,
+      "pct_started": 47.2,
       "pct_rostered": 84.1,
       "espn_id": 5174563,
       "look": {
@@ -26272,7 +26272,7 @@
           "g": 33
         }
       },
-      "pct_started": 47.2,
+      "pct_started": 47.0,
       "pct_rostered": 77.2,
       "espn_id": 5160992,
       "look": {
@@ -26468,7 +26468,7 @@
       },
       "injury": "GTD",
       "injury_src": "espn",
-      "pct_started": 79.3,
+      "pct_started": 79.2,
       "pct_rostered": 99.6,
       "espn_id": 6583,
       "look": {
