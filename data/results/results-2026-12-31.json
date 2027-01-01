@@ -1,6 +1,26 @@
 {
   "date": "2026-12-31",
   "players": {
+    "1629661": {
+      "name": "Cameron Johnson",
+      "team": "DEN",
+      "fp": 48.25,
+      "pts": 27,
+      "reb": 5,
+      "ast": 6,
+      "stl": 2,
+      "blk": 0,
+      "tov": 0,
+      "fg3m": 4,
+      "min": 35,
+      "fgm": 8,
+      "fga": 13,
+      "fg3a": 7,
+      "ftm": 7,
+      "fta": 8,
+      "pm": -1,
+      "pf": 2
+    },
     "1642863": {
       "name": "Khaman Maluach",
       "team": "PHX",
@@ -2640,26 +2660,6 @@
       "fta": 2,
       "pm": -16,
       "pf": 1
-    },
-    "1629661": {
-      "name": "Cameron Johnson",
-      "team": "DEN",
-      "fp": 48.25,
-      "pts": 27,
-      "reb": 5,
-      "ast": 6,
-      "stl": 2,
-      "blk": 0,
-      "tov": 0,
-      "fg3m": 4,
-      "min": 35,
-      "fgm": 8,
-      "fga": 13,
-      "fg3a": 7,
-      "ftm": 7,
-      "fta": 8,
-      "pm": -1,
-      "pf": 2
     },
     "1627750": {
       "name": "Jamal Murray",
