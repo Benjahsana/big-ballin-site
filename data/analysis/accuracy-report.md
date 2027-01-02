@@ -1,46 +1,46 @@
 # BIG BALLIN projection accuracy
 
-52 scored nights, 2026-11-06 to 2026-12-31. Projections are compared with what players
+53 scored nights, 2026-11-06 to 2027-01-01. Projections are compared with what players
 actually scored, among players who got into the game. Bias above 0 means projections were too low.
 
 ## Overall
 
-- **Last night (2026-12-31):** off by 7.0 FP on average (39% of the projection), +0.5 bias, 76% within 10 FP (175 player-games)
-- **Last 7 nights:** off by 7.3 FP on average (40% of the projection), +0.4 bias, 73% within 10 FP (1034 player-games)
-- **All nights:** off by 7.6 FP on average (40% of the projection), +0.1 bias, 72% within 10 FP (7430 player-games)
-- **Since projection pricing (Nov 14):** off by 7.6 FP on average (40% of the projection), +0.3 bias, 72% within 10 FP (6200 player-games)
-- **Didn't play last night:** 63 slate players, 18 of them not listed OUT (late scratches; the 6th Man covers these).
+- **Last night (2027-01-01):** off by 7.9 FP on average (50% of the projection), +2.3 bias, 67% within 10 FP (109 player-games)
+- **Last 7 nights:** off by 7.4 FP on average (41% of the projection), +0.7 bias, 73% within 10 FP (1047 player-games)
+- **All nights:** off by 7.7 FP on average (40% of the projection), +0.1 bias, 72% within 10 FP (7539 player-games)
+- **Since projection pricing (Nov 14):** off by 7.6 FP on average (40% of the projection), +0.3 bias, 72% within 10 FP (6309 player-games)
+- **Didn't play last night:** 42 slate players, 8 of them not listed OUT (late scratches; the 6th Man covers these).
 
 ## By price tier (all nights)
 
 | Price | Player-games | Avg miss | Bias | Within 10 FP |
 |---|---|---|---|---|
-| under $10M | 3344 | 6.9 FP | +0.3 | 77% |
-| $10-20M | 3299 | 8.0 FP | +0.1 | 69% |
-| $20-30M | 664 | 9.3 FP | -0.8 | 60% |
-| $30M+ | 123 | 9.7 FP | -1.7 | 61% |
+| under $10M | 3396 | 6.9 FP | +0.3 | 77% |
+| $10-20M | 3350 | 8.0 FP | +0.1 | 69% |
+| $20-30M | 669 | 9.3 FP | -0.8 | 60% |
+| $30M+ | 124 | 9.8 FP | -1.8 | 60% |
 
-## Biggest misses last night (2026-12-31)
+## Biggest misses last night (2027-01-01)
 
 **Beat their projection** (the bargains):
 
 | Player | Price | Proj | Actual | Diff | Min |
 |---|---|---|---|---|---|
-| Cameron Johnson (DEN) | $11.0M | 20.8 | 48.2 | +27.4 | 35 |
-| Kel'el Ware (MIL) | $17.2M | 32.5 | 59.8 | +27.3 | 36 |
-| Bennedict Mathurin (NOP) | $4.9M | 9.3 | 36.2 | +26.9 | 27 |
-| Stephon Castle (SAS) | $19.2M | 36.2 | 60.5 | +24.3 | 35 |
-| Jeremiah Fears (NOP) | $15.3M | 28.9 | 50.0 | +21.1 | 39 |
+| Marcus Sasser (DAL) | $2.2M | 4.1 | 31.2 | +27.1 | 28 |
+| Santi Aldama (DAL) | $10.2M | 19.3 | 41.8 | +22.5 | 34 |
+| Bilal Coulibaly (WAS) | $7.0M | 13.2 | 35.2 | +22.0 | 29 |
+| Collin Murray-Boyles (TOR) | $18.3M | 34.6 | 56.2 | +21.6 | 28 |
+| Derrick White (BOS) | $17.4M | 32.8 | 53.2 | +20.4 | 37 |
 
 **Fell short:**
 
 | Player | Price | Proj | Actual | Diff | Min |
 |---|---|---|---|---|---|
-| Aday Mara (OKC) | $17.9M | 33.8 | 15.8 | -18.0 | 26 |
-| Donte DiVincenzo (MIN) | $13.3M | 25.1 | 9.2 | -15.9 | 24 |
-| Mario Hezonja (CLE) | $8.4M | 15.9 | 0.0 | -15.9 | 1 |
-| Precious Achiuwa (SAC) | $12.0M | 22.6 | 7.2 | -15.4 | 21 |
-| Isaiah Hartenstein (OKC) | $17.2M | 32.4 | 17.8 | -14.6 | 26 |
+| Victor Wembanyama (SAS) | $34.9M | 65.9 | 46.5 | -19.4 | 28 |
+| Paul Reed (DET) | $13.1M | 24.8 | 6.8 | -18.0 | 6 |
+| Brook Lopez (LAC) | $12.5M | 23.6 | 7.8 | -15.8 | 20 |
+| Alperen Sengun (HOU) | $26.2M | 49.4 | 34.2 | -15.2 | 34 |
+| Brandon Ingram (LAC) | $13.4M | 25.3 | 11.0 | -14.3 | 21 |
 
 ## Biggest misses, all nights
 
