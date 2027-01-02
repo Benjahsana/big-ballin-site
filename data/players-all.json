@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
   "season": "2026-27",
-  "generated_at": "2027-01-02T11:32:18+00:00",
+  "generated_at": "2027-01-02T12:01:39+00:00",
   "players": [
     {
       "id": 1643572,
@@ -4236,7 +4236,7 @@
         "hc": "black",
         "fc": "goatee",
         "mo": "grin",
-        "build": "big"
+        "build": "normal"
       }
     },
     {
@@ -8779,7 +8779,7 @@
         "hc": "black",
         "fc": "none",
         "mo": "grin",
-        "build": "big"
+        "build": "normal"
       }
     },
     {
